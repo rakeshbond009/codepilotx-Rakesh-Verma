@@ -1600,9 +1600,7 @@
     })();
   </script>
 
-<script id="embedded-wedding-data" type="application/json">
-{"brideName":"Ishwar","brideParents":"Daughter of Mr. Rajesh & Mrs. Sunita Sharma","brideBio":"Graceful, warm-hearted, and radiant—bringing timeless poise and joy to every moment.","brideBlessing":"May your path together always be lit with laughter, mutual respect, and endless grace. — With love, Sharma Family","bridePhoto":"https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=700&q=80","groomName":"Suzi (Sakshi)","groomParents":"Son of Mr. Madan Lal & Mrs. Pinky Devi","groomBio":"Devoted, spirited, and full of warmth—ready to walk hand-in-hand into a lifetime of togetherness.","groomBlessing":"As two families unite in Chandigarh, may your bond grow stronger with every sunrise. — Blessings, Mr. Madan Lal & Mrs. Pinky Devi","groomPhoto":"https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=700&q=80","monogram":"I & S","weddingIso":"2027-12-16T10:30:00+05:30","displayDate":"Thursday, 16 December 2027","muhuratTime":"10:30 AM IST • Shubh Anand Karaj / Pheras","city":"Chandigarh","primaryVenue":"The Oberoi Sukhvilas Spa Resort, New Chandigarh","primaryAddress":"Pallanpur P.O, Sialba Majri Road, New Chandigarh, Punjab 140110","tagline":"Together with their beloved families, request the honour of your presence at their Royal Union","sanskritInvocation":"॥ श्री गणेशाय नमः ॥","envelopeHeading":"Shubh Vivaah","envelopeSub":"Tap Seal to Open & Play Music","scratchSubtitle":"Auspicious Wedding Muhurat","scratchMantra":"॥ मांगल्यं तन्तुनानेन मम जीवनहेतुना ॥","audioSrc":"../../mondamusic-indian-wedding-499177.mp3","audioLabel":"Royal Shehnai & Strings","videoUrl":"","whatsappTemplate":"✨ *Royal Wedding Invitation* ✨\n\n*Ishwar* & *Suzi (Sakshi)* cordially invite you to grace their wedding celebrations on *16 December 2027* in *Chandigarh*.","events":[{"id":"ev-1","day":"14 Dec","dateTime":"Tue, 14 Dec 2027 • 11:00 AM","title":"Haldi & Marigold Ubtan","venue":"Hyatt Regency Chandigarh","address":"Phase 1, Chandigarh","mapsUrl":"https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Chandigarh","dressCode":"Mustard & Marigold","icon":"🌼"},{"id":"ev-2","day":"15 Dec","dateTime":"Wed, 15 Dec 2027 • 7:30 PM","title":"Candlelit Sangeet & Sufi Night","venue":"JW Marriott Chandigarh","address":"Sector 35B, Chandigarh","mapsUrl":"https://www.google.com/maps/search/?api=1&query=JW+Marriott+Hotel+Chandigarh","dressCode":"Midnight Maroon & Gold","icon":"🎶"},{"id":"ev-3","day":"16 Dec","dateTime":"Thu, 16 Dec 2027 • 10:30 AM","title":"Royal Wedding Ceremony","venue":"The Oberoi Sukhvilas","address":"New Chandigarh","mapsUrl":"https://www.google.com/maps/search/?api=1&query=The+Oberoi+Sukhvilas","dressCode":"Regal Crimson & Gold","icon":"🔥"}],"gallery":[{"id":"gal-1","url":"https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80","caption":"Golden Hour Promises","location":"Sukhna Lake","likes":48},{"id":"gal-2","url":"https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80","caption":"Hand in Hand Forever","location":"Rose Garden","likes":62}]}
-</script>
+<script id="embedded-wedding-data" type="application/json">{}</script>
 <script>
 (function(){
   try {
@@ -1637,13 +1635,23 @@
       if (aud) { aud.src = d.audioSrc; }
     }
   } catch(_) {}
-  const aud = document.getElementById('bg-music');
-  if (aud) {
-    aud.play().catch(()=>{});
-    document.addEventListener('pointerdown', function u(){
-      if (aud.paused) aud.play().catch(()=>{});
-    }, { once: true });
-  }
+    const aud = document.getElementById('bg-music');
+    if (aud) {
+      aud.play().catch(()=>{});
+      document.addEventListener('pointerdown', function u(){
+        if (aud.paused) aud.play().catch(()=>{});
+      }, { once: true });
+    }
+    const waLink = document.querySelector('a[href^="https://wa.me/"]');
+    if (waLink) {
+      const liveUrl = (window.location.protocol.startsWith('http') && window.self === window.top)
+        ? window.location.href
+        : 'https://rakeshbond009.github.io/codepilotx-Rakesh-Verma/?invite=ishwar-and-suzi';
+      const curText = decodeURIComponent((waLink.getAttribute('href').split('text=')[1] || ''));
+      if (!curText.includes('http')) {
+        waLink.setAttribute('href', 'https://wa.me/?text=' + encodeURIComponent(curText + '\n\n💌 Open your interactive invitation:\n' + liveUrl));
+      }
+    }
 })();
 </script>
 </body>
