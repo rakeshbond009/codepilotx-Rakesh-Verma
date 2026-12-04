@@ -192,11 +192,11 @@
   function getQrHtml() {
     if (!pState.showQrCode) return "";
     const inviteUrl = `https://rakeshbond009.github.io/codepilotx-Rakesh-Verma/?invite=${encodeURIComponent(pState.clientSlug || "ishwar-and-suzi")}`;
-    const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=${encodeURIComponent(inviteUrl)}`;
+    const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(inviteUrl)}`;
     return `
-      <div style="display:inline-flex;align-items:center;gap:8px;padding:4px 8px;border:1px solid ${pState.accent}55;border-radius:8px;background:rgba(255,255,255,0.06);margin-top:6px;">
-        <img src="${qrSrc}" crossorigin="anonymous" alt="QR" style="width:36px;height:36px;border-radius:4px;background:#fff;padding:2px;">
-        <span style="font-size:8.5px;text-align:left;line-height:1.25;opacity:0.85;">Scan for Digital<br>Invite &amp; Maps</span>
+      <div style="display:inline-flex;align-items:center;gap:10px;padding:6px 10px;border:1px solid ${pState.accent}66;border-radius:10px;background:rgba(255,255,255,0.08);margin-top:8px;">
+        <img src="${qrSrc}" crossorigin="anonymous" alt="Scan QR for Digital Invite" style="width:76px;height:76px;border-radius:6px;background:#fff;padding:4px;image-rendering:pixelated;flex-shrink:0;">
+        <span style="font-size:10px;text-align:left;line-height:1.35;opacity:0.9;"><strong>Scan QR Code</strong><br>Digital Invite &amp; Maps</span>
       </div>`;
   }
 
