@@ -1,7 +1,9 @@
 /**
  * CODEPILOTX STUDIO — Professional Print Card & Envelope Designer
- * 12 standard sizes, 8 suite formats, 12 border styles, 14 crest ornaments,
- * 14 color palettes + live custom pickers, matching envelope designer, and crop marks.
+ * Includes SVG filigree corners & dividers, Couple Photo arch support,
+ * scannable QR code to digital invite, typography size sliders,
+ * 12 standard sizes, 8 suite formats, 12 borders, 14 ornaments,
+ * 14 palettes + custom pickers, matching envelope, and PNG/PDF export.
  */
 
 (function (global) {
@@ -46,14 +48,23 @@
   }
 
   const pState = {
+    importedClientId: "",
+    clientSlug: "ishwar-and-suzi",
     size: "5x7",
     suiteMode: "two-sided",
     borderStyle: "double-filigree",
     ornamentStyle: "monogram-circle",
     fontHeading: "Bodoni Moda",
+    headingSize: 34,
+    bodySize: 11,
+    textAlign: "center", // "center" | "left"
     paletteId: "maroon-gold",
     includeEnvelope: true,
     envelopeStyle: "pointed-wax",
+    showFiligreeCorners: true,
+    showCouplePhoto: false,
+    couplePhoto: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80",
+    showQrCode: true,
     showCropMarks: false,
     bg: "#1E0308",
     bg2: "#3A0610",
@@ -83,6 +94,31 @@
 
   function getSurfaceBg() {
     return `background: radial-gradient(circle at 50% 25%, ${pState.bg2} 0%, ${pState.bg} 78%);`;
+  }
+
+  function svgCornerFiligree() {
+    if (!pState.showFiligreeCorners) return "";
+    const c = pState.accent;
+    const cornerSvg = `<svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 38V10C2 5.58 5.58 2 10 2H38" stroke="${c}" stroke-width="1.4"/>
+      <path d="M7 30V12C7 9.24 9.24 7 12 7H30" stroke="${c}" stroke-width="0.9" stroke-dasharray="2 2"/>
+      <circle cx="11" cy="11" r="2.2" fill="${c}"/>
+    </svg>`;
+    return `
+      <div style="position:absolute;top:12px;left:12px;pointer-events:none;opacity:0.85;">${cornerSvg}</div>
+      <div style="position:absolute;top:12px;right:12px;transform:scaleX(-1);pointer-events:none;opacity:0.85;">${cornerSvg}</div>
+      <div style="position:absolute;bottom:12px;left:12px;transform:scaleY(-1);pointer-events:none;opacity:0.85;">${cornerSvg}</div>
+      <div style="position:absolute;bottom:12px;right:12px;transform:scale(-1,-1);pointer-events:none;opacity:0.85;">${cornerSvg}</div>
+    `;
+  }
+
+  function svgDivider() {
+    const c = pState.accent;
+    return `<div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:8px auto;">
+      <div style="height:1px;width:48px;background:linear-gradient(90deg,transparent,${c});"></div>
+      <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M8 0L10.5 5L8 10L5.5 5L8 0Z" fill="${c}"/></svg>
+      <div style="height:1px;width:48px;background:linear-gradient(90deg,${c},transparent);"></div>
+    </div>`;
   }
 
   function getBorderHtml() {
@@ -153,6 +189,25 @@
     }
   }
 
+  function getQrHtml() {
+    if (!pState.showQrCode) return "";
+    const inviteUrl = `https://rakeshbond009.github.io/codepilotx-Rakesh-Verma/?invite=${encodeURIComponent(pState.clientSlug || "ishwar-and-suzi")}`;
+    const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=${encodeURIComponent(inviteUrl)}`;
+    return `
+      <div style="display:inline-flex;align-items:center;gap:8px;padding:4px 8px;border:1px solid ${pState.accent}55;border-radius:8px;background:rgba(255,255,255,0.06);margin-top:6px;">
+        <img src="${qrSrc}" crossorigin="anonymous" alt="QR" style="width:36px;height:36px;border-radius:4px;background:#fff;padding:2px;">
+        <span style="font-size:8.5px;text-align:left;line-height:1.25;opacity:0.85;">Scan for Digital<br>Invite &amp; Maps</span>
+      </div>`;
+  }
+
+  function getPhotoHtml() {
+    if (!pState.showCouplePhoto || !pState.couplePhoto) return "";
+    return `
+      <div style="width:94px;height:112px;margin:0 auto 10px;border-radius:60px 60px 10px 10px;padding:2px;background:linear-gradient(180deg, ${pState.accentBright}, ${pState.accent});">
+        <img src="${esc(pState.couplePhoto)}" crossorigin="anonymous" style="width:100%;height:100%;object-fit:cover;border-radius:58px 58px 8px 8px;">
+      </div>`;
+  }
+
   function getCropMarksHtml() {
     if (!pState.showCropMarks) return "";
     const c = "rgba(180,180,180,0.75)";
@@ -170,9 +225,10 @@
 
   function makeCardShell(spec, label, innerHtml) {
     return `
-      <div class="print-sheet relative overflow-hidden flex flex-col justify-between text-center shadow-2xl flex-shrink-0"
-           style="width:${spec.w}px;height:${spec.h}px;${getSurfaceBg()}color:${pState.text};font-family:'Plus Jakarta Sans',sans-serif;border:1px solid ${pState.accent}66;padding:30px 26px;page-break-after:always;">
+      <div class="print-sheet relative overflow-hidden flex flex-col justify-between shadow-2xl flex-shrink-0"
+           style="width:${spec.w}px;height:${spec.h}px;${getSurfaceBg()}color:${pState.text};font-family:'Plus Jakarta Sans',sans-serif;font-size:${pState.bodySize}px;text-align:${pState.textAlign};border:1px solid ${pState.accent}66;padding:30px 26px;page-break-after:always;">
         ${getBorderHtml()}
+        ${svgCornerFiligree()}
         ${getCropMarksHtml()}
         <span class="print-label" style="position:absolute;top:4px;right:10px;font-size:8px;opacity:0.45;letter-spacing:0.12em;text-transform:uppercase;">${esc(label)}</span>
         ${innerHtml}
@@ -218,6 +274,7 @@
       <div class="print-sheet relative overflow-hidden flex flex-col justify-between text-center shadow-2xl flex-shrink-0"
            style="width:${envW}px;height:${envH}px;${getSurfaceBg()}color:${pState.text};font-family:'Plus Jakarta Sans',sans-serif;border:1px solid ${pState.accent}88;padding:24px;page-break-after:always;">
         ${getBorderHtml()}
+        ${svgCornerFiligree()}
         ${getCropMarksHtml()}
         <span class="print-label" style="position:absolute;top:4px;right:10px;font-size:8px;opacity:0.5;letter-spacing:0.12em;text-transform:uppercase;">Envelope Front</span>
         <div style="position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;">
@@ -239,7 +296,7 @@
   function buildCardsHtml() {
     const spec = PRINT_SIZES[pState.size] || PRINT_SIZES["5x7"];
     const hStyle = `font-family:'${pState.fontHeading}',serif;color:${pState.accentBright};`;
-    const small = spec.w < 380;
+    const hSize = Math.min(46, Math.max(20, Number(pState.headingSize || 34)));
     const envelopeHtml = buildEnvelopeHtml(spec);
 
     if (pState.suiteMode === "single" || pState.suiteMode === "scroll-patrika") {
@@ -248,20 +305,21 @@
         <div style="position:relative;z-index:2;">
           <p style="font-family:'Noto Serif Devanagari',serif;color:${pState.accentBright};font-size:12px;">${esc(pState.invocation)}</p>
           <p style="color:${pState.accent};font-size:10px;letter-spacing:0.28em;text-transform:uppercase;font-weight:700;margin-top:4px;">${esc(pState.heading)}</p>
-          <p style="font-size:10.5px;opacity:0.85;margin-top:6px;line-height:1.45;">${esc(pState.tagline)}</p>
+          <p style="opacity:0.85;margin-top:6px;line-height:1.45;">${esc(pState.tagline)}</p>
         </div>
         <div style="position:relative;z-index:2;margin:auto 0;">
+          ${getPhotoHtml()}
           ${getOrnamentHtml()}
-          <h1 style="${hStyle}font-size:${small ? 26 : 32}px;font-weight:700;line-height:1.15;">${esc(pState.brideName)}<br><span style="font-size:16px;opacity:0.75;">&amp;</span><br>${esc(pState.groomName)}</h1>
-          <p style="font-size:10.5px;opacity:0.85;margin-top:6px;">${esc(pState.brideParents)}</p>
-          <p style="font-size:10.5px;opacity:0.85;margin-top:2px;">${esc(pState.groomParents)}</p>
+          <h1 style="${hStyle}font-size:${hSize}px;font-weight:700;line-height:1.12;">${esc(pState.brideName)}<br><span style="font-size:${Math.round(hSize * 0.5)}px;opacity:0.75;">&amp;</span><br>${esc(pState.groomName)}</h1>
+          ${svgDivider()}
+          <p style="opacity:0.85;">${esc(pState.brideParents)}</p>
+          <p style="opacity:0.85;margin-top:2px;">${esc(pState.groomParents)}</p>
         </div>
-        <div style="position:relative;z-index:2;border-top:1px solid ${pState.accent}55;padding-top:12px;">
-          <p style="font-size:12.5px;font-weight:700;color:${pState.accentBright};">${esc(pState.displayDate)}</p>
-          <p style="font-size:11px;opacity:0.9;margin-top:2px;">${esc(pState.muhuratTime)}</p>
-          <p style="font-size:11.5px;font-weight:600;margin-top:6px;">${esc(pState.venue)}</p>
-          <p style="font-size:10px;opacity:0.75;">${esc(pState.address)}</p>
-          <p style="font-size:9.5px;opacity:0.75;margin-top:8px;">${esc(pState.rsvpContact)}</p>
+        <div style="position:relative;z-index:2;border-top:1px solid ${pState.accent}55;padding-top:10px;">
+          <p style="font-weight:700;color:${pState.accentBright};">${esc(pState.displayDate)} • ${esc(pState.muhuratTime)}</p>
+          <p style="font-weight:600;margin-top:4px;">${esc(pState.venue)} — ${esc(pState.address)}</p>
+          <p style="font-size:9.5px;opacity:0.75;margin-top:6px;">${esc(pState.rsvpContact)}</p>
+          ${getQrHtml()}
         </div>
       `);
     }
@@ -273,29 +331,31 @@
           <p style="color:${pState.accent};font-size:10px;letter-spacing:0.3em;text-transform:uppercase;font-weight:700;margin-top:6px;">${esc(pState.heading)}</p>
         </div>
         <div style="position:relative;z-index:2;margin:auto 0;">
+          ${getPhotoHtml()}
           ${getOrnamentHtml()}
-          <p style="font-size:11px;opacity:0.85;margin-bottom:8px;">${esc(pState.tagline)}</p>
-          <h1 style="${hStyle}font-size:${small ? 28 : 36}px;font-weight:700;line-height:1.15;">${esc(pState.brideName)}<br><span style="font-size:18px;opacity:0.75;">&amp;</span><br>${esc(pState.groomName)}</h1>
+          <p style="opacity:0.85;margin-bottom:8px;">${esc(pState.tagline)}</p>
+          <h1 style="${hStyle}font-size:${hSize}px;font-weight:700;line-height:1.12;">${esc(pState.brideName)}<br><span style="font-size:${Math.round(hSize * 0.5)}px;opacity:0.75;">&amp;</span><br>${esc(pState.groomName)}</h1>
         </div>
         <div style="position:relative;z-index:2;border-top:1px solid ${pState.accent}55;padding-top:12px;">
-          <p style="font-size:13px;font-weight:700;color:${pState.accentBright};">${esc(pState.displayDate)}</p>
-          <p style="font-size:11px;opacity:0.85;margin-top:2px;">${esc(pState.venue)} • ${esc(pState.address)}</p>
+          <p style="font-weight:700;color:${pState.accentBright};">${esc(pState.displayDate)}</p>
+          <p style="opacity:0.85;margin-top:2px;">${esc(pState.venue)} • ${esc(pState.address)}</p>
         </div>
       `);
       const c2 = makeCardShell(spec, "Card 2 • Programme", `
         <div style="position:relative;z-index:2;">
           <p style="color:${pState.accent};font-size:10px;letter-spacing:0.28em;text-transform:uppercase;font-weight:700;">Wedding Programme</p>
           <h2 style="${hStyle}font-size:24px;font-weight:700;margin-top:4px;">Celebrations</h2>
+          ${svgDivider()}
         </div>
         <div style="position:relative;z-index:2;margin:auto 0;display:flex;flex-direction:column;gap:10px;">
           ${pState.eventsSummary.split("•").map((item) => `
-            <div style="padding:10px 12px;border:1px solid ${pState.accent}44;border-radius:8px;font-size:11.5px;line-height:1.4;">
+            <div style="padding:10px 12px;border:1px solid ${pState.accent}44;border-radius:8px;line-height:1.4;">
               ${esc(item.trim())}
             </div>
           `).join("")}
         </div>
         <div style="position:relative;z-index:2;">
-          <p style="font-size:11px;font-weight:600;color:${pState.accentBright};">${esc(pState.muhuratTime)}</p>
+          <p style="font-weight:600;color:${pState.accentBright};">${esc(pState.muhuratTime)}</p>
           <p style="font-size:10px;opacity:0.75;margin-top:2px;">${esc(pState.venue)}</p>
         </div>
       `);
@@ -303,15 +363,17 @@
         <div style="position:relative;z-index:2;">
           <p style="color:${pState.accent};font-size:10px;letter-spacing:0.28em;text-transform:uppercase;font-weight:700;">With Best Compliments</p>
           <h2 style="${hStyle}font-size:22px;font-weight:700;margin-top:6px;">Our Families</h2>
+          ${svgDivider()}
         </div>
-        <div style="position:relative;z-index:2;margin:auto 0;font-size:12px;line-height:1.6;">
+        <div style="position:relative;z-index:2;margin:auto 0;line-height:1.6;">
           <p>${esc(pState.brideParents)}</p>
           <p style="opacity:0.6;margin:8px 0;">&amp;</p>
           <p>${esc(pState.groomParents)}</p>
-          <p style="font-style:italic;opacity:0.85;margin-top:18px;color:${pState.accentBright};">“${esc(pState.blessingNote)}”</p>
+          <p style="font-style:italic;opacity:0.85;margin-top:16px;color:${pState.accentBright};">“${esc(pState.blessingNote)}”</p>
+          ${getQrHtml()}
         </div>
         <div style="position:relative;z-index:2;border-top:1px solid ${pState.accent}55;padding-top:12px;">
-          <p style="font-size:11px;font-weight:600;">${esc(pState.rsvpContact)}</p>
+          <p style="font-weight:600;">${esc(pState.rsvpContact)}</p>
         </div>
       `);
       const c4 = pState.suiteMode === "four-card" || pState.suiteMode === "five-card"
@@ -319,16 +381,17 @@
             <div style="position:relative;z-index:2;">
               <p style="color:${pState.accent};font-size:10px;letter-spacing:0.28em;text-transform:uppercase;font-weight:700;">Guest Details</p>
               <h2 style="${hStyle}font-size:22px;font-weight:700;margin-top:6px;">Venue &amp; Attire</h2>
+              ${svgDivider()}
             </div>
             <div style="position:relative;z-index:2;margin:auto 0;">
-              <p style="font-size:13px;font-weight:700;color:${pState.accentBright};">${esc(pState.venue)}</p>
-              <p style="font-size:11.5px;opacity:0.85;margin-top:4px;">${esc(pState.address)}</p>
-              <div style="margin:16px auto;width:40px;height:1px;background:${pState.accent}66;"></div>
+              <p style="font-weight:700;color:${pState.accentBright};">${esc(pState.venue)}</p>
+              <p style="opacity:0.85;margin-top:4px;">${esc(pState.address)}</p>
+              ${svgDivider()}
               <p style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:${pState.accent};">Dress Code</p>
-              <p style="font-size:12px;margin-top:4px;">${esc(pState.dressCode)}</p>
+              <p style="margin-top:4px;">${esc(pState.dressCode)}</p>
             </div>
             <div style="position:relative;z-index:2;border-top:1px solid ${pState.accent}55;padding-top:12px;">
-              <p style="font-size:10.5px;opacity:0.8;">We look forward to celebrating with you!</p>
+              <p style="opacity:0.8;">We look forward to celebrating with you!</p>
             </div>
           `)
         : "";
@@ -337,14 +400,15 @@
             <div style="position:relative;z-index:2;">
               <p style="color:${pState.accent};font-size:10px;letter-spacing:0.28em;text-transform:uppercase;font-weight:700;">Hospitality</p>
               <h2 style="${hStyle}font-size:22px;font-weight:700;margin-top:6px;">Travel &amp; Stay</h2>
+              ${svgDivider()}
             </div>
-            <div style="position:relative;z-index:2;margin:auto 0;font-size:12px;line-height:1.6;">
+            <div style="position:relative;z-index:2;margin:auto 0;line-height:1.6;">
               <p>${esc(pState.travelInfo)}</p>
               <p style="margin-top:14px;color:${pState.accentBright};font-weight:600;">${esc(pState.venue)}</p>
-              <p style="font-size:11px;opacity:0.8;">${esc(pState.address)}</p>
+              <p style="opacity:0.8;">${esc(pState.address)}</p>
             </div>
             <div style="position:relative;z-index:2;border-top:1px solid ${pState.accent}55;padding-top:12px;">
-              <p style="font-size:10.5px;opacity:0.85;">${esc(pState.rsvpContact)}</p>
+              <p style="opacity:0.85;">${esc(pState.rsvpContact)}</p>
             </div>
           `)
         : "";
@@ -361,34 +425,36 @@
         <p style="color:${pState.accent};font-size:10px;letter-spacing:0.3em;text-transform:uppercase;font-weight:700;margin-top:6px;">${esc(pState.heading)}</p>
       </div>
       <div style="position:relative;z-index:2;margin:auto 0;">
+        ${getPhotoHtml()}
         ${getOrnamentHtml()}
-        <p style="font-size:11px;opacity:0.85;max-width:90%;margin:0 auto 10px;">${esc(pState.tagline)}</p>
-        <h1 style="${hStyle}font-size:${small ? 28 : 36}px;font-weight:700;line-height:1.15;">${esc(pState.brideName)}<br><span style="font-size:18px;opacity:0.75;">&amp;</span><br>${esc(pState.groomName)}</h1>
+        <p style="opacity:0.85;max-width:90%;margin:0 auto 10px;">${esc(pState.tagline)}</p>
+        <h1 style="${hStyle}font-size:${hSize}px;font-weight:700;line-height:1.12;">${esc(pState.brideName)}<br><span style="font-size:${Math.round(hSize * 0.5)}px;opacity:0.75;">&amp;</span><br>${esc(pState.groomName)}</h1>
       </div>
       <div style="position:relative;z-index:2;border-top:1px solid ${pState.accent}55;padding-top:12px;">
-        <p style="font-size:13px;font-weight:700;color:${pState.accentBright};">${esc(pState.displayDate)}</p>
-        <p style="font-size:11px;opacity:0.9;margin-top:2px;">${esc(pState.muhuratTime)}</p>
-        <p style="font-size:11.5px;font-weight:600;margin-top:6px;">${esc(pState.venue)}</p>
+        <p style="font-weight:700;color:${pState.accentBright};">${esc(pState.displayDate)}</p>
+        <p style="opacity:0.9;margin-top:2px;">${esc(pState.muhuratTime)}</p>
+        <p style="font-weight:600;margin-top:6px;">${esc(pState.venue)}</p>
       </div>
     `);
 
     const back = makeCardShell(spec, label2, `
       <div style="position:relative;z-index:2;">
         <p style="color:${pState.accent};font-size:10px;letter-spacing:0.28em;text-transform:uppercase;font-weight:700;">With Blessings Of</p>
-        <p style="font-size:11.5px;margin-top:6px;line-height:1.5;">${esc(pState.brideParents)}<br>${esc(pState.groomParents)}</p>
+        <p style="margin-top:6px;line-height:1.5;">${esc(pState.brideParents)}<br>${esc(pState.groomParents)}</p>
+        ${svgDivider()}
       </div>
       <div style="position:relative;z-index:2;margin:auto 0;display:flex;flex-direction:column;gap:8px;">
         <p style="color:${pState.accentBright};font-size:10px;letter-spacing:0.25em;text-transform:uppercase;font-weight:700;margin-bottom:2px;">Programme</p>
         ${pState.eventsSummary.split("•").map((item) => `
-          <div style="padding:7px 10px;border:1px solid ${pState.accent}44;border-radius:6px;font-size:11px;">
+          <div style="padding:7px 10px;border:1px solid ${pState.accent}44;border-radius:6px;">
             ${esc(item.trim())}
           </div>
         `).join("")}
       </div>
       <div style="position:relative;z-index:2;border-top:1px solid ${pState.accent}55;padding-top:10px;">
-        <p style="font-size:10.5px;font-style:italic;opacity:0.85;margin-bottom:4px;">“${esc(pState.blessingNote)}”</p>
-        <p style="font-size:11px;font-weight:600;color:${pState.accentBright};">${esc(pState.rsvpContact)}</p>
-        <p style="font-size:9.5px;opacity:0.7;margin-top:2px;">Venue: ${esc(pState.venue)}, ${esc(pState.address)}</p>
+        <p style="font-style:italic;opacity:0.85;margin-bottom:4px;">“${esc(pState.blessingNote)}”</p>
+        <p style="font-weight:600;color:${pState.accentBright};">${esc(pState.rsvpContact)}</p>
+        ${getQrHtml()}
       </div>
     `);
 
@@ -407,7 +473,7 @@
     if (!win) return;
     win.document.write(`<!DOCTYPE html>
 <html><head><title>${esc(pState.brideName)} & ${esc(pState.groomName)} — Print Card & Envelope</title>
-<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:wght@500;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@500;700&family=DM+Serif+Display&family=Great+Vibes&family=Italiana&family=Marcellus&family=Noto+Serif+Devanagari:wght@500;700&family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Prata&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:wght@500;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@500;700&family=DM+Serif+Display&family=Great+Vibes&family=Italiana&family=Lora:wght@400;600&family=Marcellus&family=Montserrat:wght@400;600&family=Noto+Serif+Devanagari:wght@500;700&family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Prata&display=swap" rel="stylesheet">
 <style>
   @page { size: ${spec.cssSize}; margin: 0; }
   html, body { margin:0; padding:16px; background:#111; display:flex; flex-direction:column; align-items:center; gap:20px; }
@@ -418,6 +484,24 @@
   }
 </style></head><body>${buildCardsHtml()}<script>setTimeout(()=>window.print(), 800);<\/script></body></html>`);
     win.document.close();
+  }
+
+  async function downloadPngProof() {
+    if (!global.html2canvas) {
+      alert("PNG exporter is still loading. Try Print / Save PDF.");
+      return;
+    }
+    const sheets = document.querySelectorAll("#print-designer-preview .print-sheet");
+    if (!sheets.length) return;
+    for (let i = 0; i < sheets.length; i++) {
+      const canvas = await global.html2canvas(sheets[i], { scale: 2, useCORS: true, backgroundColor: null });
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = `${pState.clientSlug || "wedding-card"}-sheet-${i + 1}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
   }
 
   global.CodepilotxPrintDesigner = {
@@ -431,7 +515,7 @@
             <label class="block text-[11px] text-stone-400 mb-1">Import Details From Client</label>
             <select id="pd-client-import" class="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-xs text-white">
               <option value="">-- Load existing client details --</option>
-              ${clients.map((c) => `<option value="${esc(c.id)}">${esc(c.content?.brideName)} &amp; ${esc(c.content?.groomName)}</option>`).join("")}
+              ${clients.map((c) => `<option value="${esc(c.id)}" ${pState.importedClientId === c.id ? "selected" : ""}>${esc(c.content?.brideName)} &amp; ${esc(c.content?.groomName)}</option>`).join("")}
             </select>
           </div>
 
@@ -506,13 +590,31 @@
             </div>
           </div>
 
+          <!-- Typography & Visual Enhancements -->
+          <div class="bg-stone-950 border border-stone-800 rounded-xl p-2.5 space-y-2">
+            <div class="grid grid-cols-2 gap-2 text-[11px]">
+              <div>
+                <label class="text-stone-400">Title Size: <strong class="text-amber-300">${pState.headingSize}px</strong></label>
+                <input type="range" id="pd-hsize" min="22" max="44" value="${pState.headingSize}" class="w-full accent-amber-400">
+              </div>
+              <div>
+                <label class="text-stone-400">Body Size: <strong class="text-amber-300">${pState.bodySize}px</strong></label>
+                <input type="range" id="pd-bsize" min="9" max="15" value="${pState.bodySize}" class="w-full accent-amber-400">
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3 text-xs text-stone-300 pt-1">
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="pd-filigree" ${pState.showFiligreeCorners ? "checked" : ""}> SVG Filigree Corners</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="pd-qr" ${pState.showQrCode ? "checked" : ""}> Digital QR Code</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="pd-show-photo" ${pState.showCouplePhoto ? "checked" : ""}> Couple Photo</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="pd-crop-marks" ${pState.showCropMarks ? "checked" : ""}> Crop Marks</label>
+            </div>
+          </div>
+
           <!-- Matching Envelope Section -->
           <div class="bg-stone-950 border border-stone-800 rounded-xl p-2.5 space-y-2">
-            <div class="flex items-center justify-between">
-              <label class="flex items-center gap-2 text-xs font-bold text-amber-300 cursor-pointer">
-                <input type="checkbox" id="pd-include-env" ${pState.includeEnvelope ? "checked" : ""}> ✉️ Include Matching Envelope (Same Theme)
-              </label>
-            </div>
+            <label class="flex items-center gap-2 text-xs font-bold text-amber-300 cursor-pointer">
+              <input type="checkbox" id="pd-include-env" ${pState.includeEnvelope ? "checked" : ""}> ✉️ Include Matching Envelope (Same Theme)
+            </label>
             <div class="grid grid-cols-2 gap-2">
               <select id="pd-env-style" class="col-span-2 px-2.5 py-1.5 rounded-lg bg-stone-900 border border-stone-700 text-xs text-white">
                 <option value="pointed-wax" ${pState.envelopeStyle === "pointed-wax" ? "selected" : ""}>Classic Pointed Flap + Wax Seal</option>
@@ -530,7 +632,7 @@
           <div class="space-y-2">
             <label class="block text-[11px] text-stone-400">Color Palette (14 Presets)</label>
             <select id="pd-palette" class="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-xs text-white">
-              <option value="">-- Custom Colors --</option>
+              <option value="" ${!pState.paletteId ? "selected" : ""}>-- Custom Colors --</option>
               ${PRINT_PALETTES.map((p) => `<option value="${p.id}" ${pState.paletteId === p.id ? "selected" : ""}>${esc(p.name)}</option>`).join("")}
             </select>
             <div class="grid grid-cols-4 gap-1.5 text-[10px]">
@@ -571,19 +673,22 @@
             <textarea data-pd="eventsSummary" rows="2" class="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-xs text-white">${esc(pState.eventsSummary)}</textarea>
           </div>
 
-          <label class="flex items-center gap-2 text-xs text-stone-300 cursor-pointer">
-            <input type="checkbox" id="pd-crop-marks" ${pState.showCropMarks ? "checked" : ""}> Show Print-House Crop Marks (Bleed Guides)
-          </label>
-
-          <button type="button" id="pd-btn-print" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-extrabold text-xs cursor-pointer">
-            🖨️ Print / Save Print-Ready PDF
-          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="pd-btn-print" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-extrabold text-xs cursor-pointer">
+              🖨️ Print / Save PDF
+            </button>
+            <button type="button" id="pd-btn-png" class="py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold text-xs cursor-pointer">
+              🖼️ Download PNGs
+            </button>
+          </div>
         </div>
       `;
 
       document.getElementById("pd-client-import")?.addEventListener("change", (e) => {
         const cl = clients.find((x) => x.id === e.target.value);
         if (!cl) return;
+        pState.importedClientId = cl.id;
+        pState.clientSlug = cl.slug || pState.clientSlug;
         const c = cl.content || {};
         pState.brideName = c.brideName || pState.brideName;
         pState.groomName = c.groomName || pState.groomName;
@@ -594,11 +699,13 @@
         pState.venue = c.primaryVenue || pState.venue;
         pState.address = c.primaryAddress || c.city || pState.address;
         pState.monogram = c.monogram || pState.monogram;
+        if (c.bridePhoto) pState.couplePhoto = c.bridePhoto;
         if (Array.isArray(c.events) && c.events.length) {
           pState.eventsSummary = c.events.map((ev) => `${ev.title}: ${ev.dateTime}`).join(" • ");
         }
         if (cl.theme) {
-          pState.paletteId = "";
+          const matchedPal = PRINT_PALETTES.find((p) => p.bg.toLowerCase() === (cl.theme.bgPrimary || "").toLowerCase());
+          pState.paletteId = matchedPal ? matchedPal.id : "";
           pState.bg = cl.theme.bgPrimary || pState.bg;
           pState.bg2 = cl.theme.bgSecondary || pState.bg2;
           pState.accent = cl.theme.accent || pState.accent;
@@ -616,7 +723,21 @@
       document.getElementById("pd-ornament")?.addEventListener("change", (e) => { pState.ornamentStyle = e.target.value; renderPreview(); });
       document.getElementById("pd-include-env")?.addEventListener("change", (e) => { pState.includeEnvelope = e.target.checked; renderPreview(); });
       document.getElementById("pd-env-style")?.addEventListener("change", (e) => { pState.envelopeStyle = e.target.value; renderPreview(); });
+      document.getElementById("pd-filigree")?.addEventListener("change", (e) => { pState.showFiligreeCorners = e.target.checked; renderPreview(); });
+      document.getElementById("pd-qr")?.addEventListener("change", (e) => { pState.showQrCode = e.target.checked; renderPreview(); });
+      document.getElementById("pd-show-photo")?.addEventListener("change", (e) => { pState.showCouplePhoto = e.target.checked; renderPreview(); });
       document.getElementById("pd-crop-marks")?.addEventListener("change", (e) => { pState.showCropMarks = e.target.checked; renderPreview(); });
+
+      document.getElementById("pd-hsize")?.addEventListener("input", (e) => {
+        pState.headingSize = Number(e.target.value);
+        e.target.previousElementSibling.querySelector("strong").textContent = pState.headingSize + "px";
+        renderPreview();
+      });
+      document.getElementById("pd-bsize")?.addEventListener("input", (e) => {
+        pState.bodySize = Number(e.target.value);
+        e.target.previousElementSibling.querySelector("strong").textContent = pState.bodySize + "px";
+        renderPreview();
+      });
 
       document.getElementById("pd-palette")?.addEventListener("change", (e) => {
         const pal = PRINT_PALETTES.find((x) => x.id === e.target.value);
@@ -646,6 +767,7 @@
         });
       });
       document.getElementById("pd-btn-print")?.addEventListener("click", printNow);
+      document.getElementById("pd-btn-png")?.addEventListener("click", downloadPngProof);
 
       renderPreview();
     },
