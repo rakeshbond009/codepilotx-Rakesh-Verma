@@ -1,20 +1,23 @@
 /**
  * CODEPILOTX STUDIO — Professional Print Card & Envelope Designer
- * Features 8 standard sizes, 5 suite formats, 12 border styles, 6 paper textures,
- * 14 color palettes + custom pickers, 12 heading fonts, 5 body fonts,
- * 8 crest ornaments, 6 matching envelope designs, and print-house crop marks.
+ * 12 standard sizes, 8 suite formats, 12 border styles, 14 crest ornaments,
+ * 14 color palettes + live custom pickers, matching envelope designer, and crop marks.
  */
 
 (function (global) {
   const PRINT_SIZES = {
-    "5x7": { label: '5" × 7" (A7 Classic)', w: 420, h: 588, cssSize: "5in 7in" },
-    "4x6": { label: '4" × 6" (Postcard / RSVP)', w: 360, h: 540, cssSize: "4in 6in" },
-    "6x9": { label: '6" × 9" (Royal Large)', w: 450, h: 675, cssSize: "6in 9in" },
-    "6x6": { label: '6" × 6" (Square Luxury)', w: 480, h: 480, cssSize: "6in 6in" },
-    "5x5": { label: '5" × 5" (Compact Square)', w: 420, h: 420, cssSize: "5in 5in" },
-    "a5":  { label: 'A5 (5.8" × 8.3")', w: 435, h: 622, cssSize: "A5" },
-    "a4":  { label: 'A4 (8.3" × 11.7" Poster)', w: 500, h: 707, cssSize: "A4" },
-    "dl":  { label: 'DL (3.9" × 8.3" Tall)', w: 330, h: 700, cssSize: "99mm 210mm" },
+    "5x7":   { label: '5" × 7" (A7 Classic)', w: 420, h: 588, cssSize: "5in 7in" },
+    "4x6":   { label: '4" × 6" (Postcard / RSVP)', w: 360, h: 540, cssSize: "4in 6in" },
+    "6x9":   { label: '6" × 9" (Royal Large)', w: 450, h: 675, cssSize: "6in 9in" },
+    "55x85": { label: '5.5" × 8.5" (Half Letter)', w: 412, h: 638, cssSize: "5.5in 8.5in" },
+    "6x6":   { label: '6" × 6" (Square Luxury)', w: 480, h: 480, cssSize: "6in 6in" },
+    "5x5":   { label: '5" × 5" (Compact Square)', w: 420, h: 420, cssSize: "5in 5in" },
+    "7x7":   { label: '7" × 7" (Grand Square)', w: 520, h: 520, cssSize: "7in 7in" },
+    "a5":    { label: 'A5 (5.8" × 8.3")', w: 435, h: 622, cssSize: "A5" },
+    "a4":    { label: 'A4 (8.3" × 11.7" Poster)', w: 500, h: 707, cssSize: "A4" },
+    "a6":    { label: 'A6 (4.1" × 5.8" Mini)', w: 350, h: 495, cssSize: "A6" },
+    "dl":    { label: 'DL (3.9" × 8.3" Tall)', w: 330, h: 700, cssSize: "99mm 210mm" },
+    "35x5":  { label: '3.5" × 5" (Pocket Insert)', w: 320, h: 457, cssSize: "3.5in 5in" },
   };
 
   const PRINT_PALETTES = [
@@ -34,15 +37,6 @@
     { id: "bw-editorial", name: "Vogue Classic Black & White", bg: "#FFFFFF", bg2: "#F3F3F3", accent: "#111111", accentBright: "#111111", text: "#111111" },
   ];
 
-  const PAPER_FINISHES = {
-    "matte": "Matte Velvet Smooth",
-    "cotton": "Textured Cotton Rag",
-    "shimmer": "Pearl Metallic Shimmer",
-    "silk": "Royal Silk Satin",
-    "linen": "Fine Linen Weave",
-    "handmade": "Handmade Deckle Paper",
-  };
-
   function esc(str) {
     return String(str || "")
       .replace(/&/g, "&amp;")
@@ -53,14 +47,13 @@
 
   const pState = {
     size: "5x7",
-    suiteMode: "two-sided", // "single" | "two-sided" | "three-card" | "four-card"
+    suiteMode: "two-sided",
     borderStyle: "double-filigree",
-    paperFinish: "cotton",
     ornamentStyle: "monogram-circle",
     fontHeading: "Bodoni Moda",
-    fontBody: "Plus Jakarta Sans",
+    paletteId: "maroon-gold",
     includeEnvelope: true,
-    envelopeStyle: "pointed-wax", // "pointed-wax" | "pocket-band" | "botanical-liner" | "euro-flap" | "shagun-red" | "vellum-wrap"
+    envelopeStyle: "pointed-wax",
     showCropMarks: false,
     bg: "#1E0308",
     bg2: "#3A0610",
@@ -81,25 +74,14 @@
     address: "New Chandigarh, Punjab 140110",
     eventsSummary: "Haldi: 14 Dec, 11 AM • Mehendi: 14 Dec, 4:30 PM • Sangeet: 15 Dec, 7:30 PM • Wedding: 16 Dec, 10:30 AM",
     dressCode: "Regal Crimson, Ivory & Heritage Gold",
+    travelInfo: "Nearest Airport: Chandigarh (IXC) • 35 mins drive. Valet & Shuttle available.",
     rsvpContact: "R.S.V.P.: Sharma & Verma Families • +91 98765 43210",
     blessingNote: "Your presence and blessings are our greatest gift.",
     envelopeTo: "Shri ___________________________ & Family",
     envelopeFrom: "Sharma & Verma Families • Chandigarh",
   };
 
-  function getPaperCss() {
-    if (pState.paperFinish === "cotton") {
-      return `background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 0), radial-gradient(circle at 50% 25%, ${pState.bg2} 0%, ${pState.bg} 78%); background-size: 6px 6px, 100% 100%;`;
-    }
-    if (pState.paperFinish === "shimmer") {
-      return `background-image: linear-gradient(125deg, rgba(255,255,255,0.08) 0%, transparent 40%, rgba(255,255,255,0.06) 70%, transparent 100%), radial-gradient(circle at 50% 25%, ${pState.bg2} 0%, ${pState.bg} 78%);`;
-    }
-    if (pState.paperFinish === "linen") {
-      return `background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 4px), radial-gradient(circle at 50% 25%, ${pState.bg2} 0%, ${pState.bg} 78%);`;
-    }
-    if (pState.paperFinish === "silk") {
-      return `background-image: linear-gradient(160deg, ${pState.bg2} 0%, ${pState.bg} 55%, ${pState.bg2} 100%);`;
-    }
+  function getSurfaceBg() {
     return `background: radial-gradient(circle at 50% 25%, ${pState.bg2} 0%, ${pState.bg} 78%);`;
   }
 
@@ -144,8 +126,20 @@
         return `<div style="display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border:1.5px solid ${a};border-radius:999px;font-family:'${pState.fontHeading}',serif;font-size:15px;font-weight:700;color:${ab};margin-bottom:10px;">${esc(pState.monogram)}</div>`;
       case "monogram-diamond":
         return `<div style="display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:1.5px solid ${a};transform:rotate(45deg);margin:8px auto 14px;"><span style="transform:rotate(-45deg);font-family:'${pState.fontHeading}',serif;font-size:13px;font-weight:700;color:${ab};">${esc(pState.monogram)}</span></div>`;
+      case "monogram-shield":
+        return `<div style="display:inline-flex;align-items:center;justify-content:center;padding:8px 18px;border:1.5px solid ${a};border-radius:6px 6px 26px 26px;font-family:'${pState.fontHeading}',serif;font-size:14px;font-weight:700;color:${ab};margin-bottom:10px;">${esc(pState.monogram)}</div>`;
+      case "monogram-laurel":
+        return `<div style="display:inline-flex;align-items:center;gap:6px;font-family:'${pState.fontHeading}',serif;font-size:15px;font-weight:700;color:${ab};margin-bottom:10px;"><span>🌿</span><span>${esc(pState.monogram)}</span><span>🌿</span></div>`;
       case "ganesh":
-        return `<div style="font-size:20px;color:${ab};margin-bottom:8px;">ॐ</div>`;
+        return `<div style="font-size:22px;color:${ab};margin-bottom:8px;">ॐ</div>`;
+      case "swastik":
+        return `<div style="font-size:20px;color:${ab};margin-bottom:8px;font-family:'Noto Serif Devanagari',serif;">॥ श्री ॥</div>`;
+      case "ek-onkar":
+        return `<div style="font-size:22px;color:${ab};margin-bottom:8px;">ੴ</div>`;
+      case "crescent":
+        return `<div style="font-size:20px;color:${ab};margin-bottom:8px;">☪</div>`;
+      case "cross":
+        return `<div style="font-size:20px;color:${ab};margin-bottom:8px;">✝</div>`;
       case "crown":
         return `<div style="font-size:20px;margin-bottom:8px;">👑</div>`;
       case "floral":
@@ -161,7 +155,7 @@
 
   function getCropMarksHtml() {
     if (!pState.showCropMarks) return "";
-    const c = "rgba(255,255,255,0.65)";
+    const c = "rgba(180,180,180,0.75)";
     return `
       <div style="position:absolute;top:0;left:6px;width:1px;height:10px;background:${c};"></div>
       <div style="position:absolute;top:6px;left:0;width:10px;height:1px;background:${c};"></div>
@@ -177,7 +171,7 @@
   function makeCardShell(spec, label, innerHtml) {
     return `
       <div class="print-sheet relative overflow-hidden flex flex-col justify-between text-center shadow-2xl flex-shrink-0"
-           style="width:${spec.w}px;height:${spec.h}px;${getPaperCss()}color:${pState.text};font-family:'${pState.fontBody}',sans-serif;border:1px solid ${pState.accent}66;padding:30px 26px;page-break-after:always;">
+           style="width:${spec.w}px;height:${spec.h}px;${getSurfaceBg()}color:${pState.text};font-family:'Plus Jakarta Sans',sans-serif;border:1px solid ${pState.accent}66;padding:30px 26px;page-break-after:always;">
         ${getBorderHtml()}
         ${getCropMarksHtml()}
         <span class="print-label" style="position:absolute;top:4px;right:10px;font-size:8px;opacity:0.45;letter-spacing:0.12em;text-transform:uppercase;">${esc(label)}</span>
@@ -190,9 +184,6 @@
     const envW = Math.max(spec.w, 420);
     const envH = Math.round(envW * 0.68);
     const hStyle = `font-family:'${pState.fontHeading}',serif;color:${pState.accentBright};`;
-    const isShagun = pState.envelopeStyle === "shagun-red";
-    const envBg = isShagun ? "#7A0C18" : pState.bg;
-    const envBg2 = isShagun ? "#A31222" : pState.bg2;
     const linerPattern = pState.envelopeStyle === "botanical-liner"
       ? `background-image:radial-gradient(${pState.accent}33 1.5px, transparent 1.5px); background-size:12px 12px;`
       : "";
@@ -209,10 +200,10 @@
 
     const envBack = `
       <div class="print-sheet relative overflow-hidden flex flex-col justify-end text-center shadow-2xl flex-shrink-0"
-           style="width:${envW}px;height:${envH}px;background:radial-gradient(circle at 50% 30%, ${envBg2}, ${envBg});${linerPattern}color:${pState.text};font-family:'${pState.fontBody}',sans-serif;border:1px solid ${pState.accent}88;padding:20px;page-break-after:always;">
+           style="width:${envW}px;height:${envH}px;${getSurfaceBg()}${linerPattern}color:${pState.text};font-family:'Plus Jakarta Sans',sans-serif;border:1px solid ${pState.accent}88;padding:20px;page-break-after:always;">
         ${getCropMarksHtml()}
         <span class="print-label" style="position:absolute;top:4px;right:10px;font-size:8px;opacity:0.5;letter-spacing:0.12em;text-transform:uppercase;">Envelope Back &amp; Flap</span>
-        <div style="position:absolute;top:0;left:0;right:0;${flapShape}background:linear-gradient(180deg, ${envBg2}, ${envBg});border-bottom:1.5px solid ${pState.accent};display:flex;align-items:flex-start;justify-content:center;padding-top:16px;">
+        <div style="position:absolute;top:0;left:0;right:0;${flapShape}${getSurfaceBg()}border-bottom:1.5px solid ${pState.accent};display:flex;align-items:flex-start;justify-content:center;padding-top:16px;">
           <span style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:${pState.accentBright};opacity:0.85;">${esc(pState.heading)}</span>
         </div>
         ${bellyBand || `
@@ -225,7 +216,7 @@
 
     const envFront = `
       <div class="print-sheet relative overflow-hidden flex flex-col justify-between text-center shadow-2xl flex-shrink-0"
-           style="width:${envW}px;height:${envH}px;background:radial-gradient(circle at 50% 30%, ${envBg2}, ${envBg});color:${pState.text};font-family:'${pState.fontBody}',sans-serif;border:1px solid ${pState.accent}88;padding:24px;page-break-after:always;">
+           style="width:${envW}px;height:${envH}px;${getSurfaceBg()}color:${pState.text};font-family:'Plus Jakarta Sans',sans-serif;border:1px solid ${pState.accent}88;padding:24px;page-break-after:always;">
         ${getBorderHtml()}
         ${getCropMarksHtml()}
         <span class="print-label" style="position:absolute;top:4px;right:10px;font-size:8px;opacity:0.5;letter-spacing:0.12em;text-transform:uppercase;">Envelope Front</span>
@@ -251,8 +242,9 @@
     const small = spec.w < 380;
     const envelopeHtml = buildEnvelopeHtml(spec);
 
-    if (pState.suiteMode === "single") {
-      return envelopeHtml + makeCardShell(spec, spec.label, `
+    if (pState.suiteMode === "single" || pState.suiteMode === "scroll-patrika") {
+      const sSpec = pState.suiteMode === "scroll-patrika" ? { ...spec, w: 360, h: 740 } : spec;
+      return envelopeHtml + makeCardShell(sSpec, pState.suiteMode === "scroll-patrika" ? "Patrika Scroll" : spec.label, `
         <div style="position:relative;z-index:2;">
           <p style="font-family:'Noto Serif Devanagari',serif;color:${pState.accentBright};font-size:12px;">${esc(pState.invocation)}</p>
           <p style="color:${pState.accent};font-size:10px;letter-spacing:0.28em;text-transform:uppercase;font-weight:700;margin-top:4px;">${esc(pState.heading)}</p>
@@ -274,7 +266,7 @@
       `);
     }
 
-    if (pState.suiteMode === "three-card" || pState.suiteMode === "four-card") {
+    if (["three-card", "four-card", "five-card"].includes(pState.suiteMode)) {
       const c1 = makeCardShell(spec, "Card 1 • Main Invite", `
         <div style="position:relative;z-index:2;">
           <p style="font-family:'Noto Serif Devanagari',serif;color:${pState.accentBright};font-size:13px;">${esc(pState.invocation)}</p>
@@ -322,13 +314,13 @@
           <p style="font-size:11px;font-weight:600;">${esc(pState.rsvpContact)}</p>
         </div>
       `);
-      const c4 = pState.suiteMode === "four-card"
+      const c4 = pState.suiteMode === "four-card" || pState.suiteMode === "five-card"
         ? makeCardShell(spec, "Card 4 • Venue & Dress Code", `
             <div style="position:relative;z-index:2;">
               <p style="color:${pState.accent};font-size:10px;letter-spacing:0.28em;text-transform:uppercase;font-weight:700;">Guest Details</p>
               <h2 style="${hStyle}font-size:22px;font-weight:700;margin-top:6px;">Venue &amp; Attire</h2>
             </div>
-            <div style="position:relative;z-index:2;margin:auto 0;space-y:12px;">
+            <div style="position:relative;z-index:2;margin:auto 0;">
               <p style="font-size:13px;font-weight:700;color:${pState.accentBright};">${esc(pState.venue)}</p>
               <p style="font-size:11.5px;opacity:0.85;margin-top:4px;">${esc(pState.address)}</p>
               <div style="margin:16px auto;width:40px;height:1px;background:${pState.accent}66;"></div>
@@ -340,11 +332,30 @@
             </div>
           `)
         : "";
-      return envelopeHtml + c1 + c2 + c3 + c4;
+      const c5 = pState.suiteMode === "five-card"
+        ? makeCardShell(spec, "Card 5 • Travel & Stay", `
+            <div style="position:relative;z-index:2;">
+              <p style="color:${pState.accent};font-size:10px;letter-spacing:0.28em;text-transform:uppercase;font-weight:700;">Hospitality</p>
+              <h2 style="${hStyle}font-size:22px;font-weight:700;margin-top:6px;">Travel &amp; Stay</h2>
+            </div>
+            <div style="position:relative;z-index:2;margin:auto 0;font-size:12px;line-height:1.6;">
+              <p>${esc(pState.travelInfo)}</p>
+              <p style="margin-top:14px;color:${pState.accentBright};font-weight:600;">${esc(pState.venue)}</p>
+              <p style="font-size:11px;opacity:0.8;">${esc(pState.address)}</p>
+            </div>
+            <div style="position:relative;z-index:2;border-top:1px solid ${pState.accent}55;padding-top:12px;">
+              <p style="font-size:10.5px;opacity:0.85;">${esc(pState.rsvpContact)}</p>
+            </div>
+          `)
+        : "";
+      return envelopeHtml + c1 + c2 + c3 + c4 + c5;
     }
 
-    // Two-Sided Classic (Front + Back)
-    const front = makeCardShell(spec, "Front Side", `
+    // Two-Sided / Bi-Fold / Gatefold
+    const label1 = pState.suiteMode === "bifold" ? "Inside Left Panel" : pState.suiteMode === "gatefold" ? "Gatefold Left & Crest" : "Front Side";
+    const label2 = pState.suiteMode === "bifold" ? "Inside Right Panel" : pState.suiteMode === "gatefold" ? "Gatefold Center & Itinerary" : "Back Side";
+
+    const front = makeCardShell(spec, label1, `
       <div style="position:relative;z-index:2;">
         <p style="font-family:'Noto Serif Devanagari',serif;color:${pState.accentBright};font-size:13px;">${esc(pState.invocation)}</p>
         <p style="color:${pState.accent};font-size:10px;letter-spacing:0.3em;text-transform:uppercase;font-weight:700;margin-top:6px;">${esc(pState.heading)}</p>
@@ -361,7 +372,7 @@
       </div>
     `);
 
-    const back = makeCardShell(spec, "Back Side", `
+    const back = makeCardShell(spec, label2, `
       <div style="position:relative;z-index:2;">
         <p style="color:${pState.accent};font-size:10px;letter-spacing:0.28em;text-transform:uppercase;font-weight:700;">With Blessings Of</p>
         <p style="font-size:11.5px;margin-top:6px;line-height:1.5;">${esc(pState.brideParents)}<br>${esc(pState.groomParents)}</p>
@@ -396,7 +407,7 @@
     if (!win) return;
     win.document.write(`<!DOCTYPE html>
 <html><head><title>${esc(pState.brideName)} & ${esc(pState.groomName)} — Print Card & Envelope</title>
-<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:wght@500;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@500;700&family=DM+Serif+Display&family=Great+Vibes&family=Italiana&family=Lora:wght@400;600&family=Marcellus&family=Montserrat:wght@400;600&family=Noto+Serif+Devanagari:wght@500;700&family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Prata&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:wght@500;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@500;700&family=DM+Serif+Display&family=Great+Vibes&family=Italiana&family=Marcellus&family=Noto+Serif+Devanagari:wght@500;700&family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Prata&display=swap" rel="stylesheet">
 <style>
   @page { size: ${spec.cssSize}; margin: 0; }
   html, body { margin:0; padding:16px; background:#111; display:flex; flex-direction:column; align-items:center; gap:20px; }
@@ -426,18 +437,24 @@
 
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-[11px] text-stone-400 mb-1">Card Size (8 Sizes)</label>
+              <label class="block text-[11px] text-stone-400 mb-1">Card Size (12 Sizes)</label>
               <select id="pd-size" class="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-xs text-white">
                 ${Object.entries(PRINT_SIZES).map(([k, s]) => `<option value="${k}" ${pState.size === k ? "selected" : ""}>${esc(s.label)}</option>`).join("")}
               </select>
             </div>
             <div>
-              <label class="block text-[11px] text-stone-400 mb-1">Suite Format</label>
+              <label class="block text-[11px] text-stone-400 mb-1">Suite Format (8 Formats)</label>
               <select id="pd-suite" class="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-xs text-white">
-                <option value="two-sided" ${pState.suiteMode === "two-sided" ? "selected" : ""}>2-Sided (Front + Back)</option>
-                <option value="single" ${pState.suiteMode === "single" ? "selected" : ""}>Single-Sheet Invite</option>
-                <option value="three-card" ${pState.suiteMode === "three-card" ? "selected" : ""}>3-Card Luxury Suite</option>
-                <option value="four-card" ${pState.suiteMode === "four-card" ? "selected" : ""}>4-Card Royal Box Set</option>
+                ${[
+                  ["two-sided", "2-Sided (Front + Back)"],
+                  ["single", "Single-Sheet Invite"],
+                  ["three-card", "3-Card Luxury Suite"],
+                  ["four-card", "4-Card Royal Box Set"],
+                  ["five-card", "5-Card Grand Suite (+ Travel)"],
+                  ["bifold", "Bi-Fold Booklet (Left + Right)"],
+                  ["gatefold", "Royal Gatefold Doors"],
+                  ["scroll-patrika", "Traditional Tall Patrika"],
+                ].map(([v, l]) => `<option value="${v}" ${pState.suiteMode === v ? "selected" : ""}>${l}</option>`).join("")}
               </select>
             </div>
             <div>
@@ -460,25 +477,25 @@
               </select>
             </div>
             <div>
-              <label class="block text-[11px] text-stone-400 mb-1">Paper Finish (6 Textures)</label>
-              <select id="pd-paper" class="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-xs text-white">
-                ${Object.entries(PAPER_FINISHES).map(([v, l]) => `<option value="${v}" ${pState.paperFinish === v ? "selected" : ""}>${l}</option>`).join("")}
-              </select>
-            </div>
-            <div>
               <label class="block text-[11px] text-stone-400 mb-1">Heading Font (10 Fonts)</label>
               <select id="pd-font" class="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-xs text-white">
                 ${["Bodoni Moda", "Cinzel", "Cormorant Garamond", "Playfair Display", "Great Vibes", "Alex Brush", "Italiana", "Marcellus", "Prata", "DM Serif Display"]
                   .map((f) => `<option value="${f}" ${pState.fontHeading === f ? "selected" : ""}>${f}</option>`).join("")}
               </select>
             </div>
-            <div>
-              <label class="block text-[11px] text-stone-400 mb-1">Crest / Ornament (8 Styles)</label>
+            <div class="col-span-2">
+              <label class="block text-[11px] text-stone-400 mb-1">Crest / Ornament (14 Styles)</label>
               <select id="pd-ornament" class="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-xs text-white">
                 ${[
-                  ["monogram-circle", "Monogram Circle"],
-                  ["monogram-diamond", "Monogram Diamond"],
+                  ["monogram-circle", "Monogram Circle Crest"],
+                  ["monogram-diamond", "Monogram Diamond Crest"],
+                  ["monogram-shield", "Royal Coat-of-Arms Shield"],
+                  ["monogram-laurel", "Laurel Wreath Monogram"],
                   ["ganesh", "Sacred Om (ॐ)"],
+                  ["swastik", "Shubh Invocation (॥ श्री ॥)"],
+                  ["ek-onkar", "Ek Onkar (ੴ)"],
+                  ["crescent", "Crescent & Star (☪)"],
+                  ["cross", "Sacred Cross (✝)"],
                   ["crown", "Royal Crown (👑)"],
                   ["floral", "Blossom (🌸)"],
                   ["lotus", "Sacred Lotus (🪷)"],
@@ -493,7 +510,7 @@
           <div class="bg-stone-950 border border-stone-800 rounded-xl p-2.5 space-y-2">
             <div class="flex items-center justify-between">
               <label class="flex items-center gap-2 text-xs font-bold text-amber-300 cursor-pointer">
-                <input type="checkbox" id="pd-include-env" ${pState.includeEnvelope ? "checked" : ""}> ✉️ Include Matching Envelope
+                <input type="checkbox" id="pd-include-env" ${pState.includeEnvelope ? "checked" : ""}> ✉️ Include Matching Envelope (Same Theme)
               </label>
             </div>
             <div class="grid grid-cols-2 gap-2">
@@ -502,7 +519,6 @@
                 <option value="pocket-band" ${pState.envelopeStyle === "pocket-band" ? "selected" : ""}>Royal Pocket Fold + Belly Band</option>
                 <option value="botanical-liner" ${pState.envelopeStyle === "botanical-liner" ? "selected" : ""}>Patterned Inner Liner Flap</option>
                 <option value="euro-flap" ${pState.envelopeStyle === "euro-flap" ? "selected" : ""}>Rounded Euro-Flap</option>
-                <option value="shagun-red" ${pState.envelopeStyle === "shagun-red" ? "selected" : ""}>Traditional Crimson Shagun</option>
                 <option value="vellum-wrap" ${pState.envelopeStyle === "vellum-wrap" ? "selected" : ""}>Vellum Wrap + Gold Band</option>
               </select>
               ${pInput("Envelope To", "envelopeTo", pState.envelopeTo)}
@@ -512,9 +528,10 @@
 
           <!-- Color Palette + Custom Pickers -->
           <div class="space-y-2">
+            <label class="block text-[11px] text-stone-400">Color Palette (14 Presets)</label>
             <select id="pd-palette" class="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-xs text-white">
-              <option value="">-- Choose Color Palette (14 Presets) --</option>
-              ${PRINT_PALETTES.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join("")}
+              <option value="">-- Custom Colors --</option>
+              ${PRINT_PALETTES.map((p) => `<option value="${p.id}" ${pState.paletteId === p.id ? "selected" : ""}>${esc(p.name)}</option>`).join("")}
             </select>
             <div class="grid grid-cols-4 gap-1.5 text-[10px]">
               <label class="bg-stone-950 border border-stone-800 rounded-lg p-1.5 flex flex-col items-center cursor-pointer">
@@ -581,6 +598,7 @@
           pState.eventsSummary = c.events.map((ev) => `${ev.title}: ${ev.dateTime}`).join(" • ");
         }
         if (cl.theme) {
+          pState.paletteId = "";
           pState.bg = cl.theme.bgPrimary || pState.bg;
           pState.bg2 = cl.theme.bgSecondary || pState.bg2;
           pState.accent = cl.theme.accent || pState.accent;
@@ -594,7 +612,6 @@
       document.getElementById("pd-size")?.addEventListener("change", (e) => { pState.size = e.target.value; renderPreview(); });
       document.getElementById("pd-suite")?.addEventListener("change", (e) => { pState.suiteMode = e.target.value; renderPreview(); });
       document.getElementById("pd-border")?.addEventListener("change", (e) => { pState.borderStyle = e.target.value; renderPreview(); });
-      document.getElementById("pd-paper")?.addEventListener("change", (e) => { pState.paperFinish = e.target.value; renderPreview(); });
       document.getElementById("pd-font")?.addEventListener("change", (e) => { pState.fontHeading = e.target.value; renderPreview(); });
       document.getElementById("pd-ornament")?.addEventListener("change", (e) => { pState.ornamentStyle = e.target.value; renderPreview(); });
       document.getElementById("pd-include-env")?.addEventListener("change", (e) => { pState.includeEnvelope = e.target.checked; renderPreview(); });
@@ -604,14 +621,23 @@
       document.getElementById("pd-palette")?.addEventListener("change", (e) => {
         const pal = PRINT_PALETTES.find((x) => x.id === e.target.value);
         if (!pal) return;
-        pState.bg = pal.bg; pState.bg2 = pal.bg2; pState.accent = pal.accent; pState.accentBright = pal.accentBright; pState.text = pal.text;
-        this.mount(clients);
+        pState.paletteId = pal.id;
+        pState.bg = pal.bg;
+        pState.bg2 = pal.bg2;
+        pState.accent = pal.accent;
+        pState.accentBright = pal.accentBright;
+        pState.text = pal.text;
+        const cBg = document.getElementById("pd-col-bg"); if (cBg) cBg.value = pal.bg;
+        const cBg2 = document.getElementById("pd-col-bg2"); if (cBg2) cBg2.value = pal.bg2;
+        const cAcc = document.getElementById("pd-col-acc"); if (cAcc) cAcc.value = pal.accent;
+        const cTxt = document.getElementById("pd-col-txt"); if (cTxt) cTxt.value = pal.text;
+        renderPreview();
       });
 
-      document.getElementById("pd-col-bg")?.addEventListener("input", (e) => { pState.bg = e.target.value; renderPreview(); });
-      document.getElementById("pd-col-bg2")?.addEventListener("input", (e) => { pState.bg2 = e.target.value; renderPreview(); });
-      document.getElementById("pd-col-acc")?.addEventListener("input", (e) => { pState.accent = e.target.value; pState.accentBright = e.target.value; renderPreview(); });
-      document.getElementById("pd-col-txt")?.addEventListener("input", (e) => { pState.text = e.target.value; renderPreview(); });
+      document.getElementById("pd-col-bg")?.addEventListener("input", (e) => { pState.paletteId = ""; pState.bg = e.target.value; renderPreview(); });
+      document.getElementById("pd-col-bg2")?.addEventListener("input", (e) => { pState.paletteId = ""; pState.bg2 = e.target.value; renderPreview(); });
+      document.getElementById("pd-col-acc")?.addEventListener("input", (e) => { pState.paletteId = ""; pState.accent = e.target.value; pState.accentBright = e.target.value; renderPreview(); });
+      document.getElementById("pd-col-txt")?.addEventListener("input", (e) => { pState.paletteId = ""; pState.text = e.target.value; renderPreview(); });
 
       root.querySelectorAll("[data-pd]").forEach((inp) => {
         inp.addEventListener("input", () => {
