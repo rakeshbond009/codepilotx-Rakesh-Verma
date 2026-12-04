@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ishwar &amp; Suzi (Sakshi) — Royal Wedding Invitation | Chandigarh</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#1E0308',
+            mahogany: '#3A0610',
+            velvet: '#4E0917',
+            gold: {
+              DEFAULT: '#D4AF37',
+              bright: '#E5C158',
+              antique: '#9E7B2F',
+              amber: '#FFDF9E',
+            },
+          },
+          fontFamily: {
+            cinzel: ['"Cinzel Decorative"', 'serif'],
+            bodoni: ['"Bodoni Moda"', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --obsidian: #1E0308;
+      --mahogany: #3A0610;
+      --gold-bright: #E5C158;
+      --gold-antique: #9E7B2F;
+      --amber: #FFDF9E;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 18%, #3A0610 0%, #1E0308 65%, #110104 100%);
+      color: #FFDF9E;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Liquid Gold Foil Text & Borders */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #9E7B2F 0%, #E5C158 32%, #FFDF9E 52%, #D4AF37 74%, #9E7B2F 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #9E7B2F 0%, #E5C158 50%, #C59B27 100%);
+      color: #1E0308;
+      box-shadow: 0 6px 22px rgba(229, 193, 88, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .mehfil-card {
+      background: linear-gradient(165deg, rgba(58, 6, 16, 0.86) 0%, rgba(30, 3, 8, 0.94) 100%);
+      border: 1px solid rgba(229, 193, 88, 0.35);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 223, 158, 0.14);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Highlighted Interactive Cue Styling */
+    @keyframes cuePulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(229, 193, 88, 0.65), 0 0 18px rgba(229, 193, 88, 0.25);
+        border-color: rgba(229, 193, 88, 0.9);
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(229, 193, 88, 0), 0 0 28px rgba(255, 223, 158, 0.45);
+        border-color: #FFDF9E;
+      }
+    }
+
+    .interactive-highlight {
+      border: 1.5px solid rgba(229, 193, 88, 0.85);
+      animation: cuePulse 2.3s infinite ease-in-out;
+    }
+
+    @keyframes handSwipe {
+      0%, 100% { transform: translateX(-14px) rotate(-8deg); }
+      50% { transform: translateX(14px) rotate(8deg); }
+    }
+    .animate-hand-swipe {
+      animation: handSwipe 1.6s ease-in-out infinite;
+    }
+
+    @keyframes floatTap {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1.06); }
+    }
+    .animate-tap-cue {
+      animation: floatTap 1.8s ease-in-out infinite;
+    }
+
+    /* Screen-by-Screen Viewport Container */
+    .screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(100dvh - 68px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 16px 16px 36px;
+      opacity: 0;
+      transform: translateX(32px);
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.42s;
+      z-index: 20;
+    }
+
+    .screen.active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+      visibility: visible;
+      z-index: 30;
+    }
+
+    .screen.prev-exit {
+      opacity: 0;
+      transform: translateX(-32px);
+    }
+
+    .screen-inner {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* Custom Scrollbar inside Screen */
+    .screen::-webkit-scrollbar { width: 4px; }
+    .screen::-webkit-scrollbar-track { background: rgba(30, 3, 8, 0.4); }
+    .screen::-webkit-scrollbar-thumb { background: rgba(229, 193, 88, 0.4); border-radius: 99px; }
+
+    /* Cover Overlay (Screen 0) */
+    #cover-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at center, #3A0610 0%, #1E0308 75%, #0F0104 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.75s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s;
+    }
+
+    #cover-overlay.is-dismissed {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .envelope-box {
+      perspective: 1400px;
+      width: 100%;
+      max-width: 360px;
+      height: 460px;
+      position: relative;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 52%;
+      background: linear-gradient(165deg, #4E0917 0%, #2A040B 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 15;
+      border-top: 2px solid #E5C158;
+    }
+
+    .envelope-box.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* 3D Flip Portrait Cards */
+    .flip-perspective {
+      perspective: 1200px;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .flip-card.is-flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 22px;
+      overflow: hidden;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Equalizer Bars */
+    @keyframes eqDance {
+      0%, 100% { height: 4px; }
+      50% { height: 15px; }
+    }
+    .eq-bar-1 { animation: eqDance 0.65s ease-in-out infinite; }
+    .eq-bar-2 { animation: eqDance 0.48s ease-in-out 0.15s infinite; }
+    .eq-bar-3 { animation: eqDance 0.75s ease-in-out 0.25s infinite; }
+  </style>
+</head>
+<body>
+
+  <!-- Attached Wedding Song Audio Player -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="mondamusic-indian-wedding-499177_4.mp3" type="audio/mpeg" />
+    <source src="mondamusic-indian-wedding-499177.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Ambient Candlelit Embers Canvas -->
+  <canvas id="embers-canvas" class="fixed inset-0 pointer-events-none z-10 w-full h-full"></canvas>
+
+  <!-- =========================================================================
+       SCREEN 0: ANIMATED 3D MAROON VELVET ENVELOPE & MOLTEN-GOLD WAX SEAL
+       ========================================================================= -->
+  <div id="cover-overlay" role="dialog" aria-label="Wedding Invitation Envelope">
+    <div class="text-center mb-4 z-20">
+      <p class="font-serif italic text-gold-amber/90 text-sm tracking-widest">॥ श्री गणेशाय नमः ॥</p>
+      <p class="text-[11px] uppercase tracking-[0.26em] text-gold-bright mt-1">A Royal Chandigarh Union</p>
+    </div>
+
+    <div id="envelope-box" class="envelope-box rounded-3xl mehfil-card border-2 border-gold-bright/70 shadow-2xl overflow-hidden flex flex-col justify-between p-5 relative">
+      <!-- Filigree Corner Accents -->
+      <div class="absolute inset-2.5 rounded-2xl border border-gold-bright/35 pointer-events-none z-20"></div>
+
+      <!-- Top Envelope Flap -->
+      <div class="envelope-flap"></div>
+
+      <!-- Inner Invitation Preview -->
+      <div class="relative z-10 text-center pt-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-obsidian/80 border border-gold-bright/50 text-[10px] uppercase tracking-[0.22em] text-gold-amber">
+          16 December 2027 • Chandigarh
+        </span>
+      </div>
+
+      <!-- Center Molten-Gold Wax Seal (Primary Interactive Trigger) -->
+      <div class="relative z-30 flex flex-col items-center my-auto">
+        <button id="wax-seal-btn" type="button"
+                class="interactive-highlight relative w-32 h-32 rounded-full flex flex-col items-center justify-center bg-gradient-to-br from-[#FFDF9E] via-[#E5C158] to-[#9E7B2F] text-obsidian shadow-2xl cursor-pointer active:scale-95 transition-transform"
+                aria-label="Tap the Golden Wax Seal to Open Invitation">
+          <span class="absolute inset-2 rounded-full border-2 border-dashed border-obsidian/55"></span>
+          <span class="font-cinzel text-3xl font-black tracking-wider leading-none">I &amp; S</span>
+          <span class="text-[9px] font-bold uppercase tracking-[0.2em] mt-1 text-obsidian/85">Royal Seal</span>
+        </button>
+
+        <!-- High-Visibility Action Badge -->
+        <div class="mt-4 animate-tap-cue inline-flex items-center gap-2 px-4 py-2 rounded-full bg-obsidian/95 border border-gold-bright shadow-lg">
+          <span class="text-gold-bright text-sm">👆</span>
+          <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-gold-amber">
+            ✦ Tap the Golden Wax Seal to Open
+          </span>
+        </div>
+      </div>
+
+      <!-- Bottom Envelope Names -->
+      <div class="relative z-20 text-center pb-2">
+        <h1 class="font-cinzel text-2xl font-bold gold-gradient-text tracking-wide">Ishwar &amp; Suzi</h1>
+        <p class="font-serif italic text-gold-amber/80 text-sm">(Sakshi)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SCREEN 1: CINEMATIC WEDDING TEASER & GOLD-FOIL SCRATCH MUHURAT
+       ========================================================================= -->
+  <main id="screen-1" class="screen active" data-step="1">
+    <div class="screen-inner space-y-5">
+      <!-- Header -->
+      <header class="text-center pt-1">
+        <p class="text-[10px] uppercase tracking-[0.28em] text-gold-bright font-semibold">Chapter I • The Prelude</p>
+        <h2 class="font-cinzel text-2xl sm:text-3xl font-bold gold-gradient-text mt-1">Ishwar &amp; Suzi (Sakshi)</h2>
+        <p class="font-serif italic text-gold-amber/85 text-base">Cordially invite you to their royal celebration in Chandigarh</p>
+      </header>
+
+      <!-- 16:9 Theater-Framed Cinematic Teaser -->
+      <section class="mehfil-card rounded-3xl p-3.5 interactive-highlight">
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span class="text-[10px] uppercase tracking-[0.2em] text-gold-bright font-bold">✦ Royal Teaser Film</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-obsidian border border-gold-bright/50 text-[10px] text-gold-amber font-semibold">
+            ✦ Tap Play / Scrub Bar
+          </span>
+        </div>
+
+        <div class="relative w-full aspect-video rounded-2xl overflow-hidden border border-gold-bright/50 bg-obsidian">
+          <canvas id="intro-video-canvas" class="w-full h-full block"></canvas>
+        </div>
+
+        <!-- Video Controls -->
+        <div class="mt-3 flex items-center gap-2.5 px-1">
+          <button id="video-play-btn" type="button" class="gold-btn px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider active:scale-95 transition">
+            Pause
+          </button>
+          <button id="video-replay-btn" type="button" class="px-3 py-1.5 rounded-full bg-obsidian border border-gold-bright/50 text-gold-amber text-xs font-semibold active:scale-95 transition">
+            ↺ Replay
+          </button>
+          <input id="video-scrubber" type="range" min="0" max="100" value="0" aria-label="Scrub video timeline"
+                 class="flex-1 accent-[#E5C158] cursor-pointer h-1.5 bg-obsidian rounded-lg" />
+        </div>
+      </section>
+
+      <!-- Interactive Gold-Foil Scratch Card -->
+      <section class="mehfil-card rounded-3xl p-4 text-center interactive-highlight">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-obsidian border border-gold-bright mb-2.5">
+          <span class="animate-hand-swipe inline-block text-sm">👆</span>
+          <span class="text-[10px] font-bold uppercase tracking-[0.15em] text-gold-bright">
+            ✦ Rub Gold Foil With Finger to Reveal Muhurat
+          </span>
+        </div>
+
+        <div class="relative w-full h-44 rounded-2xl overflow-hidden border-2 border-gold-bright/70 bg-gradient-to-br from-[#2B040B] via-[#4A0815] to-[#1E0308] flex flex-col items-center justify-center p-4 select-none">
+          <!-- Underlying Revealed Muhurat -->
+          <p class="text-[10px] uppercase tracking-[0.24em] text-gold-bright font-bold">Auspicious Pheras Muhurat</p>
+          <h3 class="font-bodoni text-xl sm:text-2xl font-bold text-gold-amber mt-1">Thursday, 16 December 2027</h3>
+          <p class="font-serif text-lg text-white font-semibold mt-0.5">10:30 AM IST onwards</p>
+          <p class="text-xs text-gold-bright/90 mt-1">The Oberoi Sukhvilas, New Chandigarh</p>
+
+          <!-- Scratchable Metallic Gold Canvas -->
+          <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full cursor-crosshair touch-none z-10"></canvas>
+        </div>
+
+        <div class="mt-2.5 flex items-center justify-between text-[11px] text-gold-amber/80 px-1">
+          <span id="scratch-status">Scratched: 0%</span>
+          <button id="btn-reveal-scratch" type="button" class="underline text-gold-bright font-semibold hover:text-white">
+            Reveal Instantly
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       SCREEN 2: THE COUPLE, FAMILIES & LIVE COUNTDOWN
+       ========================================================================= -->
+  <main id="screen-2" class="screen" data-step="2">
+    <div class="screen-inner space-y-5">
+      <header class="text-center pt-1">
+        <p class="text-[10px] uppercase tracking-[0.28em] text-gold-bright font-semibold">Chapter II • The Union</p>
+        <h2 class="font-cinzel text-2xl font-bold gold-gradient-text mt-1">Bride &amp; Groom</h2>
+        <div class="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-obsidian border border-gold-bright/70 animate-tap-cue">
+          <span class="text-xs">🔄</span>
+          <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-gold-amber">
+            ✦ Tap Either Portrait Card to Flip &amp; Read Family Blessing
+          </span>
+        </div>
+      </header>
+
+      <!-- Couple 3D Flip Portrait Cards (Realistic Photography) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- BRIDE CARD -->
+        <div class="flip-card flip-perspective" role="button" tabindex="0" aria-label="Bride Ishwar portrait card, tap to flip">
+          <div class="flip-inner interactive-highlight rounded-[22px]">
+            <!-- Front -->
+            <div class="flip-front mehfil-card flex flex-col">
+              <div class="relative h-60 w-full overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1610173827002-62c0f1f05d04?auto=format&fit=crop&w=800&q=80"
+                     alt="Bride Ishwar in royal Indian bridal attire"
+                     class="w-full h-full object-cover object-top" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#1E0308] via-transparent to-transparent"></div>
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-obsidian/90 border border-gold-bright text-[10px] font-bold uppercase tracking-wider text-gold-amber">
+                  🔄 Tap to Flip
+                </span>
+              </div>
+              <div class="p-4 text-center flex-1 flex flex-col justify-center">
+                <span class="text-[10px] uppercase tracking-[0.24em] text-gold-bright font-bold">The Bride</span>
+                <h3 class="font-cinzel text-2xl font-bold text-gold-amber mt-0.5">Ishwar</h3>
+                <p class="font-serif text-sm text-gold-amber/90 mt-1">
+                  Beloved Daughter of<br />
+                  <strong class="text-white">Mr. Rajesh &amp; Mrs. Sunita Sharma</strong>
+                </p>
+              </div>
+            </div>
+            <!-- Back -->
+            <div class="flip-back mehfil-card p-6 flex flex-col items-center justify-center text-center border-2 border-gold-bright">
+              <span class="text-2xl mb-2">🪔</span>
+              <p class="text-[10px] uppercase tracking-[0.22em] text-gold-bright font-bold">Sharma Family Blessing</p>
+              <h4 class="font-bodoni text-xl font-bold text-white mt-1">Ishwar</h4>
+              <div class="w-12 h-[1px] bg-gold-bright my-3"></div>
+              <p class="font-serif italic text-base text-gold-amber leading-relaxed">
+                “With boundless joy and gratitude, Mr. Rajesh &amp; Mrs. Sunita Sharma invite your blessings as our beloved daughter Ishwar steps into a lifetime of love, grace, and togetherness.”
+              </p>
+              <span class="mt-4 px-3 py-1 rounded-full bg-obsidian border border-gold-bright/60 text-[10px] uppercase tracking-widest text-gold-bright">
+                ↺ Tap Card to Flip Back
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- GROOM CARD -->
+        <div class="flip-card flip-perspective" role="button" tabindex="0" aria-label="Groom Suzi (Sakshi) portrait card, tap to flip">
+          <div class="flip-inner interactive-highlight rounded-[22px]">
+            <!-- Front -->
+            <div class="flip-front mehfil-card flex flex-col">
+              <div class="relative h-60 w-full overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1597892657493-6847b9640bac?auto=format&fit=crop&w=800&q=80"
+                     alt="Groom Suzi (Sakshi) in royal Indian sherwani"
+                     class="w-full h-full object-cover object-top" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#1E0308] via-transparent to-transparent"></div>
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-obsidian/90 border border-gold-bright text-[10px] font-bold uppercase tracking-wider text-gold-amber">
+                  🔄 Tap to Flip
+                </span>
+              </div>
+              <div class="p-4 text-center flex-1 flex flex-col justify-center">
+                <span class="text-[10px] uppercase tracking-[0.24em] text-gold-bright font-bold">The Groom</span>
+                <h3 class="font-cinzel text-2xl font-bold text-gold-amber mt-0.5">Suzi <span class="font-serif text-lg">(Sakshi)</span></h3>
+                <p class="font-serif text-sm text-gold-amber/90 mt-1">
+                  Beloved Son of<br />
+                  <strong class="text-white">Mr. Madan Lal &amp; Mrs. Pinky Devi</strong>
+                </p>
+              </div>
+            </div>
+            <!-- Back -->
+            <div class="flip-back mehfil-card p-6 flex flex-col items-center justify-center text-center border-2 border-gold-bright">
+              <span class="text-2xl mb-2">👑</span>
+              <p class="text-[10px] uppercase tracking-[0.22em] text-gold-bright font-bold">Family Blessing</p>
+              <h4 class="font-bodoni text-xl font-bold text-white mt-1">Suzi (Sakshi)</h4>
+              <div class="w-12 h-[1px] bg-gold-bright my-3"></div>
+              <p class="font-serif italic text-base text-gold-amber leading-relaxed">
+                “Mr. Madan Lal &amp; Mrs. Pinky Devi joyfully welcome you to celebrate the sacred union of our beloved son Suzi (Sakshi) with Ishwar in the royal heart of Chandigarh.”
+              </p>
+              <span class="mt-4 px-3 py-1 rounded-full bg-obsidian border border-gold-bright/60 text-[10px] uppercase tracking-widest text-gold-bright">
+                ↺ Tap Card to Flip Back
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Countdown + Add to Calendar -->
+      <section class="mehfil-card rounded-3xl p-5 text-center border border-gold-bright/50">
+        <p class="text-[10px] uppercase tracking-[0.24em] text-gold-bright font-bold">Counting Every Heartbeat</p>
+        <h3 class="font-bodoni text-xl font-bold text-white mt-0.5 mb-4">16 December 2027 • 10:30 AM IST</h3>
+
+        <div class="grid grid-cols-4 gap-2 mb-4">
+          <div class="bg-obsidian/90 border border-gold-bright/50 rounded-2xl py-3">
+            <div id="cd-days" class="font-cinzel text-2xl font-bold text-gold-bright">00</div>
+            <div class="text-[10px] uppercase tracking-widest text-gold-amber/80 mt-0.5">Days</div>
+          </div>
+          <div class="bg-obsidian/90 border border-gold-bright/50 rounded-2xl py-3">
+            <div id="cd-hours" class="font-cinzel text-2xl font-bold text-gold-bright">00</div>
+            <div class="text-[10px] uppercase tracking-widest text-gold-amber/80 mt-0.5">Hours</div>
+          </div>
+          <div class="bg-obsidian/90 border border-gold-bright/50 rounded-2xl py-3">
+            <div id="cd-mins" class="font-cinzel text-2xl font-bold text-gold-bright">00</div>
+            <div class="text-[10px] uppercase tracking-widest text-gold-amber/80 mt-0.5">Mins</div>
+          </div>
+          <div class="bg-obsidian/90 border border-gold-bright/50 rounded-2xl py-3">
+            <div id="cd-secs" class="font-cinzel text-2xl font-bold text-gold-bright">00</div>
+            <div class="text-[10px] uppercase tracking-widest text-gold-amber/80 mt-0.5">Secs</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Ishwar+%26+Suzi+%28Sakshi%29+Royal+Wedding&dates=20271216T050000Z/20271216T173000Z&details=Royal+Indian+Wedding+of+Ishwar+and+Suzi+%28Sakshi%29+in+Chandigarh.&location=The+Oberoi+Sukhvilas%2C+Siswan+Forest+Range%2C+New+Chandigarh"
+             target="_blank" rel="noopener noreferrer"
+             class="interactive-highlight gold-btn py-2.5 px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition">
+            <span>📅</span> ✦ Add to Google Calendar
+          </a>
+          <button id="btn-download-ics" type="button"
+                  class="py-2.5 px-4 rounded-full bg-obsidian border border-gold-bright/70 text-gold-amber text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition">
+            <span>⬇</span> Download .ICS Invite
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       SCREEN 3: CHANDIGARH WEDDING ITINERARY & GOOGLE MAPS
+       ========================================================================= -->
+  <main id="screen-3" class="screen" data-step="3">
+    <div class="screen-inner space-y-4">
+      <header class="text-center pt-1">
+        <p class="text-[10px] uppercase tracking-[0.28em] text-gold-bright font-semibold">Chapter III • Royal Festivities</p>
+        <h2 class="font-cinzel text-2xl font-bold gold-gradient-text mt-1">Chandigarh Itinerary</h2>
+        <p class="text-[11px] text-gold-amber/85 mt-1">✦ Tap day tabs to filter • Tap Maps for live navigation</p>
+      </header>
+
+      <!-- Day Filter Tabs -->
+      <div class="flex items-center justify-center gap-2 flex-wrap interactive-highlight rounded-2xl p-2 bg-obsidian/70">
+        <button type="button" data-filter="all" class="day-tab gold-btn px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition">All Events</button>
+        <button type="button" data-filter="14" class="day-tab px-3.5 py-1.5 rounded-full bg-obsidian border border-gold-bright/40 text-gold-amber text-xs font-semibold uppercase tracking-wider transition">14 Dec</button>
+        <button type="button" data-filter="15" class="day-tab px-3.5 py-1.5 rounded-full bg-obsidian border border-gold-bright/40 text-gold-amber text-xs font-semibold uppercase tracking-wider transition">15 Dec</button>
+        <button type="button" data-filter="16" class="day-tab px-3.5 py-1.5 rounded-full bg-obsidian border border-gold-bright/40 text-gold-amber text-xs font-semibold uppercase tracking-wider transition">16 Dec</button>
+      </div>
+
+      <!-- Event Cards -->
+      <div id="events-list" class="space-y-3.5">
+        <!-- Event 1 -->
+        <article class="event-card mehfil-card rounded-3xl p-4 border border-gold-bright/45" data-day="14">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                Tue, 14 Dec 2027 • 11:00 AM
+              </span>
+              <h3 class="font-bodoni text-xl font-bold text-white mt-1.5">Mehendi &amp; Haldi Mehfil</h3>
+              <p class="font-serif text-base text-gold-bright font-semibold">Hyatt Regency Chandigarh</p>
+              <p class="text-xs text-gold-amber/75 mt-0.5">178 Industrial Area Phase I, Chandigarh 160002</p>
+            </div>
+            <span class="text-2xl">🌼</span>
+          </div>
+          <div class="mt-2.5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian/90 border border-gold-bright/35 text-[11px] text-gold-amber">
+            <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
+            Dress Code: Sunlit Yellow &amp; Emerald Green
+          </div>
+          <div class="mt-3 grid grid-cols-2 gap-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Chandigarh+Industrial+Area+Phase+1" target="_blank" rel="noopener noreferrer"
+               class="gold-btn py-2 px-3 rounded-full text-[11px] font-bold uppercase tracking-wider text-center active:scale-95 transition">
+              📍 ✦ Open Google Maps
+            </a>
+            <button type="button" data-copy="Hyatt Regency Chandigarh, 178 Industrial Area Phase I, Chandigarh 160002"
+                    class="copy-addr-btn py-2 px-3 rounded-full bg-obsidian border border-gold-bright/60 text-gold-amber text-[11px] font-bold uppercase tracking-wider active:scale-95 transition">
+              📋 Copy Address
+            </button>
+          </div>
+        </article>
+
+        <!-- Event 2 -->
+        <article class="event-card mehfil-card rounded-3xl p-4 border border-gold-bright/45" data-day="15">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/50 text-[10px] font-bold uppercase tracking-wider text-purple-200">
+                Wed, 15 Dec 2027 • 7:30 PM
+              </span>
+              <h3 class="font-bodoni text-xl font-bold text-white mt-1.5">Sangeet &amp; Sufi Night</h3>
+              <p class="font-serif text-base text-gold-bright font-semibold">JW Marriott Chandigarh</p>
+              <p class="text-xs text-gold-amber/75 mt-0.5">Plot No. 6, Sector 35B, Dakshin Marg, Chandigarh 160035</p>
+            </div>
+            <span class="text-2xl">🎶</span>
+          </div>
+          <div class="mt-2.5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian/90 border border-gold-bright/35 text-[11px] text-gold-amber">
+            <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
+            Dress Code: Royal Jewel Tones &amp; Indo-Western
+          </div>
+          <div class="mt-3 grid grid-cols-2 gap-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=JW+Marriott+Hotel+Chandigarh+Sector+35B" target="_blank" rel="noopener noreferrer"
+               class="gold-btn py-2 px-3 rounded-full text-[11px] font-bold uppercase tracking-wider text-center active:scale-95 transition">
+              📍 ✦ Open Google Maps
+            </a>
+            <button type="button" data-copy="JW Marriott Chandigarh, Plot No. 6, Sector 35B, Dakshin Marg, Chandigarh 160035"
+                    class="copy-addr-btn py-2 px-3 rounded-full bg-obsidian border border-gold-bright/60 text-gold-amber text-[11px] font-bold uppercase tracking-wider active:scale-95 transition">
+              📋 Copy Address
+            </button>
+          </div>
+        </article>
+
+        <!-- Event 3 -->
+        <article class="event-card mehfil-card rounded-3xl p-4 border-2 border-gold-bright/80" data-day="16">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-red-500/25 border border-gold-bright text-[10px] font-bold uppercase tracking-wider text-gold-bright">
+                Thu, 16 Dec 2027 • 10:30 AM
+              </span>
+              <h3 class="font-bodoni text-xl font-bold text-white mt-1.5">Royal Wedding Ceremony (Pheras)</h3>
+              <p class="font-serif text-base text-gold-bright font-semibold">The Oberoi Sukhvilas, New Chandigarh</p>
+              <p class="text-xs text-gold-amber/75 mt-0.5">Pallanpur P.O., Sialba Majri, Siswan Forest Range, New Chandigarh</p>
+            </div>
+            <span class="text-2xl">🔥</span>
+          </div>
+          <div class="mt-2.5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian/90 border border-gold-bright/45 text-[11px] text-gold-amber">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+            Dress Code: Regal Maroon &amp; Antique Gold
+          </div>
+          <div class="mt-3 grid grid-cols-2 gap-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=The+Oberoi+Sukhvilas+Spa+Resort+New+Chandigarh" target="_blank" rel="noopener noreferrer"
+               class="gold-btn py-2 px-3 rounded-full text-[11px] font-bold uppercase tracking-wider text-center active:scale-95 transition">
+              📍 ✦ Open Google Maps
+            </a>
+            <button type="button" data-copy="The Oberoi Sukhvilas Spa Resort, Pallanpur P.O., Siswan Forest Range, New Chandigarh"
+                    class="copy-addr-btn py-2 px-3 rounded-full bg-obsidian border border-gold-bright/60 text-gold-amber text-[11px] font-bold uppercase tracking-wider active:scale-95 transition">
+              📋 Copy Address
+            </button>
+          </div>
+        </article>
+
+        <!-- Event 4 -->
+        <article class="event-card mehfil-card rounded-3xl p-4 border border-gold-bright/45" data-day="16">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-gold-bright/60 text-[10px] font-bold uppercase tracking-wider text-gold-amber">
+                Thu, 16 Dec 2027 • 8:00 PM
+              </span>
+              <h3 class="font-bodoni text-xl font-bold text-white mt-1.5">Grand Candlelit Reception</h3>
+              <p class="font-serif text-base text-gold-bright font-semibold">Taj Chandigarh</p>
+              <p class="text-xs text-gold-amber/75 mt-0.5">Block No. 9, Sector 17A, Chandigarh 160017</p>
+            </div>
+            <span class="text-2xl">🥂</span>
+          </div>
+          <div class="mt-2.5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian/90 border border-gold-bright/35 text-[11px] text-gold-amber">
+            <span class="w-2.5 h-2.5 rounded-full bg-neutral-900 border border-gold-bright"></span>
+            Dress Code: Black Tie &amp; Royal Silk Sarees
+          </div>
+          <div class="mt-3 grid grid-cols-2 gap-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=Taj+Chandigarh+Sector+17A" target="_blank" rel="noopener noreferrer"
+               class="gold-btn py-2 px-3 rounded-full text-[11px] font-bold uppercase tracking-wider text-center active:scale-95 transition">
+              📍 ✦ Open Google Maps
+            </a>
+            <button type="button" data-copy="Taj Chandigarh, Block No. 9, Sector 17A, Chandigarh 160017"
+                    class="copy-addr-btn py-2 px-3 rounded-full bg-obsidian border border-gold-bright/60 text-gold-amber text-[11px] font-bold uppercase tracking-wider active:scale-95 transition">
+              📋 Copy Address
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       SCREEN 4: CHANDIGARH CHRONICLES (REALISTIC GALLERY + WORKING EXPAND)
+       ========================================================================= -->
+  <main id="screen-4" class="screen" data-step="4">
+    <div class="screen-inner space-y-4">
+      <header class="text-center pt-1">
+        <p class="text-[10px] uppercase tracking-[0.28em] text-gold-bright font-semibold">Chapter IV • Captured Memories</p>
+        <h2 class="font-cinzel text-2xl font-bold gold-gradient-text mt-1">Chandigarh Chronicles</h2>
+        <div class="mt-2 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-obsidian border border-gold-bright animate-tap-cue">
+          <span class="text-gold-bright text-xs">⤢</span>
+          <span class="text-[10px] font-bold uppercase tracking-[0.15em] text-gold-amber">
+            ✦ Tap Any Photo Card or Expand Button for Fullscreen
+          </span>
+        </div>
+      </header>
+
+      <!-- 2-Column Realistic Photo Grid (Rendered & Wired via JS) -->
+      <div id="chronicles-grid" class="grid grid-cols-2 gap-3.5"></div>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       SCREEN 5: RSVP ROYAL PASS, BLESSINGS WALL & WHATSAPP SHARE
+       ========================================================================= -->
+  <main id="screen-5" class="screen" data-step="5">
+    <div class="screen-inner space-y-5">
+      <header class="text-center pt-1">
+        <p class="text-[10px] uppercase tracking-[0.28em] text-gold-bright font-semibold">Chapter V • Your Presence</p>
+        <h2 class="font-cinzel text-2xl font-bold gold-gradient-text mt-1">Royal RSVP &amp; Blessings</h2>
+        <p class="text-[11px] text-gold-amber/85 mt-0.5">✦ Confirm attendance below to generate your Royal Guest Pass</p>
+      </header>
+
+      <!-- RSVP Form Card -->
+      <section id="rsvp-section" class="mehfil-card rounded-3xl p-5 interactive-highlight">
+        <form id="rsvp-form" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="rsvp-name" class="block text-[11px] font-bold uppercase tracking-wider text-gold-bright mb-1">Full Name *</label>
+              <input id="rsvp-name" name="guest_name" type="text" required placeholder="e.g., Aarav Malhotra"
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/90 border border-gold-bright/50 text-sm text-white placeholder-gold-amber/40 focus:outline-none focus:border-gold-bright" />
+            </div>
+            <div>
+              <label for="rsvp-phone" class="block text-[11px] font-bold uppercase tracking-wider text-gold-bright mb-1">WhatsApp / Phone *</label>
+              <input id="rsvp-phone" name="guest_phone" type="tel" required placeholder="+91 98765 43210"
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/90 border border-gold-bright/50 text-sm text-white placeholder-gold-amber/40 focus:outline-none focus:border-gold-bright" />
+            </div>
+          </div>
+
+          <!-- Attendance Toggle -->
+          <div>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-gold-bright mb-1.5">✦ Tap to Select Attendance</span>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-attend="Joyfully Accepts"
+                      class="attend-btn gold-btn py-2.5 px-3 rounded-xl text-xs font-bold uppercase tracking-wider transition">
+                ✓ Joyfully Accepts
+              </button>
+              <button type="button" data-attend="Regretfully Declines"
+                      class="attend-btn py-2.5 px-3 rounded-xl bg-obsidian border border-gold-bright/40 text-gold-amber text-xs font-semibold uppercase tracking-wider transition">
+                ✕ Regretfully Declines
+              </button>
+            </div>
+            <input type="hidden" id="rsvp-attending" name="attending" value="Joyfully Accepts" />
+          </div>
+
+          <!-- Guest Stepper -->
+          <div class="flex items-center justify-between bg-obsidian/80 border border-gold-bright/40 rounded-2xl px-4 py-2.5">
+            <div>
+              <span class="block text-xs font-bold text-white">Number of Guests</span>
+              <span class="text-[10px] text-gold-amber/75">✦ Tap − or + to adjust</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <button id="guest-minus" type="button" class="w-9 h-9 rounded-full bg-mahogany border border-gold-bright text-gold-bright font-bold text-lg active:scale-90 transition">−</button>
+              <span id="guest-count-val" class="font-cinzel text-xl font-bold text-white w-6 text-center">2</span>
+              <button id="guest-plus" type="button" class="w-9 h-9 rounded-full gold-btn font-bold text-lg active:scale-90 transition">+</button>
+            </div>
+            <input type="hidden" id="rsvp-guests" name="guest_count" value="2" />
+          </div>
+
+          <!-- Event Selection Checkboxes -->
+          <div>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-gold-bright mb-1.5">✦ Select Events Attending</span>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-obsidian/80 border border-gold-bright/35 cursor-pointer">
+                <input type="checkbox" name="events[]" value="Mehendi & Haldi" checked class="accent-[#E5C158] w-4 h-4" />
+                <span class="text-gold-amber">Mehendi &amp; Haldi</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-obsidian/80 border border-gold-bright/35 cursor-pointer">
+                <input type="checkbox" name="events[]" value="Sangeet Night" checked class="accent-[#E5C158] w-4 h-4" />
+                <span class="text-gold-amber">Sangeet Night</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-obsidian/80 border border-gold-bright/35 cursor-pointer">
+                <input type="checkbox" name="events[]" value="Royal Pheras" checked class="accent-[#E5C158] w-4 h-4" />
+                <span class="text-gold-amber">Royal Pheras</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-obsidian/80 border border-gold-bright/35 cursor-pointer">
+                <input type="checkbox" name="events[]" value="Grand Reception" checked class="accent-[#E5C158] w-4 h-4" />
+                <span class="text-gold-amber">Grand Reception</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full gold-btn py-3.5 rounded-full text-xs font-extrabold uppercase tracking-[0.18em] active:scale-95 transition">
+            ✦ Tap to Generate Royal Guest Pass
+          </button>
+        </form>
+
+        <!-- Confirmed Royal Guest Pass (Shown after RSVP Submit) -->
+        <div id="royal-pass-card" class="hidden mt-4 rounded-2xl p-5 bg-gradient-to-br from-[#2C040C] via-[#4A0815] to-[#1E0308] border-2 border-gold-bright text-center shadow-2xl">
+          <p class="text-[10px] uppercase tracking-[0.26em] text-gold-bright font-bold">✦ Official Royal Invitation Pass ✦</p>
+          <h3 class="font-cinzel text-xl font-bold text-white mt-1">Ishwar &amp; Suzi (Sakshi)</h3>
+          <div class="w-16 h-[1px] bg-gold-bright mx-auto my-2.5"></div>
+          <p id="pass-guest-name" class="font-bodoni text-lg font-bold text-gold-amber">Honored Guest</p>
+          <p id="pass-details" class="text-xs text-white/90 mt-1">Joyfully Accepts • 2 Guests</p>
+          <p id="pass-events" class="text-[11px] text-gold-bright mt-1">All Festivities</p>
+          <div class="mt-3 inline-block px-4 py-1.5 rounded-lg bg-obsidian border border-gold-bright/60 font-mono text-xs text-gold-bright tracking-widest">
+            PASS CODE: <span id="pass-code">CHD-2027-884</span>
+          </div>
+          <div class="mt-3">
+            <button id="btn-edit-rsvp" type="button" class="text-[11px] underline text-gold-amber hover:text-white">
+              Modify RSVP Details
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Digital Blessings Wall -->
+      <section class="mehfil-card rounded-3xl p-5 border border-gold-bright/45">
+        <h3 class="font-bodoni text-lg font-bold text-gold-bright">Digital Blessings Wall</h3>
+        <p class="text-xs text-gold-amber/80 mb-3">Leave a warm blessing for Ishwar &amp; Suzi (Sakshi)</p>
+        <div class="flex gap-2 mb-3">
+          <input id="blessing-input" type="text" placeholder="Write your wishes for the couple..."
+                 class="flex-1 px-3.5 py-2 rounded-xl bg-obsidian/90 border border-gold-bright/45 text-xs text-white placeholder-gold-amber/40 focus:outline-none focus:border-gold-bright" />
+          <button id="btn-post-blessing" type="button" class="gold-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider active:scale-95 transition">
+            Post
+          </button>
+        </div>
+        <div id="blessings-list" class="space-y-2 max-h-36 overflow-y-auto pr-1"></div>
+      </section>
+
+      <!-- One-Tap WhatsApp Share -->
+      <button id="btn-whatsapp-share" type="button"
+              class="interactive-highlight w-full py-3.5 px-5 rounded-full bg-gradient-to-r from-[#128C7E] to-[#25D366] text-white font-bold text-xs uppercase tracking-[0.16em] shadow-xl flex items-center justify-center gap-2 active:scale-95 transition">
+        <span>💬</span> ✦ Share Invitation on WhatsApp
+      </button>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       FIXED FLOATING MUSIC PLAY/PAUSE EQUALIZER BUTTON (ABOVE BOTTOM BAR)
+       ========================================================================= -->
+  <button id="music-toggle-btn" type="button"
+          style="position: fixed; bottom: 78px; right: 16px; z-index: 9999;"
+          class="interactive-highlight w-12 h-12 rounded-full bg-gradient-to-br from-[#3A0610] to-[#1E0308] text-gold-bright shadow-2xl flex items-center justify-center active:scale-90 transition"
+          aria-label="Play or pause wedding music" title="Play / Pause Music">
+    <svg id="music-icon-play" class="w-5 h-5 translate-x-[1px]" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M8 5v14l11-7z" />
+    </svg>
+    <div id="music-icon-eq" class="hidden items-end gap-[3px] h-4">
+      <span class="w-[3px] bg-gold-bright rounded-full eq-bar-1"></span>
+      <span class="w-[3px] bg-gold-bright rounded-full eq-bar-2"></span>
+      <span class="w-[3px] bg-gold-bright rounded-full eq-bar-3"></span>
+    </div>
+  </button>
+
+  <!-- =========================================================================
+       LOCKED PERSISTENT BOTTOM NAVIGATION BAR (PREVIOUS / STEP DOTS / NEXT)
+       ========================================================================= -->
+  <nav id="bottom-nav"
+       style="position: fixed; bottom: 0; left: 0; right: 0; height: 68px; z-index: 9998;"
+       class="bg-[#160206]/95 backdrop-blur-md border-t border-gold-bright/50 px-3 sm:px-6 flex items-center justify-between shadow-[0_-10px_30px_rgba(0,0,0,0.85)]"
+       aria-label="Invitation Screen Navigation">
+
+    <!-- Previous Button -->
+    <button id="nav-prev-btn" type="button"
+            class="px-3.5 py-2.5 rounded-full bg-mahogany/90 border border-gold-bright/50 text-gold-amber text-xs font-bold uppercase tracking-wider flex items-center gap-1 disabled:opacity-35 disabled:pointer-events-none active:scale-95 transition">
+      <span>←</span> Prev
+    </button>
+
+    <!-- Center Step Indicator & Clickable Progress Dots -->
+    <div class="flex flex-col items-center">
+      <span id="step-label" class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-bright">
+        Step 1 of 5
+      </span>
+      <div id="step-dots" class="flex items-center gap-2 mt-1.5">
+        <button type="button" data-goto="1" class="step-dot w-6 h-2 rounded-full bg-gold-bright transition-all" aria-label="Go to Step 1"></button>
+        <button type="button" data-goto="2" class="step-dot w-2 h-2 rounded-full bg-gold-bright/35 transition-all" aria-label="Go to Step 2"></button>
+        <button type="button" data-goto="3" class="step-dot w-2 h-2 rounded-full bg-gold-bright/35 transition-all" aria-label="Go to Step 3"></button>
+        <button type="button" data-goto="4" class="step-dot w-2 h-2 rounded-full bg-gold-bright/35 transition-all" aria-label="Go to Step 4"></button>
+        <button type="button" data-goto="5" class="step-dot w-2 h-2 rounded-full bg-gold-bright/35 transition-all" aria-label="Go to Step 5"></button>
+      </div>
+    </div>
+
+    <!-- Glowing Gold Next Button -->
+    <button id="nav-next-btn" type="button"
+            class="interactive-highlight gold-btn px-4 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider flex items-center gap-1 active:scale-95 transition">
+      <span id="nav-next-text">Next</span> <span>→</span>
+    </button>
+  </nav>
+
+  <!-- =========================================================================
+       FULL-SCREEN LIGHTBOX MODAL FOR CHANDIGARH CHRONICLES (Z-INDEX: 10000)
+       ========================================================================= -->
+  <div id="lightbox-modal"
+       style="z-index: 10000;"
+       class="hidden fixed inset-0 bg-black/92 backdrop-blur-md flex flex-col items-center justify-center p-4"
+       role="dialog" aria-modal="true" aria-label="Expanded Memory Photo">
+    <div class="w-full max-w-lg mehfil-card rounded-3xl overflow-hidden border-2 border-gold-bright shadow-2xl relative">
+      <!-- Top Close Bar -->
+      <div class="flex items-center justify-between px-4 py-3 bg-obsidian/95 border-b border-gold-bright/40">
+        <span id="lb-counter" class="text-[11px] font-bold uppercase tracking-widest text-gold-bright">Memory 1 of 6</span>
+        <button id="lb-close-btn" type="button"
+                class="px-3.5 py-1 rounded-full bg-mahogany border border-gold-bright text-gold-amber text-xs font-bold uppercase tracking-wider hover:bg-gold-bright hover:text-obsidian transition">
+          ✕ Close
+        </button>
+      </div>
+
+      <!-- Large Realistic Photo -->
+      <div class="relative w-full h-72 sm:h-96 bg-obsidian">
+        <img id="lb-img" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+
+      <!-- Caption & Controls -->
+      <div class="p-4 text-center">
+        <p id="lb-location" class="text-[10px] uppercase tracking-[0.22em] text-gold-bright font-bold">Chandigarh</p>
+        <h3 id="lb-title" class="font-bodoni text-xl font-bold text-white mt-0.5">Title</h3>
+        <p id="lb-story" class="font-serif italic text-sm text-gold-amber/90 mt-1">Story caption</p>
+
+        <div class="mt-4 flex items-center justify-between gap-2">
+          <button id="lb-prev-btn" type="button"
+                  class="flex-1 py-2.5 rounded-full bg-obsidian border border-gold-bright/60 text-gold-amber text-xs font-bold uppercase tracking-wider active:scale-95 transition">
+            ← Prev Photo
+          </button>
+          <button id="lb-like-btn" type="button"
+                  class="px-4 py-2.5 rounded-full bg-mahogany border border-gold-bright text-gold-bright text-xs font-bold active:scale-95 transition">
+            ♥ <span id="lb-likes-count">0</span>
+          </button>
+          <button id="lb-next-btn" type="button"
+                  class="flex-1 py-2.5 rounded-full gold-btn text-xs font-bold uppercase tracking-wider active:scale-95 transition">
+            Next Photo →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner"
+       style="z-index: 10001;"
+       class="fixed top-4 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-obsidian border border-gold-bright text-gold-amber text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 whitespace-nowrap">
+    Notification
+  </div>
+
+  <!-- =========================================================================
+       APPLICATION JAVASCRIPT
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         1. TOAST FEEDBACK HELPER
+         ----------------------------------------------------------------------- */
+      const toastEl = document.getElementById('toast-banner');
+      let toastTimeout = null;
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.remove('opacity-0');
+        toastEl.classList.add('opacity-100');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.remove('opacity-100');
+          toastEl.classList.add('opacity-0');
+        }, 2500);
+      }
+
+      /* -----------------------------------------------------------------------
+         2. NATIVE HTML5 AUDIO PLAYER (ATTACHED WEDDING SONG ONLY)
+         ----------------------------------------------------------------------- */
+      const bgMusic = document.getElementById('bg-music');
+      const musicToggleBtn = document.getElementById('music-toggle-btn');
+      const musicIconPlay = document.getElementById('music-icon-play');
+      const musicIconEq = document.getElementById('music-icon-eq');
+      let isAudioPlaying = false;
+
+      function syncMusicButton(playing) {
+        isAudioPlaying = playing;
+        if (playing) {
+          musicIconPlay.classList.add('hidden');
+          musicIconEq.classList.remove('hidden');
+          musicIconEq.classList.add('flex');
+        } else {
+          musicIconPlay.classList.remove('hidden');
+          musicIconEq.classList.add('hidden');
+          musicIconEq.classList.remove('flex');
+        }
+      }
+
+      function playWeddingAudio() {
+        try {
+          bgMusic.volume = 0.25;
+          const playPromise = bgMusic.play();
+          if (playPromise !== undefined) {
+            playPromise.then(() => {
+              syncMusicButton(true);
+              let vol = 0.25;
+              const fadeTimer = setInterval(() => {
+                vol = Math.min(0.85, vol + 0.08);
+                bgMusic.volume = vol;
+                if (vol >= 0.85) clearInterval(fadeTimer);
+              }, 120);
+            }).catch(() => {
+              syncMusicButton(false);
+            });
+          }
+        } catch (_) {
+          syncMusicButton(false);
+        }
+      }
+
+      function pauseWeddingAudio() {
+        bgMusic.pause();
+        syncMusicButton(false);
+      }
+
+      musicToggleBtn.addEventListener('click', () => {
+        if (isAudioPlaying) {
+          pauseWeddingAudio();
+          showToast('Music paused');
+        } else {
+          playWeddingAudio();
+          showToast('Playing wedding music');
+        }
+      });
+
+      bgMusic.addEventListener('play', () => syncMusicButton(true));
+      bgMusic.addEventListener('pause', () => syncMusicButton(false));
+
+      /* -----------------------------------------------------------------------
+         3. SCREEN 0: 3D ENVELOPE & MOLTEN-GOLD WAX SEAL
+         ----------------------------------------------------------------------- */
+      const coverOverlay = document.getElementById('cover-overlay');
+      const envelopeBox = document.getElementById('envelope-box');
+      const waxSealBtn = document.getElementById('wax-seal-btn');
+
+      waxSealBtn.addEventListener('click', () => {
+        envelopeBox.classList.add('opened');
+        playWeddingAudio();
+        setTimeout(() => {
+          coverOverlay.classList.add('is-dismissed');
+        }, 650);
+      });
+
+      /* -----------------------------------------------------------------------
+         4. SCREEN-BY-SCREEN NEXT / PREVIOUS NAVIGATION ENGINE
+         ----------------------------------------------------------------------- */
+      const screens = Array.from(document.querySelectorAll('.screen'));
+      const totalSteps = screens.length;
+      let currentStep = 1;
+
+      const prevBtn = document.getElementById('nav-prev-btn');
+      const nextBtn = document.getElementById('nav-next-btn');
+      const nextBtnText = document.getElementById('nav-next-text');
+      const stepLabel = document.getElementById('step-label');
+      const stepDots = Array.from(document.querySelectorAll('.step-dot'));
+
+      function goToStep(targetStep) {
+        const clamped = Math.max(1, Math.min(totalSteps, targetStep));
+        const previousStep = currentStep;
+        currentStep = clamped;
+
+        screens.forEach((sec) => {
+          const stepNum = Number(sec.dataset.step);
+          sec.classList.remove('active', 'prev-exit');
+          if (stepNum === currentStep) {
+            sec.classList.add('active');
+            sec.scrollTop = 0;
+          } else if (stepNum < currentStep && stepNum === previousStep) {
+            sec.classList.add('prev-exit');
+          }
+        });
+
+        stepLabel.textContent = `Step ${currentStep} of ${totalSteps}`;
+        prevBtn.disabled = currentStep === 1;
+
+        if (currentStep === totalSteps) {
+          nextBtnText.textContent = 'Start';
+        } else {
+          nextBtnText.textContent = 'Next';
+        }
+
+        stepDots.forEach((dot, idx) => {
+          const isCurrent = idx + 1 === currentStep;
+          dot.classList.toggle('w-6', isCurrent);
+          dot.classList.toggle('bg-gold-bright', isCurrent);
+          dot.classList.toggle('w-2', !isCurrent);
+          dot.classList.toggle('bg-gold-bright/35', !isCurrent);
+        });
+
+        if (currentStep === 1) {
+          initScratchCard();
+        }
+      }
+
+      prevBtn.addEventListener('click', () => goToStep(currentStep - 1));
+      nextBtn.addEventListener('click', () => {
+        if (currentStep < totalSteps) {
+          goToStep(currentStep + 1);
+        } else {
+          goToStep(1);
+        }
+      });
+
+      stepDots.forEach((dot) => {
+        dot.addEventListener('click', () => goToStep(Number(dot.dataset.goto)));
+      });
+
+      /* -----------------------------------------------------------------------
+         5. SCREEN 1A: 16:9 THEATER-FRAMED CINEMATIC INTRO TEASER
+         ----------------------------------------------------------------------- */
+      const videoCanvas = document.getElementById('intro-video-canvas');
+      const vCtx = videoCanvas.getContext('2d');
+      const videoPlayBtn = document.getElementById('video-play-btn');
+      const videoReplayBtn = document.getElementById('video-replay-btn');
+      const videoScrubber = document.getElementById('video-scrubber');
+
+      let videoPlaying = true;
+      let videoProgress = 0; // 0 to 1
+      const VIDEO_DURATION_MS = 14000;
+      let lastVideoTick = performance.now();
+
+      function resizeVideoCanvas() {
+        const rect = videoCanvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          videoCanvas.width = rect.width * Math.min(window.devicePixelRatio || 1, 2);
+          videoCanvas.height = rect.height * Math.min(window.devicePixelRatio || 1, 2);
+        }
+      }
+      resizeVideoCanvas();
+      window.addEventListener('resize', resizeVideoCanvas);
+
+      function renderIntroVideo(now) {
+        const dt = now - lastVideoTick;
+        lastVideoTick = now;
+
+        if (videoPlaying && currentStep === 1) {
+          videoProgress += dt / VIDEO_DURATION_MS;
+          if (videoProgress >= 1) videoProgress = 0;
+          videoScrubber.value = Math.round(videoProgress * 100);
+        }
+
+        const w = videoCanvas.width;
+        const h = videoCanvas.height;
+        if (w > 0 && h > 0) {
+          vCtx.clearRect(0, 0, w, h);
+
+          // Deep Midnight Maroon Radial Backdrop
+          const grad = vCtx.createRadialGradient(w * 0.5, h * 0.4, w * 0.05, w * 0.5, h * 0.5, w * 0.75);
+          grad.addColorStop(0, '#4E0917');
+          grad.addColorStop(0.6, '#27040B');
+          grad.addColorStop(1, '#120104');
+          vCtx.fillStyle = grad;
+          vCtx.fillRect(0, 0, w, h);
+
+          // Twinkling Gold Stars & Floating Lanterns
+          for (let i = 0; i < 24; i++) {
+            const sx = ((i * 73) % 100) / 100 * w;
+            const sy = (((i * 41) % 100) / 100 * h - videoProgress * h * 0.5 + h) % h;
+            const alpha = 0.35 + 0.55 * Math.sin(videoProgress * Math.PI * 6 + i);
+            vCtx.fillStyle = `rgba(255, 223, 158, ${Math.max(0.1, alpha)})`;
+            vCtx.beginPath();
+            vCtx.arc(sx, sy, (i % 3) + 1.4, 0, Math.PI * 2);
+            vCtx.fill();
+          }
+
+          // Ornamental Gold Frame Border
+          const pad = Math.min(w, h) * 0.07;
+          vCtx.strokeStyle = 'rgba(229, 193, 88, 0.65)';
+          vCtx.lineWidth = 2;
+          vCtx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
+
+          // Dynamic Title Sequence
+          vCtx.textAlign = 'center';
+          vCtx.fillStyle = '#E5C158';
+          vCtx.font = `600 ${Math.round(h * 0.055)}px "Plus Jakarta Sans", sans-serif`;
+          vCtx.fillText('A ROYAL UNION IN CHANDIGARH', w * 0.5, h * 0.30);
+
+          vCtx.fillStyle = '#FFDF9E';
+          vCtx.font = `700 ${Math.round(h * 0.14)}px "Cinzel Decorative", serif`;
+          vCtx.fillText('Ishwar & Suzi', w * 0.5, h * 0.53);
+
+          vCtx.fillStyle = '#E5C158';
+          vCtx.font = `italic ${Math.round(h * 0.068)}px "Cormorant Garamond", serif`;
+          vCtx.fillText('Thursday, 16 December 2027 • 10:30 AM IST', w * 0.5, h * 0.72);
+        }
+
+        requestAnimationFrame(renderIntroVideo);
+      }
+      requestAnimationFrame(renderIntroVideo);
+
+      videoPlayBtn.addEventListener('click', () => {
+        videoPlaying = !videoPlaying;
+        videoPlayBtn.textContent = videoPlaying ? 'Pause' : 'Play';
+      });
+
+      videoReplayBtn.addEventListener('click', () => {
+        videoProgress = 0;
+        videoPlaying = true;
+        videoPlayBtn.textContent = 'Pause';
+      });
+
+      videoScrubber.addEventListener('input', (e) => {
+        videoProgress = Number(e.target.value) / 100;
+      });
+
+      /* -----------------------------------------------------------------------
+         6. SCREEN 1B: INTERACTIVE GOLD-FOIL SCRATCH CARD
+         ----------------------------------------------------------------------- */
+      const scratchCanvas = document.getElementById('scratch-canvas');
+      const sCtx = scratchCanvas.getContext('2d', { willReadFrequently: true });
+      const scratchStatus = document.getElementById('scratch-status');
+      const btnRevealScratch = document.getElementById('btn-reveal-scratch');
+      let isScratching = false;
+      let isScratchRevealed = false;
+      let scratchInitialized = false;
+
+      function initScratchCard() {
+        if (scratchInitialized && !isScratchRevealed) return;
+        const rect = scratchCanvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+
+        scratchInitialized = true;
+        isScratchRevealed = false;
+        scratchCanvas.style.opacity = '1';
+        scratchCanvas.style.pointerEvents = 'auto';
+        scratchCanvas.width = rect.width;
+        scratchCanvas.height = rect.height;
+
+        // Metallic Liquid-Gold Foil Layer
+        const foilGrad = sCtx.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
+        foilGrad.addColorStop(0, '#9E7B2F');
+        foilGrad.addColorStop(0.35, '#E5C158');
+        foilGrad.addColorStop(0.55, '#FFDF9E');
+        foilGrad.addColorStop(0.8, '#D4AF37');
+        foilGrad.addColorStop(1, '#8C6A22');
+
+        sCtx.globalCompositeOperation = 'source-over';
+        sCtx.fillStyle = foilGrad;
+        sCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+
+        // Embossed Scratch Prompt Text on Foil
+        sCtx.fillStyle = '#1E0308';
+        sCtx.textAlign = 'center';
+        sCtx.font = '700 15px "Cinzel Decorative", serif';
+        sCtx.fillText('SCRATCH HERE', scratchCanvas.width / 2, scratchCanvas.height / 2 - 4);
+        sCtx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+        sCtx.fillText('Uncover Auspicious Wedding Muhurat', scratchCanvas.width / 2, scratchCanvas.height / 2 + 16);
+        scratchStatus.textContent = 'Scratched: 0%';
+      }
+
+      function revealAllScratch() {
+        if (isScratchRevealed) return;
+        isScratchRevealed = true;
+        scratchCanvas.style.transition = 'opacity 0.55s ease';
+        scratchCanvas.style.opacity = '0';
+        scratchCanvas.style.pointerEvents = 'none';
+        scratchStatus.textContent = '✦ Muhurat Revealed!';
+        showToast('✦ 16 Dec 2027 • 10:30 AM IST Revealed!');
+      }
+
+      function scratchAt(clientX, clientY) {
+        if (isScratchRevealed) return;
+        const rect = scratchCanvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+
+        sCtx.globalCompositeOperation = 'destination-out';
+        sCtx.beginPath();
+        sCtx.arc(x, y, 24, 0, Math.PI * 2);
+        sCtx.fill();
+
+        // Check scratched percentage
+        const pixels = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+        let cleared = 0;
+        const totalSamples = pixels.length / 16;
+        for (let i = 3; i < pixels.length; i += 16) {
+          if (pixels[i] < 128) cleared++;
+        }
+        const pct = Math.min(100, Math.round((cleared / totalSamples) * 100));
+        scratchStatus.textContent = `Scratched: ${pct}%`;
+        if (pct >= 45) {
+          revealAllScratch();
+        }
+      }
+
+      scratchCanvas.addEventListener('pointerdown', (e) => {
+        isScratching = true;
+        scratchAt(e.clientX, e.clientY);
+      });
+      scratchCanvas.addEventListener('pointermove', (e) => {
+        if (isScratching) scratchAt(e.clientX, e.clientY);
+      });
+      window.addEventListener('pointerup', () => {
+        isScratching = false;
+      });
+      btnRevealScratch.addEventListener('click', revealAllScratch);
+      setTimeout(initScratchCard, 120);
+
+      /* -----------------------------------------------------------------------
+         7. SCREEN 2: 3D FLIP PORTRAIT CARDS, COUNTDOWN & .ICS DOWNLOAD
+         ----------------------------------------------------------------------- */
+      document.querySelectorAll('.flip-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          card.classList.toggle('is-flipped');
+        });
+      });
+
+      const weddingTimestamp = new Date('2027-12-16T10:30:00+05:30').getTime();
+      function updateCountdown() {
+        const diff = Math.max(0, weddingTimestamp - Date.now());
+        document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      document.getElementById('btn-download-ics').addEventListener('click', () => {
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Ishwar & Suzi Wedding//Chandigarh//EN',
+          'BEGIN:VEVENT',
+          'DTSTART:20271216T050000Z',
+          'DTEND:20271216T173000Z',
+          'SUMMARY:Ishwar & Suzi (Sakshi) Royal Wedding',
+          'DESCRIPTION:Royal Indian Wedding of Ishwar (Daughter of Mr. Rajesh & Mrs. Sunita Sharma) and Suzi (Sakshi) (Son of Mr. Madan Lal & Mrs. Pinky Devi) in Chandigarh.',
+          'LOCATION:The Oberoi Sukhvilas, Siswan Forest Range, New Chandigarh',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Ishwar-Suzi-Wedding-Chandigarh.ics';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Calendar invite (.ics) downloaded!');
+      });
+
+      /* -----------------------------------------------------------------------
+         8. SCREEN 3: CHANDIGARH ITINERARY FILTER & COPY ADDRESS
+         ----------------------------------------------------------------------- */
+      const dayTabs = Array.from(document.querySelectorAll('.day-tab'));
+      const eventCards = Array.from(document.querySelectorAll('.event-card'));
+
+      dayTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const filter = tab.dataset.filter;
+          dayTabs.forEach((t) => {
+            t.classList.remove('gold-btn');
+            t.classList.add('bg-obsidian', 'border', 'border-gold-bright/40', 'text-gold-amber');
+          });
+          tab.classList.add('gold-btn');
+          tab.classList.remove('bg-obsidian', 'border', 'border-gold-bright/40', 'text-gold-amber');
+
+          eventCards.forEach((card) => {
+            const show = filter === 'all' || card.dataset.day === filter;
+            card.style.display = show ? 'block' : 'none';
+          });
+        });
+      });
+
+      document.querySelectorAll('.copy-addr-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const addr = btn.dataset.copy;
+          const ta = document.createElement('textarea');
+          ta.value = addr;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('Venue address copied!');
+          } catch (_) {
+            showToast('Could not copy address');
+          }
+          document.body.removeChild(ta);
+        });
+      });
+
+      /* -----------------------------------------------------------------------
+         9. SCREEN 4: CHANDIGARH CHRONICLES GALLERY & FULLSCREEN EXPAND LIGHTBOX
+         ----------------------------------------------------------------------- */
+      const chroniclesData = [
+        {
+          title: 'Sukhna Lake Sunrise',
+          location: 'Sukhna Lake, Chandigarh',
+          story: 'Quiet morning walks along the Shivalik foothills where our forever began.',
+          img: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80',
+          likes: 48
+        },
+        {
+          title: 'Royal Roka Ceremony',
+          location: 'Sector 9, Chandigarh',
+          story: 'Surrounded by family blessings, marigold garlands, and timeless traditions.',
+          img: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=900&q=80',
+          likes: 64
+        },
+        {
+          title: 'Zakir Rose Garden Promise',
+          location: 'Sector 16, Chandigarh',
+          story: 'Among thousands of blooming roses, a promise written in gold.',
+          img: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80',
+          likes: 53
+        },
+        {
+          title: 'Candlelit Mehfil Evening',
+          location: 'New Chandigarh',
+          story: 'Laughter, music, and golden lights celebrating two families becoming one.',
+          img: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80',
+          likes: 71
+        },
+        {
+          title: 'Heritage Courtyard Portrait',
+          location: 'Chandigarh Heritage Wing',
+          story: 'Dressed in royal maroon and silk, counting the days to 16 December 2027.',
+          img: 'https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=900&q=80',
+          likes: 82
+        },
+        {
+          title: 'Chandigarh Twilight',
+          location: 'Sector 17 Plaza, Chandigarh',
+          story: 'Hand in hand beneath the evening sky of the City Beautiful.',
+          img: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=80',
+          likes: 59
+        }
+      ];
+
+      const chroniclesGrid = document.getElementById('chronicles-grid');
+      const lightboxModal = document.getElementById('lightbox-modal');
+      const lbImg = document.getElementById('lb-img');
+      const lbTitle = document.getElementById('lb-title');
+      const lbLocation = document.getElementById('lb-location');
+      const lbStory = document.getElementById('lb-story');
+      const lbCounter = document.getElementById('lb-counter');
+      const lbLikesCount = document.getElementById('lb-likes-count');
+      let activePhotoIndex = 0;
+
+      function openLightbox(index) {
+        activePhotoIndex = (index + chroniclesData.length) % chroniclesData.length;
+        const item = chroniclesData[activePhotoIndex];
+        lbImg.src = item.img;
+        lbImg.alt = item.title;
+        lbTitle.textContent = item.title;
+        lbLocation.textContent = item.location;
+        lbStory.textContent = item.story;
+        lbCounter.textContent = `Memory ${activePhotoIndex + 1} of ${chroniclesData.length}`;
+        lbLikesCount.textContent = item.likes;
+        lightboxModal.classList.remove('hidden');
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.add('hidden');
+      }
+
+      chroniclesData.forEach((item, idx) => {
+        const card = document.createElement('article');
+        card.className = 'mehfil-card interactive-highlight rounded-2xl overflow-hidden cursor-pointer group flex flex-col active:scale-95 transition-transform';
+        card.innerHTML = `
+          <div class="relative w-full h-40 overflow-hidden bg-obsidian">
+            <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1E0308] via-transparent to-transparent"></div>
+            <button type="button" class="expand-trigger absolute top-2 right-2 px-2.5 py-1 rounded-full bg-obsidian/90 border border-gold-bright text-[9px] font-bold uppercase tracking-wider text-gold-bright shadow">
+              ⤢ Expand
+            </button>
+          </div>
+          <div class="p-3 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-[9px] uppercase tracking-wider text-gold-bright font-bold">${item.location}</p>
+              <h3 class="font-bodoni text-sm font-bold text-white leading-snug mt-0.5">${item.title}</h3>
+            </div>
+            <div class="mt-2 flex items-center justify-between text-[10px] text-gold-amber/80">
+              <span>♥ ${item.likes}</span>
+              <span class="underline text-gold-bright font-semibold">Tap to view</span>
+            </div>
+          </div>
+        `;
+        card.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openLightbox(idx);
+        });
+        chroniclesGrid.appendChild(card);
+      });
+
+      document.getElementById('lb-close-btn').addEventListener('click', closeLightbox);
+      document.getElementById('lb-prev-btn').addEventListener('click', () => openLightbox(activePhotoIndex - 1));
+      document.getElementById('lb-next-btn').addEventListener('click', () => openLightbox(activePhotoIndex + 1));
+      document.getElementById('lb-like-btn').addEventListener('click', () => {
+        chroniclesData[activePhotoIndex].likes += 1;
+        lbLikesCount.textContent = chroniclesData[activePhotoIndex].likes;
+        showToast('♥ Added love to this memory!');
+      });
+
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (lightboxModal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') openLightbox(activePhotoIndex - 1);
+        if (e.key === 'ArrowRight') openLightbox(activePhotoIndex + 1);
+      });
+
+      /* -----------------------------------------------------------------------
+         10. SCREEN 5: RSVP PASS GENERATOR, BLESSINGS WALL & WHATSAPP SHARE
+         ----------------------------------------------------------------------- */
+      let guestCount = 2;
+      const guestValEl = document.getElementById('guest-count-val');
+      const guestHiddenInput = document.getElementById('rsvp-guests');
+
+      document.getElementById('guest-minus').addEventListener('click', () => {
+        guestCount = Math.max(1, guestCount - 1);
+        guestValEl.textContent = guestCount;
+        guestHiddenInput.value = guestCount;
+      });
+
+      document.getElementById('guest-plus').addEventListener('click', () => {
+        guestCount = Math.min(10, guestCount + 1);
+        guestValEl.textContent = guestCount;
+        guestHiddenInput.value = guestCount;
+      });
+
+      const attendBtns = Array.from(document.querySelectorAll('.attend-btn'));
+      const attendingHidden = document.getElementById('rsvp-attending');
+
+      attendBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          attendingHidden.value = btn.dataset.attend;
+          attendBtns.forEach((b) => {
+            b.classList.remove('gold-btn');
+            b.classList.add('bg-obsidian', 'border', 'border-gold-bright/40', 'text-gold-amber');
+          });
+          btn.classList.add('gold-btn');
+          btn.classList.remove('bg-obsidian', 'border', 'border-gold-bright/40', 'text-gold-amber');
+        });
+      });
+
+      const rsvpForm = document.getElementById('rsvp-form');
+      const royalPassCard = document.getElementById('royal-pass-card');
+
+      rsvpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('rsvp-name').value.trim() || 'Honored Guest';
+        const attending = attendingHidden.value;
+        const selectedEvents = Array.from(rsvpForm.querySelectorAll('input[name="events[]"]:checked'))
+          .map((cb) => cb.value);
+
+        // Optional PHP/MySQL backend POST hook (fails gracefully when hosted statically)
+        try {
+          const formData = new FormData(rsvpForm);
+          fetch('rsvp.php', { method: 'POST', body: formData }).catch(() => {});
+        } catch (_) {}
+
+        document.getElementById('pass-guest-name').textContent = name;
+        document.getElementById('pass-details').textContent = `${attending} • ${guestCount} ${guestCount === 1 ? 'Guest' : 'Guests'}`;
+        document.getElementById('pass-events').textContent = selectedEvents.length ? selectedEvents.join(' • ') : 'Warm Wishes Sent';
+        document.getElementById('pass-code').textContent = `CHD-2027-${Math.floor(100 + Math.random() * 900)}`;
+
+        rsvpForm.classList.add('hidden');
+        royalPassCard.classList.remove('hidden');
+        showToast('✦ Royal Guest Pass Generated!');
+      });
+
+      document.getElementById('btn-edit-rsvp').addEventListener('click', () => {
+        royalPassCard.classList.add('hidden');
+        rsvpForm.classList.remove('hidden');
+      });
+
+      // Digital Blessings Wall (with localStorage persistence)
+      const blessingsList = document.getElementById('blessings-list');
+      const blessingInput = document.getElementById('blessing-input');
+      const STORAGE_KEY = 'ishwar_suzi_blessings_v1';
+
+      const defaultBlessings = [
+        'Wishing Ishwar & Suzi (Sakshi) a lifetime of endless laughter and royal togetherness! — Sharma Family',
+        'Heartiest congratulations on your Chandigarh union! Cannot wait for the celebrations. — Verma Friends'
+      ];
+
+      function loadBlessings() {
+        let items = defaultBlessings;
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (Array.isArray(saved) && saved.length) items = saved;
+        } catch (_) {}
+        renderBlessings(items);
+      }
+
+      function renderBlessings(items) {
+        blessingsList.innerHTML = '';
+        items.forEach((text) => {
+          const div = document.createElement('div');
+          div.className = 'p-2.5 rounded-xl bg-obsidian/85 border border-gold-bright/30 text-xs font-serif italic text-gold-amber';
+          div.textContent = `“${text}”`;
+          blessingsList.appendChild(div);
+        });
+      }
+
+      document.getElementById('btn-post-blessing').addEventListener('click', () => {
+        const msg = blessingInput.value.trim();
+        if (!msg) {
+          showToast('Please write a blessing first');
+          return;
+        }
+        let items = defaultBlessings.slice();
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (Array.isArray(saved) && saved.length) items = saved;
+        } catch (_) {}
+        items.unshift(msg);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch (_) {}
+        blessingInput.value = '';
+        renderBlessings(items);
+        showToast('✦ Blessing posted to the Royal Wall!');
+      });
+
+      loadBlessings();
+
+      // WhatsApp Invitation Sharing
+      document.getElementById('btn-whatsapp-share').addEventListener('click', () => {
+        const shareText = encodeURIComponent(
+          '✨ *Royal Wedding Invitation* ✨\n\n' +
+          'With the blessings of our families, we joyfully invite you to the wedding of:\n' +
+          '*Ishwar* (D/o Mr. Rajesh & Mrs. Sunita Sharma)\n' +
+          '& *Suzi (Sakshi)* (S/o Mr. Madan Lal & Mrs. Pinky Devi)\n\n' +
+          '📅 *Thursday, 16 December 2027 • 10:30 AM IST*\n' +
+          '📍 *Chandigarh, India*\n\n' +
+          'Open your interactive royal invitation here: ' + window.location.href
+        );
+        window.open(`https://api.whatsapp.com/send?text=${shareText}`, '_blank', 'noopener,noreferrer');
+      });
+
+      /* -----------------------------------------------------------------------
+         11. AMBIENT CANDLELIT GOLD EMBERS PARTICLE SYSTEM
+         ----------------------------------------------------------------------- */
+      const embersCanvas = document.getElementById('embers-canvas');
+      const eCtx = embersCanvas.getContext('2d');
+      let embers = [];
+
+      function resizeEmbers() {
+        embersCanvas.width = window.innerWidth;
+        embersCanvas.height = window.innerHeight;
+      }
+      resizeEmbers();
+      window.addEventListener('resize', resizeEmbers);
+
+      for (let i = 0; i < 28; i++) {
+        embers.push({
+          x: Math.random() * embersCanvas.width,
+          y: Math.random() * embersCanvas.height,
+          r: 1 + Math.random() * 2.2,
+          vy: -(0.25 + Math.random() * 0.55),
+          vx: (Math.random() - 0.5) * 0.35,
+          alpha: 0.25 + Math.random() * 0.55
+        });
+      }
+
+      function animateEmbers() {
+        eCtx.clearRect(0, 0, embersCanvas.width, embersCanvas.height);
+        embers.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) {
+            p.y = embersCanvas.height + 10;
+            p.x = Math.random() * embersCanvas.width;
+          }
+          eCtx.fillStyle = `rgba(255, 223, 158, ${p.alpha})`;
+          eCtx.beginPath();
+          eCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          eCtx.fill();
+        });
+        requestAnimationFrame(animateEmbers);
+      }
+      animateEmbers();
+    })();
+  </script>
+</body>
+</html>
