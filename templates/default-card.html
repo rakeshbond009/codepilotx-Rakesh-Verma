@@ -1659,6 +1659,12 @@
       window.addEventListener('beforeunload', pauseAud);
       window.addEventListener('blur', pauseAud);
       window.addEventListener('focus', resumeAud);
+      window.addEventListener('message', function(ev){
+        if (ev.data && ev.data.type === 'VOWCRAFT_AUDIO') {
+          if (ev.data.action === 'pause') pauseAud();
+          if (ev.data.action === 'resume') resumeAud();
+        }
+      });
     }
     const waLink = document.querySelector('a[href^="https://wa.me/"]');
     if (waLink) {

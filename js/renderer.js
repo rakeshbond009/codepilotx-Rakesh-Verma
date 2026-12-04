@@ -105,6 +105,7 @@
       let iframeWasPlaying = false;
       const pauseIframeAudio = () => {
         try {
+          iframe.contentWindow?.postMessage({ type: "VOWCRAFT_AUDIO", action: "pause" }, "*");
           const aud = iframe.contentDocument?.getElementById("bg-music");
           if (aud && !aud.paused) {
             iframeWasPlaying = true;
@@ -114,6 +115,9 @@
       };
       const resumeIframeAudio = () => {
         try {
+          if (!document.hidden) {
+            iframe.contentWindow?.postMessage({ type: "VOWCRAFT_AUDIO", action: "resume" }, "*");
+          }
           if (iframeWasPlaying && !document.hidden) {
             const aud = iframe.contentDocument?.getElementById("bg-music");
             if (aud && aud.paused) aud.play().catch(() => {});
