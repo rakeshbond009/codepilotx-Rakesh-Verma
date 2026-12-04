@@ -493,7 +493,7 @@
           ${s.rsvp !== false ? this.htmlRsvp(c) : ""}
         `;
       } else if (layoutStyle === "split-magazine") {
-        const heroImg = (c.gallery && c.gallery[0] && c.gallery[0].url) || c.bridePhoto;
+        const heroImg = c.couplePhoto || (c.gallery && c.gallery[0] && c.gallery[0].url) || c.bridePhoto;
         scroller.innerHTML = `
           <div class="relative rounded-2xl overflow-hidden h-64 border" style="border-color:var(--inv-border);">
             <img src="${esc(heroImg)}" class="w-full h-full object-cover">

@@ -703,7 +703,9 @@
         pState.venue = c.primaryVenue || pState.venue;
         pState.address = c.primaryAddress || c.city || pState.address;
         pState.monogram = c.monogram || pState.monogram;
-        if (c.bridePhoto) pState.couplePhoto = c.bridePhoto;
+        if (c.couplePhoto) pState.couplePhoto = c.couplePhoto;
+        else if (Array.isArray(c.gallery) && c.gallery[0]?.url) pState.couplePhoto = c.gallery[0].url;
+        else if (c.bridePhoto) pState.couplePhoto = c.bridePhoto;
         if (Array.isArray(c.events) && c.events.length) {
           pState.eventsSummary = c.events.map((ev) => `${ev.title}: ${ev.dateTime}`).join(" • ");
         }

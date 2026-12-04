@@ -1407,6 +1407,16 @@
                 </label>
               </div>
             </div>
+            <div class="sm:col-span-2 bg-stone-950 border border-stone-800 rounded-xl p-2.5 flex items-center gap-3">
+              <img src="${esc(c.couplePhoto || (c.gallery && c.gallery[0] && c.gallery[0].url) || c.bridePhoto)}" class="w-16 h-12 rounded-xl object-cover border border-amber-400/50 flex-shrink-0">
+              <div class="flex-1 min-w-0">
+                <p class="text-[11px] text-stone-400 mb-1">Couple Photo Together (Used in Digital Cover &amp; Print Card)</p>
+                <label class="inline-block px-3 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-[11px] font-bold cursor-pointer hover:bg-amber-400/25">
+                  📷 Upload Couple Photo (Together)
+                  <input type="file" id="upload-couple-photo" accept="image/*" class="hidden">
+                </label>
+              </div>
+            </div>
             ${field("Monogram (e.g. I & S)", "monogram", c.monogram)}
             ${field("Envelope Heading", "envelopeHeading", c.envelopeHeading)}
           </div>
@@ -1433,6 +1443,15 @@
             <input type="text" data-bind="tagline" value="${esc(c.tagline)}" class="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-xs text-white">
           </div>
         </div>`;
+
+      document.getElementById("upload-couple-photo")?.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const dataUrl = await compressImageFile(file);
+        updateClientAndPreview((cl) => (cl.content.couplePhoto = dataUrl));
+        renderEditorPanel(getActiveClient());
+        showToast("Couple photo (together) uploaded!");
+      });
 
       document.getElementById("upload-bride-photo")?.addEventListener("change", async (e) => {
         const file = e.target.files?.[0];
