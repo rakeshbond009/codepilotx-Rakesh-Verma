@@ -273,14 +273,18 @@
     const isShowcaseOnly = params.get("showcase") === "1";
 
     if (inviteSlug) {
-      let client = state.clients.find((c) => c.slug === inviteSlug);
+      let client = null;
+      const savedClients = await idbGet(STORAGE_KEY_CLIENTS);
+      if (Array.isArray(savedClients)) {
+        client = savedClients.find((c) => c.slug === inviteSlug);
+      }
       if (!client) {
         try {
           const res = await fetch(`clients/${encodeURIComponent(inviteSlug)}/data.json?v=${Date.now()}`, { cache: "no-store" });
           if (res.ok) client = await res.json();
         } catch (_) {}
       }
-      client = client || state.clients[0];
+      client = client || state.clients.find((c) => c.slug === inviteSlug) || state.clients[0];
       if (client) {
         enterGuestMode(client);
         return;
