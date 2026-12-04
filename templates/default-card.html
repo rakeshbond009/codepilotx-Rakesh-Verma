@@ -1683,7 +1683,6 @@
       });
       window.addEventListener('pagehide', pauseAud);
       window.addEventListener('beforeunload', pauseAud);
-      window.addEventListener('blur', pauseAud);
       window.addEventListener('focus', resumeAud);
       window.addEventListener('message', function(ev){
         if (ev.data && ev.data.type === 'VOWCRAFT_AUDIO') {

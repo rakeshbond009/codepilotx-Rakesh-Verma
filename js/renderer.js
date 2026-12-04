@@ -48,7 +48,6 @@
       if (this._onPageHide) {
         window.removeEventListener("pagehide", this._onPageHide);
         window.removeEventListener("beforeunload", this._onPageHide);
-        window.removeEventListener("blur", this._onPageHide);
       }
       if (this.audio) {
         this.audio.pause();
@@ -155,7 +154,6 @@
       document.addEventListener("visibilitychange", this._onVisChange);
       window.addEventListener("pagehide", this._onPageHide);
       window.addEventListener("beforeunload", this._onPageHide);
-      window.addEventListener("blur", this._onPageHide);
       window.addEventListener("focus", this._onFocus);
     }
 
@@ -289,7 +287,6 @@
       document.addEventListener("visibilitychange", this._onVisChange);
       window.addEventListener("pagehide", this._onPageHide);
       window.addEventListener("beforeunload", this._onPageHide);
-      window.addEventListener("blur", this._onPageHide);
       window.addEventListener("focus", this._onFocus);
     }
 
