@@ -35,6 +35,7 @@
       if (this._onPageHide) {
         window.removeEventListener("pagehide", this._onPageHide);
         window.removeEventListener("beforeunload", this._onPageHide);
+        window.removeEventListener("blur", this._onPageHide);
       }
       if (this.audio) {
         this.audio.pause();
@@ -90,7 +91,7 @@
         this.initParticles(pCanvas, th.particleEffect);
       }
 
-      // Stop iframe music if parent browser tab is minimized or closed, and unlock on parent tap too
+      // Stop iframe music if parent browser tab is minimized/closed, and resume when reopened
       const tryStartIframeAudio = () => {
         try {
           const aud = iframe.contentDocument?.getElementById("bg-music");
@@ -101,17 +102,35 @@
         document.addEventListener("pointerdown", tryStartIframeAudio, { once: true });
         document.addEventListener("touchstart", tryStartIframeAudio, { once: true });
       }
-      const stopIframeAudio = () => {
+      let iframeWasPlaying = false;
+      const pauseIframeAudio = () => {
         try {
           const aud = iframe.contentDocument?.getElementById("bg-music");
-          if (aud && !aud.paused) aud.pause();
+          if (aud && !aud.paused) {
+            iframeWasPlaying = true;
+            aud.pause();
+          }
         } catch (_) {}
       };
-      this._onVisChange = () => { if (document.hidden) stopIframeAudio(); };
-      this._onPageHide = () => stopIframeAudio();
+      const resumeIframeAudio = () => {
+        try {
+          if (iframeWasPlaying && !document.hidden) {
+            const aud = iframe.contentDocument?.getElementById("bg-music");
+            if (aud && aud.paused) aud.play().catch(() => {});
+            iframeWasPlaying = false;
+          }
+        } catch (_) {}
+      };
+      this._onVisChange = () => {
+        if (document.hidden) pauseIframeAudio();
+        else resumeIframeAudio();
+      };
+      this._onPageHide = () => pauseIframeAudio();
       document.addEventListener("visibilitychange", this._onVisChange);
       window.addEventListener("pagehide", this._onPageHide);
       window.addEventListener("beforeunload", this._onPageHide);
+      window.addEventListener("blur", this._onPageHide);
+      window.addEventListener("focus", resumeIframeAudio);
     }
 
     getActiveScreens() {
@@ -210,24 +229,37 @@
         document.addEventListener("click", unlockAudio, { once: true });
       }
 
-      // Stop music when browser is minimized, switched, or closed
-      this._onVisChange = () => {
-        if (document.hidden && this.audio && !this.audio.paused) {
+      // Stop music when browser is minimized, switched, or closed — and resume when reopened
+      let wasPlayingBeforeHide = false;
+      const pauseMainAudio = () => {
+        if (this.audio && !this.audio.paused) {
+          wasPlayingBeforeHide = true;
           this.audio.pause();
           this.isPlaying = false;
           const icon = this.shell?.querySelector('[data-role="audio-icon"]');
           if (icon) icon.textContent = "🔇";
         }
       };
-      this._onPageHide = () => {
-        if (this.audio) {
-          this.audio.pause();
-          this.isPlaying = false;
+      const resumeMainAudio = () => {
+        if (wasPlayingBeforeHide && !document.hidden && this.audio) {
+          this.audio.play().then(() => {
+            this.isPlaying = true;
+            const icon = this.shell?.querySelector('[data-role="audio-icon"]');
+            if (icon) icon.textContent = "🔊";
+          }).catch(() => {});
+          wasPlayingBeforeHide = false;
         }
       };
+      this._onVisChange = () => {
+        if (document.hidden) pauseMainAudio();
+        else resumeMainAudio();
+      };
+      this._onPageHide = () => pauseMainAudio();
       document.addEventListener("visibilitychange", this._onVisChange);
       window.addEventListener("pagehide", this._onPageHide);
       window.addEventListener("beforeunload", this._onPageHide);
+      window.addEventListener("blur", this._onPageHide);
+      window.addEventListener("focus", resumeMainAudio);
     }
 
     renderPagedLayout(shell, layoutStyle, screens, c, t) {

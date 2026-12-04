@@ -1644,11 +1644,21 @@
       document.addEventListener('pointerdown', unlock, { once: true });
       document.addEventListener('touchstart', unlock, { once: true });
       document.addEventListener('click', unlock, { once: true });
+      let wasPlaying = false;
+      const pauseAud = function(){
+        if (!aud.paused) { wasPlaying = true; aud.pause(); }
+      };
+      const resumeAud = function(){
+        if (wasPlaying && !document.hidden) { aud.play().catch(()=>{}); wasPlaying = false; }
+      };
       document.addEventListener('visibilitychange', function(){
-        if (document.hidden && !aud.paused) aud.pause();
+        if (document.hidden) pauseAud();
+        else resumeAud();
       });
-      window.addEventListener('pagehide', function(){ if (!aud.paused) aud.pause(); });
-      window.addEventListener('beforeunload', function(){ if (!aud.paused) aud.pause(); });
+      window.addEventListener('pagehide', pauseAud);
+      window.addEventListener('beforeunload', pauseAud);
+      window.addEventListener('blur', pauseAud);
+      window.addEventListener('focus', resumeAud);
     }
     const waLink = document.querySelector('a[href^="https://wa.me/"]');
     if (waLink) {
