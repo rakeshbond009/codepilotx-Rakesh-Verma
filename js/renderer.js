@@ -31,6 +31,11 @@
       this.rafIds.forEach((id) => cancelAnimationFrame(id));
       this.timers = [];
       this.rafIds = [];
+      if (this._onVisChange) document.removeEventListener("visibilitychange", this._onVisChange);
+      if (this._onPageHide) {
+        window.removeEventListener("pagehide", this._onPageHide);
+        window.removeEventListener("beforeunload", this._onPageHide);
+      }
       if (this.audio) {
         this.audio.pause();
         this.audio = null;
@@ -73,6 +78,19 @@
       </style>`;
       html = html.replace("</head>", customCss + "\n</head>");
       iframe.srcdoc = html;
+
+      // Stop iframe music if parent browser tab is minimized or closed
+      const stopIframeAudio = () => {
+        try {
+          const aud = iframe.contentDocument?.getElementById("bg-music");
+          if (aud && !aud.paused) aud.pause();
+        } catch (_) {}
+      };
+      this._onVisChange = () => { if (document.hidden) stopIframeAudio(); };
+      this._onPageHide = () => stopIframeAudio();
+      document.addEventListener("visibilitychange", this._onVisChange);
+      window.addEventListener("pagehide", this._onPageHide);
+      window.addEventListener("beforeunload", this._onPageHide);
     }
 
     getActiveScreens() {
@@ -165,12 +183,30 @@
         this.tryPlayAudio();
         const unlockAudio = () => {
           if (!this.isPlaying) this.tryPlayAudio();
-          document.removeEventListener("pointerdown", unlockAudio);
-          document.removeEventListener("touchstart", unlockAudio);
         };
         document.addEventListener("pointerdown", unlockAudio, { once: true });
         document.addEventListener("touchstart", unlockAudio, { once: true });
+        document.addEventListener("click", unlockAudio, { once: true });
       }
+
+      // Stop music when browser is minimized, switched, or closed
+      this._onVisChange = () => {
+        if (document.hidden && this.audio && !this.audio.paused) {
+          this.audio.pause();
+          this.isPlaying = false;
+          const icon = this.shell?.querySelector('[data-role="audio-icon"]');
+          if (icon) icon.textContent = "🔇";
+        }
+      };
+      this._onPageHide = () => {
+        if (this.audio) {
+          this.audio.pause();
+          this.isPlaying = false;
+        }
+      };
+      document.addEventListener("visibilitychange", this._onVisChange);
+      window.addEventListener("pagehide", this._onPageHide);
+      window.addEventListener("beforeunload", this._onPageHide);
     }
 
     renderPagedLayout(shell, layoutStyle, screens, c, t) {

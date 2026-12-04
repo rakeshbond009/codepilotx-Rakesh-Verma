@@ -1632,15 +1632,23 @@
     }
     if (d && d.audioSrc) {
       const aud = document.getElementById('bg-music');
-      if (aud) { aud.src = d.audioSrc; }
+      if (aud) { aud.src = d.audioSrc; aud.load(); }
     }
   } catch(_) {}
     const aud = document.getElementById('bg-music');
     if (aud) {
       aud.play().catch(()=>{});
-      document.addEventListener('pointerdown', function u(){
+      const unlock = function(){
         if (aud.paused) aud.play().catch(()=>{});
-      }, { once: true });
+      };
+      document.addEventListener('pointerdown', unlock, { once: true });
+      document.addEventListener('touchstart', unlock, { once: true });
+      document.addEventListener('click', unlock, { once: true });
+      document.addEventListener('visibilitychange', function(){
+        if (document.hidden && !aud.paused) aud.pause();
+      });
+      window.addEventListener('pagehide', function(){ if (!aud.paused) aud.pause(); });
+      window.addEventListener('beforeunload', function(){ if (!aud.paused) aud.pause(); });
     }
     const waLink = document.querySelector('a[href^="https://wa.me/"]');
     if (waLink) {
