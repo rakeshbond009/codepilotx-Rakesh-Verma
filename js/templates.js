@@ -1,5 +1,5 @@
 /**
- * VOWCRAFT STUDIO — 18 Distinct Wedding Invitation Templates
+ * VOWCRAFT STUDIO — 18 Complete Wedding Invitation Templates
  */
 
 window.VOWCRAFT_TEMPLATES = [
@@ -230,6 +230,39 @@ window.VOWCRAFT_TEMPLATES = [
           "mapsUrl": "https://maps.google.com/?q=Mussoorie",
           "dressCode": "Linen & Earth Tones",
           "icon": "🕊️"
+        },
+        {
+          "id": "ev-pre-1",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 4:00 PM",
+          "title": "Welcome High Tea & Mehendi",
+          "venue": "JW Marriott Walnut Grove Courtyard",
+          "address": "Mussoorie, Uttarakhand",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=JW%20Marriott%20Walnut%20Grove%20Mussoorie",
+          "dressCode": "Festive Pastels & Florals",
+          "icon": "🌿"
+        },
+        {
+          "id": "ev-pre-2",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 8:00 PM",
+          "title": "Sangeet & Cocktail Soirée",
+          "venue": "JW Marriott Walnut Grove Ballroom",
+          "address": "Mussoorie, Uttarakhand",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=JW%20Marriott%20Walnut%20Grove%20Mussoorie",
+          "dressCode": "Cocktail & Evening Glam",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-post-1",
+          "day": "15 May",
+          "dateTime": "Saturday, 15 May 2027 • 8:30 PM",
+          "title": "Grand Wedding Reception",
+          "venue": "JW Marriott Walnut Grove Lawns",
+          "address": "Mussoorie, Uttarakhand",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=JW%20Marriott%20Walnut%20Grove%20Mussoorie",
+          "dressCode": "Formal & Royal Attire",
+          "icon": "🥂"
         }
       ],
       "gallery": [
@@ -269,7 +302,8 @@ window.VOWCRAFT_TEMPLATES = [
           "likes": 91
         }
       ],
-      "couplePhoto": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
+      "couplePhoto": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+      "sanskritInvocation": "✦ WITH LOVE & GRATITUDE ✦"
     }
   },
   {
@@ -353,6 +387,39 @@ window.VOWCRAFT_TEMPLATES = [
           "mapsUrl": "https://maps.google.com/?q=St+Regis+Mumbai",
           "dressCode": "Gatsby Black & Gold",
           "icon": "🥂"
+        },
+        {
+          "id": "ev-pre-1",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 4:00 PM",
+          "title": "Welcome High Tea & Mehendi",
+          "venue": "St. Regis Mumbai Courtyard",
+          "address": "Lower Parel, Mumbai",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=St.%20Regis%20Mumbai%20Mumbai",
+          "dressCode": "Festive Pastels & Florals",
+          "icon": "🌿"
+        },
+        {
+          "id": "ev-pre-2",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 8:00 PM",
+          "title": "Sangeet & Cocktail Soirée",
+          "venue": "St. Regis Mumbai Ballroom",
+          "address": "Lower Parel, Mumbai",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=St.%20Regis%20Mumbai%20Mumbai",
+          "dressCode": "Cocktail & Evening Glam",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-post-1",
+          "day": "20 Nov",
+          "dateTime": "Saturday, 20 November 2027 • 8:30 PM",
+          "title": "Grand Wedding Reception",
+          "venue": "St. Regis Mumbai Lawns",
+          "address": "Lower Parel, Mumbai",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=St.%20Regis%20Mumbai%20Mumbai",
+          "dressCode": "Formal & Royal Attire",
+          "icon": "🥂"
         }
       ],
       "gallery": [
@@ -392,7 +459,8 @@ window.VOWCRAFT_TEMPLATES = [
           "likes": 48
         }
       ],
-      "couplePhoto": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80"
+      "couplePhoto": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+      "sanskritInvocation": "✦ AN EVENING OF GOLD & JAZZ ✦"
     }
   },
   {
@@ -476,6 +544,39 @@ window.VOWCRAFT_TEMPLATES = [
           "mapsUrl": "https://maps.google.com/?q=W+Goa",
           "dressCode": "Azure, White & Citrus",
           "icon": "🍋"
+        },
+        {
+          "id": "ev-pre-1",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 4:00 PM",
+          "title": "Welcome High Tea & Mehendi",
+          "venue": "W Goa, Vagator Beach Courtyard",
+          "address": "Vagator Beach, Goa",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=W%20Goa%2C%20Vagator%20Beach%20South%20Goa",
+          "dressCode": "Festive Pastels & Florals",
+          "icon": "🌿"
+        },
+        {
+          "id": "ev-pre-2",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 8:00 PM",
+          "title": "Sangeet & Cocktail Soirée",
+          "venue": "W Goa, Vagator Beach Ballroom",
+          "address": "Vagator Beach, Goa",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=W%20Goa%2C%20Vagator%20Beach%20South%20Goa",
+          "dressCode": "Cocktail & Evening Glam",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-post-1",
+          "day": "18 Sep",
+          "dateTime": "Saturday, 18 September 2027 • 8:30 PM",
+          "title": "Grand Wedding Reception",
+          "venue": "W Goa, Vagator Beach Lawns",
+          "address": "Vagator Beach, Goa",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=W%20Goa%2C%20Vagator%20Beach%20South%20Goa",
+          "dressCode": "Formal & Royal Attire",
+          "icon": "🥂"
         }
       ],
       "gallery": [
@@ -515,7 +616,8 @@ window.VOWCRAFT_TEMPLATES = [
           "likes": 62
         }
       ],
-      "couplePhoto": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80"
+      "couplePhoto": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80",
+      "sanskritInvocation": "✦ LA DOLCE VITA • AMALFI ✦"
     }
   },
   {
@@ -599,6 +701,39 @@ window.VOWCRAFT_TEMPLATES = [
           "mapsUrl": "https://maps.google.com/?q=Rambagh+Palace+Jaipur",
           "dressCode": "Blush & Mint",
           "icon": "🌸"
+        },
+        {
+          "id": "ev-pre-1",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 4:00 PM",
+          "title": "Welcome High Tea & Mehendi",
+          "venue": "Rambagh Palace Lawns Courtyard",
+          "address": "Jaipur, Rajasthan",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Rambagh%20Palace%20Lawns%20Jaipur",
+          "dressCode": "Festive Pastels & Florals",
+          "icon": "🌿"
+        },
+        {
+          "id": "ev-pre-2",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 8:00 PM",
+          "title": "Sangeet & Cocktail Soirée",
+          "venue": "Rambagh Palace Lawns Ballroom",
+          "address": "Jaipur, Rajasthan",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Rambagh%20Palace%20Lawns%20Jaipur",
+          "dressCode": "Cocktail & Evening Glam",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-post-1",
+          "day": "21 Mar",
+          "dateTime": "Sunday, 21 March 2027 • 8:30 PM",
+          "title": "Grand Wedding Reception",
+          "venue": "Rambagh Palace Lawns Lawns",
+          "address": "Jaipur, Rajasthan",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Rambagh%20Palace%20Lawns%20Jaipur",
+          "dressCode": "Formal & Royal Attire",
+          "icon": "🥂"
         }
       ],
       "gallery": [
@@ -638,7 +773,8 @@ window.VOWCRAFT_TEMPLATES = [
           "likes": 62
         }
       ],
-      "couplePhoto": "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80"
+      "couplePhoto": "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80",
+      "sanskritInvocation": "✦ BLOOMING FOREVER TOGETHER ✦"
     }
   },
   {
@@ -723,6 +859,39 @@ window.VOWCRAFT_TEMPLATES = [
           "mapsUrl": "https://maps.google.com/?q=ITC+Grand+Chola",
           "dressCode": "Kanjeevaram Silk",
           "icon": "🪔"
+        },
+        {
+          "id": "ev-pre-1",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 4:00 PM",
+          "title": "Welcome High Tea & Mehendi",
+          "venue": "ITC Grand Chola, Guindy Courtyard",
+          "address": "Chennai 600032",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=ITC%20Grand%20Chola%2C%20Guindy%20Chennai",
+          "dressCode": "Festive Pastels & Florals",
+          "icon": "🌿"
+        },
+        {
+          "id": "ev-pre-2",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 8:00 PM",
+          "title": "Sangeet & Cocktail Soirée",
+          "venue": "ITC Grand Chola, Guindy Ballroom",
+          "address": "Chennai 600032",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=ITC%20Grand%20Chola%2C%20Guindy%20Chennai",
+          "dressCode": "Cocktail & Evening Glam",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-post-1",
+          "day": "29 Aug",
+          "dateTime": "Sunday, 29 August 2027 • 8:30 PM",
+          "title": "Grand Wedding Reception",
+          "venue": "ITC Grand Chola, Guindy Lawns",
+          "address": "Chennai 600032",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=ITC%20Grand%20Chola%2C%20Guindy%20Chennai",
+          "dressCode": "Formal & Royal Attire",
+          "icon": "🥂"
         }
       ],
       "gallery": [
@@ -846,6 +1015,39 @@ window.VOWCRAFT_TEMPLATES = [
           "mapsUrl": "https://maps.google.com/?q=The+Lodhi",
           "dressCode": "Monochrome Chic",
           "icon": "◾"
+        },
+        {
+          "id": "ev-pre-1",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 4:00 PM",
+          "title": "Welcome High Tea & Mehendi",
+          "venue": "The Lodhi, New Delhi Courtyard",
+          "address": "Lodhi Road, New Delhi",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The%20Lodhi%2C%20New%20Delhi%20New%20Delhi",
+          "dressCode": "Festive Pastels & Florals",
+          "icon": "🌿"
+        },
+        {
+          "id": "ev-pre-2",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 8:00 PM",
+          "title": "Sangeet & Cocktail Soirée",
+          "venue": "The Lodhi, New Delhi Ballroom",
+          "address": "Lodhi Road, New Delhi",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The%20Lodhi%2C%20New%20Delhi%20New%20Delhi",
+          "dressCode": "Cocktail & Evening Glam",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-post-1",
+          "day": "24 Jan",
+          "dateTime": "24 JANUARY 2027 • 8:30 PM",
+          "title": "Grand Wedding Reception",
+          "venue": "The Lodhi, New Delhi Lawns",
+          "address": "Lodhi Road, New Delhi",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The%20Lodhi%2C%20New%20Delhi%20New%20Delhi",
+          "dressCode": "Formal & Royal Attire",
+          "icon": "🥂"
         }
       ],
       "gallery": [
@@ -885,7 +1087,8 @@ window.VOWCRAFT_TEMPLATES = [
           "likes": 85
         }
       ],
-      "couplePhoto": "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80"
+      "couplePhoto": "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80",
+      "sanskritInvocation": "✦ THE WEDDING EDITION ✦"
     }
   },
   {
@@ -969,6 +1172,39 @@ window.VOWCRAFT_TEMPLATES = [
           "mapsUrl": "https://maps.google.com/?q=Taj+Falaknuma+Palace",
           "dressCode": "Emerald & Zardozi",
           "icon": "🌙"
+        },
+        {
+          "id": "ev-pre-1",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 4:00 PM",
+          "title": "Welcome High Tea & Mehendi",
+          "venue": "Taj Falaknuma Palace Courtyard",
+          "address": "Hyderabad 500053",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Taj%20Falaknuma%20Palace%20Hyderabad",
+          "dressCode": "Festive Pastels & Florals",
+          "icon": "🌿"
+        },
+        {
+          "id": "ev-pre-2",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 8:00 PM",
+          "title": "Sangeet & Cocktail Soirée",
+          "venue": "Taj Falaknuma Palace Ballroom",
+          "address": "Hyderabad 500053",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Taj%20Falaknuma%20Palace%20Hyderabad",
+          "dressCode": "Cocktail & Evening Glam",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-post-1",
+          "day": "16 Oct",
+          "dateTime": "Saturday, 16 October 2027 • 8:30 PM",
+          "title": "Grand Wedding Reception",
+          "venue": "Taj Falaknuma Palace Lawns",
+          "address": "Hyderabad 500053",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Taj%20Falaknuma%20Palace%20Hyderabad",
+          "dressCode": "Formal & Royal Attire",
+          "icon": "🥂"
         }
       ],
       "gallery": [
@@ -1008,7 +1244,8 @@ window.VOWCRAFT_TEMPLATES = [
           "likes": 91
         }
       ],
-      "couplePhoto": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
+      "couplePhoto": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80",
+      "sanskritInvocation": "✦ BISMILLAH-IR-RAHMAN-IR-RAHIM ✦"
     }
   },
   {
@@ -1092,6 +1329,39 @@ window.VOWCRAFT_TEMPLATES = [
           "mapsUrl": "https://maps.google.com/?q=Taj+Lake+Palace+Udaipur",
           "dressCode": "Midnight Blue & Silver",
           "icon": "✨"
+        },
+        {
+          "id": "ev-pre-1",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 4:00 PM",
+          "title": "Welcome High Tea & Mehendi",
+          "venue": "Taj Lake Palace Courtyard",
+          "address": "Pichola, Udaipur",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Taj%20Lake%20Palace%20Udaipur",
+          "dressCode": "Festive Pastels & Florals",
+          "icon": "🌿"
+        },
+        {
+          "id": "ev-pre-2",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 8:00 PM",
+          "title": "Sangeet & Cocktail Soirée",
+          "venue": "Taj Lake Palace Ballroom",
+          "address": "Pichola, Udaipur",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Taj%20Lake%20Palace%20Udaipur",
+          "dressCode": "Cocktail & Evening Glam",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-post-1",
+          "day": "27 Nov",
+          "dateTime": "Saturday, 27 November 2027 • 8:30 PM",
+          "title": "Grand Wedding Reception",
+          "venue": "Taj Lake Palace Lawns",
+          "address": "Pichola, Udaipur",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Taj%20Lake%20Palace%20Udaipur",
+          "dressCode": "Formal & Royal Attire",
+          "icon": "🥂"
         }
       ],
       "gallery": [
@@ -1131,7 +1401,8 @@ window.VOWCRAFT_TEMPLATES = [
           "likes": 48
         }
       ],
-      "couplePhoto": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
+      "couplePhoto": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+      "sanskritInvocation": "✦ WRITTEN IN THE STARS ✦"
     }
   },
   {
@@ -1215,6 +1486,39 @@ window.VOWCRAFT_TEMPLATES = [
           "mapsUrl": "https://maps.google.com/?q=Alila+Diwa+Goa",
           "dressCode": "Boho Terracotta & Linen",
           "icon": "🌅"
+        },
+        {
+          "id": "ev-pre-1",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 4:00 PM",
+          "title": "Welcome High Tea & Mehendi",
+          "venue": "Alila Diwa Goa Courtyard",
+          "address": "Majorda, South Goa",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Alila%20Diwa%20Goa%20South%20Goa",
+          "dressCode": "Festive Pastels & Florals",
+          "icon": "🌿"
+        },
+        {
+          "id": "ev-pre-2",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 8:00 PM",
+          "title": "Sangeet & Cocktail Soirée",
+          "venue": "Alila Diwa Goa Ballroom",
+          "address": "Majorda, South Goa",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Alila%20Diwa%20Goa%20South%20Goa",
+          "dressCode": "Cocktail & Evening Glam",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-post-1",
+          "day": "04 Dec",
+          "dateTime": "Saturday, 4 December 2027 • 8:30 PM",
+          "title": "Grand Wedding Reception",
+          "venue": "Alila Diwa Goa Lawns",
+          "address": "Majorda, South Goa",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Alila%20Diwa%20Goa%20South%20Goa",
+          "dressCode": "Formal & Royal Attire",
+          "icon": "🥂"
         }
       ],
       "gallery": [
@@ -1254,7 +1558,8 @@ window.VOWCRAFT_TEMPLATES = [
           "likes": 62
         }
       ],
-      "couplePhoto": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80"
+      "couplePhoto": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+      "sanskritInvocation": "✦ SUNSET BY THE ARABIAN SEA ✦"
     }
   },
   {
@@ -1338,6 +1643,39 @@ window.VOWCRAFT_TEMPLATES = [
           "mapsUrl": "https://maps.google.com/?q=The+Tamarind+Tree+Bengaluru",
           "dressCode": "Lavender & Cream",
           "icon": "💐"
+        },
+        {
+          "id": "ev-pre-1",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 4:00 PM",
+          "title": "Welcome High Tea & Mehendi",
+          "venue": "The Tamarind Tree Courtyard",
+          "address": "JP Nagar, Bengaluru",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The%20Tamarind%20Tree%20Bengaluru",
+          "dressCode": "Festive Pastels & Florals",
+          "icon": "🌿"
+        },
+        {
+          "id": "ev-pre-2",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 8:00 PM",
+          "title": "Sangeet & Cocktail Soirée",
+          "venue": "The Tamarind Tree Ballroom",
+          "address": "JP Nagar, Bengaluru",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The%20Tamarind%20Tree%20Bengaluru",
+          "dressCode": "Cocktail & Evening Glam",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-post-1",
+          "day": "11 Apr",
+          "dateTime": "Sunday, 11 April 2027 • 8:30 PM",
+          "title": "Grand Wedding Reception",
+          "venue": "The Tamarind Tree Lawns",
+          "address": "JP Nagar, Bengaluru",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The%20Tamarind%20Tree%20Bengaluru",
+          "dressCode": "Formal & Royal Attire",
+          "icon": "🥂"
         }
       ],
       "gallery": [
@@ -1377,7 +1715,8 @@ window.VOWCRAFT_TEMPLATES = [
           "likes": 62
         }
       ],
-      "couplePhoto": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80"
+      "couplePhoto": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80",
+      "sanskritInvocation": "✦ ROOTED IN LOVE ✦"
     }
   },
   {
@@ -1462,6 +1801,39 @@ window.VOWCRAFT_TEMPLATES = [
           "mapsUrl": "https://maps.google.com/?q=Taj+Swarna+Amritsar",
           "dressCode": "Saffron, Ivory & Navy",
           "icon": "🙏"
+        },
+        {
+          "id": "ev-pre-1",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 4:00 PM",
+          "title": "Welcome High Tea & Mehendi",
+          "venue": "Taj Swarna, Amritsar Courtyard",
+          "address": "Circular Road, Amritsar",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Taj%20Swarna%2C%20Amritsar%20Amritsar",
+          "dressCode": "Festive Pastels & Florals",
+          "icon": "🌿"
+        },
+        {
+          "id": "ev-pre-2",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 8:00 PM",
+          "title": "Sangeet & Cocktail Soirée",
+          "venue": "Taj Swarna, Amritsar Ballroom",
+          "address": "Circular Road, Amritsar",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Taj%20Swarna%2C%20Amritsar%20Amritsar",
+          "dressCode": "Cocktail & Evening Glam",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-post-1",
+          "day": "07 Nov",
+          "dateTime": "Sunday, 7 November 2027 • 8:30 PM",
+          "title": "Grand Wedding Reception",
+          "venue": "Taj Swarna, Amritsar Lawns",
+          "address": "Circular Road, Amritsar",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Taj%20Swarna%2C%20Amritsar%20Amritsar",
+          "dressCode": "Formal & Royal Attire",
+          "icon": "🥂"
         }
       ],
       "gallery": [
@@ -1586,6 +1958,39 @@ window.VOWCRAFT_TEMPLATES = [
           "mapsUrl": "https://maps.google.com/?q=Sula+Vineyards+Nashik",
           "dressCode": "Burgundy, Olive & Cream",
           "icon": "🍷"
+        },
+        {
+          "id": "ev-pre-1",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 4:00 PM",
+          "title": "Welcome High Tea & Mehendi",
+          "venue": "Sula Vineyards Courtyard",
+          "address": "Govardhan Village, Nashik",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sula%20Vineyards%20Nashik",
+          "dressCode": "Festive Pastels & Florals",
+          "icon": "🌿"
+        },
+        {
+          "id": "ev-pre-2",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 8:00 PM",
+          "title": "Sangeet & Cocktail Soirée",
+          "venue": "Sula Vineyards Ballroom",
+          "address": "Govardhan Village, Nashik",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sula%20Vineyards%20Nashik",
+          "dressCode": "Cocktail & Evening Glam",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-post-1",
+          "day": "20 Feb",
+          "dateTime": "Saturday, 20 February 2027 • 8:30 PM",
+          "title": "Grand Wedding Reception",
+          "venue": "Sula Vineyards Lawns",
+          "address": "Govardhan Village, Nashik",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sula%20Vineyards%20Nashik",
+          "dressCode": "Formal & Royal Attire",
+          "icon": "🥂"
         }
       ],
       "gallery": [
@@ -1709,6 +2114,39 @@ window.VOWCRAFT_TEMPLATES = [
           "mapsUrl": "https://maps.google.com/?q=Raffles+Udaipur",
           "dressCode": "Resort Chic",
           "icon": "✈️"
+        },
+        {
+          "id": "ev-pre-1",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 4:00 PM",
+          "title": "Welcome High Tea & Mehendi",
+          "venue": "Raffles Udaipur, Udai Sagar Lake Courtyard",
+          "address": "Udaipur, Rajasthan",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Raffles%20Udaipur%2C%20Udai%20Sagar%20Lake%20Udaipur",
+          "dressCode": "Festive Pastels & Florals",
+          "icon": "🌿"
+        },
+        {
+          "id": "ev-pre-2",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 8:00 PM",
+          "title": "Sangeet & Cocktail Soirée",
+          "venue": "Raffles Udaipur, Udai Sagar Lake Ballroom",
+          "address": "Udaipur, Rajasthan",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Raffles%20Udaipur%2C%20Udai%20Sagar%20Lake%20Udaipur",
+          "dressCode": "Cocktail & Evening Glam",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-post-1",
+          "day": "10 Dec",
+          "dateTime": "10 Dec 2027 • 8:30 PM",
+          "title": "Grand Wedding Reception",
+          "venue": "Raffles Udaipur, Udai Sagar Lake Lawns",
+          "address": "Udaipur, Rajasthan",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Raffles%20Udaipur%2C%20Udai%20Sagar%20Lake%20Udaipur",
+          "dressCode": "Formal & Royal Attire",
+          "icon": "🥂"
         }
       ],
       "gallery": [
@@ -1748,7 +2186,8 @@ window.VOWCRAFT_TEMPLATES = [
           "likes": 85
         }
       ],
-      "couplePhoto": "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80"
+      "couplePhoto": "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80",
+      "sanskritInvocation": "✈ BOARDING PASS TO FOREVER"
     }
   },
   {
@@ -1832,6 +2271,39 @@ window.VOWCRAFT_TEMPLATES = [
           "mapsUrl": "https://maps.google.com/?q=Corinthians+Resort+Pune",
           "dressCode": "Pastel & Fun",
           "icon": "📸"
+        },
+        {
+          "id": "ev-pre-1",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 4:00 PM",
+          "title": "Welcome High Tea & Mehendi",
+          "venue": "Corinthians Resort, Pune Courtyard",
+          "address": "Nyati County, Pune",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Corinthians%20Resort%2C%20Pune%20Pune",
+          "dressCode": "Festive Pastels & Florals",
+          "icon": "🌿"
+        },
+        {
+          "id": "ev-pre-2",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 8:00 PM",
+          "title": "Sangeet & Cocktail Soirée",
+          "venue": "Corinthians Resort, Pune Ballroom",
+          "address": "Nyati County, Pune",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Corinthians%20Resort%2C%20Pune%20Pune",
+          "dressCode": "Cocktail & Evening Glam",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-post-1",
+          "day": "24 Apr",
+          "dateTime": "24 April 2027 • 8:30 PM",
+          "title": "Grand Wedding Reception",
+          "venue": "Corinthians Resort, Pune Lawns",
+          "address": "Nyati County, Pune",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Corinthians%20Resort%2C%20Pune%20Pune",
+          "dressCode": "Formal & Royal Attire",
+          "icon": "🥂"
         }
       ],
       "gallery": [
@@ -1871,7 +2343,8 @@ window.VOWCRAFT_TEMPLATES = [
           "likes": 91
         }
       ],
-      "couplePhoto": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
+      "couplePhoto": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80",
+      "sanskritInvocation": "📸 CAPTURED MOMENTS OF LOVE"
     }
   },
   {
@@ -1955,6 +2428,39 @@ window.VOWCRAFT_TEMPLATES = [
           "mapsUrl": "https://maps.google.com/?q=The+Oberoi+Gurgaon",
           "dressCode": "Glamorous Sequins & Black",
           "icon": "🪩"
+        },
+        {
+          "id": "ev-pre-1",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 4:00 PM",
+          "title": "Welcome High Tea & Mehendi",
+          "venue": "The Oberoi Gurgaon Courtyard",
+          "address": "Udyog Vihar, Gurugram",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The%20Oberoi%20Gurgaon%20Gurugram",
+          "dressCode": "Festive Pastels & Florals",
+          "icon": "🌿"
+        },
+        {
+          "id": "ev-pre-2",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 8:00 PM",
+          "title": "Sangeet & Cocktail Soirée",
+          "venue": "The Oberoi Gurgaon Ballroom",
+          "address": "Udyog Vihar, Gurugram",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The%20Oberoi%20Gurgaon%20Gurugram",
+          "dressCode": "Cocktail & Evening Glam",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-post-1",
+          "day": "18 Dec",
+          "dateTime": "18 December 2027 • 8:30 PM",
+          "title": "Grand Wedding Reception",
+          "venue": "The Oberoi Gurgaon Lawns",
+          "address": "Udyog Vihar, Gurugram",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The%20Oberoi%20Gurgaon%20Gurugram",
+          "dressCode": "Formal & Royal Attire",
+          "icon": "🥂"
         }
       ],
       "gallery": [
@@ -1994,7 +2500,8 @@ window.VOWCRAFT_TEMPLATES = [
           "likes": 62
         }
       ],
-      "couplePhoto": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
+      "couplePhoto": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+      "sanskritInvocation": "🥂 CELEBRATE • DANCE • CHEERS"
     }
   },
   {
@@ -2078,6 +2585,39 @@ window.VOWCRAFT_TEMPLATES = [
           "mapsUrl": "https://maps.google.com/?q=The+Imperial+New+Delhi",
           "dressCode": "Classic Evening",
           "icon": "🥂"
+        },
+        {
+          "id": "ev-pre-1",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 4:00 PM",
+          "title": "Welcome High Tea & Mehendi",
+          "venue": "The Imperial, Janpath Courtyard",
+          "address": "New Delhi 110001",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The%20Imperial%2C%20Janpath%20New%20Delhi",
+          "dressCode": "Festive Pastels & Florals",
+          "icon": "🌿"
+        },
+        {
+          "id": "ev-pre-2",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 8:00 PM",
+          "title": "Sangeet & Cocktail Soirée",
+          "venue": "The Imperial, Janpath Ballroom",
+          "address": "New Delhi 110001",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The%20Imperial%2C%20Janpath%20New%20Delhi",
+          "dressCode": "Cocktail & Evening Glam",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-post-1",
+          "day": "24 Oct",
+          "dateTime": "24 October 2027 • 8:30 PM",
+          "title": "Grand Wedding Reception",
+          "venue": "The Imperial, Janpath Lawns",
+          "address": "New Delhi 110001",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The%20Imperial%2C%20Janpath%20New%20Delhi",
+          "dressCode": "Formal & Royal Attire",
+          "icon": "🥂"
         }
       ],
       "gallery": [
@@ -2117,7 +2657,8 @@ window.VOWCRAFT_TEMPLATES = [
           "likes": 62
         }
       ],
-      "couplePhoto": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80"
+      "couplePhoto": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+      "sanskritInvocation": "✦ TIMELESS UNION ✦"
     }
   },
   {
@@ -2201,6 +2742,39 @@ window.VOWCRAFT_TEMPLATES = [
           "mapsUrl": "https://maps.google.com/?q=Kumarakom+Lake+Resort",
           "dressCode": "Kasavu Mundu & Set Saree",
           "icon": "🌴"
+        },
+        {
+          "id": "ev-pre-1",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 4:00 PM",
+          "title": "Welcome High Tea & Mehendi",
+          "venue": "Kumarakom Lake Resort Courtyard",
+          "address": "Kumarakom, Kerala",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Kumarakom%20Lake%20Resort%20Kumarakom",
+          "dressCode": "Festive Pastels & Florals",
+          "icon": "🌿"
+        },
+        {
+          "id": "ev-pre-2",
+          "day": "Day 1",
+          "dateTime": "Evening Before • 8:00 PM",
+          "title": "Sangeet & Cocktail Soirée",
+          "venue": "Kumarakom Lake Resort Ballroom",
+          "address": "Kumarakom, Kerala",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Kumarakom%20Lake%20Resort%20Kumarakom",
+          "dressCode": "Cocktail & Evening Glam",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-post-1",
+          "day": "05 Sep",
+          "dateTime": "Sunday, 5 September 2027 • 8:30 PM",
+          "title": "Grand Wedding Reception",
+          "venue": "Kumarakom Lake Resort Lawns",
+          "address": "Kumarakom, Kerala",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Kumarakom%20Lake%20Resort%20Kumarakom",
+          "dressCode": "Formal & Royal Attire",
+          "icon": "🥂"
         }
       ],
       "gallery": [
@@ -2240,7 +2814,8 @@ window.VOWCRAFT_TEMPLATES = [
           "likes": 53
         }
       ],
-      "couplePhoto": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80"
+      "couplePhoto": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80",
+      "sanskritInvocation": "॥ श्री गणेशाय नमः • शुभमस्तु ॥"
     }
   }
 ];
