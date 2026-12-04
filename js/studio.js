@@ -55,6 +55,8 @@
     studioView: "dashboard", // "dashboard" | "editor"
     clients: [],
     activeClientId: null,
+    draftClient: null,
+    hasUnsavedChanges: false,
     activeEditorTab: "tab-client",
     showcaseCategory: "All",
     showcaseDimension: "All",
@@ -232,6 +234,9 @@
   }
 
   function getActiveClient() {
+    if (state.studioView === "editor" && state.draftClient && state.draftClient.id === state.activeClientId) {
+      return state.draftClient;
+    }
     return state.clients.find((c) => c.id === state.activeClientId) || null;
   }
 
@@ -299,12 +304,6 @@
       let client = null;
       if (window.CodepilotxCloud && window.CodepilotxCloud.isReady()) {
         client = await window.CodepilotxCloud.loadClient(inviteSlug);
-      }
-      if (!client) {
-        const savedClients = await idbGet(STORAGE_KEY_CLIENTS);
-        if (Array.isArray(savedClients)) {
-          client = savedClients.find((c) => c.slug === inviteSlug);
-        }
       }
       if (!client) {
         try {
@@ -927,19 +926,50 @@
   // SPLIT-SCREEN STUDIO EDITOR (COMPLETE CONTROL PER CLIENT)
   // =========================================================================
   function renderEditor() {
-    const client = getActiveClient();
-    if (!client) return;
+    const saved = state.clients.find((c) => c.id === state.activeClientId);
+    if (!saved) return;
+    if (!state.draftClient || state.draftClient.id !== saved.id) {
+      state.draftClient = deepClone(saved);
+      state.hasUnsavedChanges = false;
+    }
+    const client = state.draftClient;
 
     document.getElementById("editor-client-title").textContent =
       `${client.content?.brideName || "Bride"} & ${client.content?.groomName || "Groom"}`;
     document.getElementById("editor-client-sub").textContent =
       `Slug: ?invite=${client.slug} • ${client.clientInfo?.status || "Drafting"}`;
 
+    const saveBtn = document.getElementById("btn-editor-save");
+    if (saveBtn) {
+      saveBtn.textContent = state.hasUnsavedChanges ? "💾 Save & Publish *" : "💾 Save & Publish";
+      saveBtn.onclick = async () => {
+        saveBtn.textContent = "☁️ Saving...";
+        saveBtn.disabled = true;
+        const idx = state.clients.findIndex((c) => c.id === state.draftClient.id);
+        if (idx !== -1) state.clients[idx] = deepClone(state.draftClient);
+        idbSet(STORAGE_KEY_CLIENTS, state.clients);
+        try { localStorage.setItem(STORAGE_KEY_CLIENTS, JSON.stringify(state.clients)); } catch (_) {}
+        let ok = false;
+        if (window.CodepilotxCloud && window.CodepilotxCloud.isReady()) {
+          ok = await window.CodepilotxCloud.saveClient(state.draftClient);
+        }
+        state.hasUnsavedChanges = false;
+        saveBtn.disabled = false;
+        saveBtn.textContent = "💾 Save & Publish";
+        const badge = document.getElementById("cloud-sync-badge");
+        if (badge) badge.textContent = ok ? "☁️ Cloud Synced" : "☁️ Saved Locally";
+        showToast(ok ? "✓ Saved & Published to Cloud (Live on Mobile & Laptop)!" : "✓ Saved locally!");
+      };
+    }
+
     document.getElementById("btn-editor-back").onclick = () => {
+      if (state.hasUnsavedChanges && !confirm("You have unsaved changes. Discard them and go back?")) return;
       if (state.previewRenderer) {
         state.previewRenderer.destroy();
         state.previewRenderer = null;
       }
+      state.draftClient = null;
+      state.hasUnsavedChanges = false;
       state.studioView = "dashboard";
       renderApp();
     };
@@ -1001,7 +1031,9 @@
     const client = getActiveClient();
     if (!client) return;
     mutator(client);
-    saveClients(client);
+    state.hasUnsavedChanges = true;
+    const saveBtn = document.getElementById("btn-editor-save");
+    if (saveBtn) saveBtn.textContent = "💾 Save & Publish *";
     mountLivePreview(client, forceAutoplay);
     document.getElementById("editor-client-title").textContent =
       `${client.content?.brideName || "Bride"} & ${client.content?.groomName || "Groom"}`;
