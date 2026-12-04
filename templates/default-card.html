@@ -1635,13 +1635,23 @@
       if (aud) { aud.src = d.audioSrc; }
     }
   } catch(_) {}
-  const aud = document.getElementById('bg-music');
-  if (aud) {
-    aud.play().catch(()=>{});
-    document.addEventListener('pointerdown', function u(){
-      if (aud.paused) aud.play().catch(()=>{});
-    }, { once: true });
-  }
+    const aud = document.getElementById('bg-music');
+    if (aud) {
+      aud.play().catch(()=>{});
+      document.addEventListener('pointerdown', function u(){
+        if (aud.paused) aud.play().catch(()=>{});
+      }, { once: true });
+    }
+    const waLink = document.querySelector('a[href^="https://wa.me/"]');
+    if (waLink) {
+      const liveUrl = (window.location.protocol.startsWith('http') && window.self === window.top)
+        ? window.location.href
+        : 'https://rakeshbond009.github.io/codepilotx-Rakesh-Verma/?invite=ishwar-and-suzi';
+      const curText = decodeURIComponent((waLink.getAttribute('href').split('text=')[1] || ''));
+      if (!curText.includes('http')) {
+        waLink.setAttribute('href', 'https://wa.me/?text=' + encodeURIComponent(curText + '\n\n💌 Open your interactive invitation:\n' + liveUrl));
+      }
+    }
 })();
 </script>
 </body>

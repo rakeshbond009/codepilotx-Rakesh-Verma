@@ -1048,7 +1048,14 @@
     }
 
     htmlRsvp(c) {
-      const waText = encodeURIComponent(c.whatsappTemplate || `You are invited to the wedding of ${c.brideName} & ${c.groomName}!`);
+      const slug = this.project?.slug || "ishwar-and-suzi";
+      const baseOrigin = window.location.protocol.startsWith("http") && !window.location.hostname.includes("localhost")
+        ? window.location.origin + window.location.pathname
+        : "https://rakeshbond009.github.io/codepilotx-Rakesh-Verma/";
+      const inviteLink = `${baseOrigin}?invite=${encodeURIComponent(slug)}`;
+      const baseMsg = c.whatsappTemplate || `You are invited to the wedding of ${c.brideName} & ${c.groomName}!`;
+      const fullMsg = baseMsg.includes("http") ? baseMsg : `${baseMsg}\n\n💌 Open your interactive invitation:\n${inviteLink}`;
+      const waText = encodeURIComponent(fullMsg);
       return `
         <div class="flex flex-col gap-3 pb-2">
           <div class="text-center">
