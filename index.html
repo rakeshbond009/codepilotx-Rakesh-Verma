@@ -15,7 +15,29 @@
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="css/app.css?v=202612041701">
+  <link rel="stylesheet" href="css/app.css?v=202612041706">
+  <script>
+    (function(){
+      var q = window.location.search || "";
+      if (q.indexOf("invite=") !== -1) {
+        document.documentElement.classList.add("mode-guest-boot");
+      } else if (q.indexOf("showcase=1") !== -1) {
+        document.documentElement.classList.add("mode-showcase-boot");
+      } else {
+        document.documentElement.classList.add("mode-studio-boot");
+      }
+    })();
+  </script>
+  <style>
+    html.mode-guest-boot #app-header,
+    html.mode-guest-boot #view-studio,
+    html.mode-guest-boot #view-showcase { display: none !important; }
+    html.mode-guest-boot #view-guest { display: flex !important; }
+    html.mode-showcase-boot #top-nav-studio-controls,
+    html.mode-showcase-boot #view-studio { display: none !important; }
+    html.mode-studio-boot #app-header,
+    html.mode-studio-boot #view-studio { display: none; }
+  </style>
 </head>
 <body class="bg-stone-950 text-stone-100 min-h-screen flex flex-col">
 
@@ -195,8 +217,13 @@
   <!-- =======================================================================
        VIEW 3: PURE GUEST INVITATION MODE (?invite=<slug>)
        ======================================================================= -->
-  <main id="view-guest" class="hidden fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4">
-    <div id="guest-mount" class="w-full h-full flex items-center justify-center"></div>
+  <main id="view-guest" class="hidden fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 bg-[#0c0104]">
+    <div id="guest-mount" class="w-full h-full flex items-center justify-center">
+      <div class="text-center space-y-2 text-amber-300/80 animate-pulse">
+        <div class="text-2xl">✨</div>
+        <p class="text-xs uppercase tracking-[0.25em] font-semibold">Opening Royal Invitation...</p>
+      </div>
+    </div>
   </main>
 
   <!-- =======================================================================
@@ -263,10 +290,10 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 
   <!-- App Scripts (cache-busted) -->
-  <script src="js/cloud.js?v=202612041701"></script>
-  <script src="js/templates.js?v=202612041701"></script>
-  <script src="js/renderer.js?v=202612041701"></script>
-  <script src="js/exporter.js?v=202612041701"></script>
-  <script src="js/studio.js?v=202612041701"></script>
+  <script src="js/cloud.js?v=202612041706"></script>
+  <script src="js/templates.js?v=202612041706"></script>
+  <script src="js/renderer.js?v=202612041706"></script>
+  <script src="js/exporter.js?v=202612041706"></script>
+  <script src="js/studio.js?v=202612041706"></script>
 </body>
 </html>

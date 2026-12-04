@@ -332,6 +332,7 @@
     if (sessionStorage.getItem(SESSION_UNLOCK_KEY) !== "1") {
       showLoginGate();
     } else {
+      document.documentElement.classList.remove("mode-studio-boot");
       renderApp();
     }
   }
@@ -356,6 +357,7 @@
         e.preventDefault();
         if (input.value.trim() === getStudioPin()) {
           sessionStorage.setItem(SESSION_UNLOCK_KEY, "1");
+          document.documentElement.classList.remove("mode-studio-boot");
           document.getElementById("studio-login-gate")?.classList.add("hidden");
           document.getElementById("app-header")?.classList.remove("hidden");
           renderApp();
@@ -1120,13 +1122,18 @@
               </select>
             </div>
             <div>
-              <label class="block text-[11px] text-stone-400 mb-1">Particle Effect</label>
+              <label class="block text-[11px] text-stone-400 mb-1">Particle Effect (10 Effects)</label>
               <select data-bind="th.particleEffect" class="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-xs text-white">
                 ${[
                   ["embers", "Floating Gold Embers"],
-                  ["petals", "Drifting Floral Petals"],
+                  ["petals", "Drifting Rose Petals"],
+                  ["marigold", "Falling Marigold Flowers"],
                   ["sparkles", "Champagne Sparkles"],
-                  ["stars", "Starlight Twinkle"],
+                  ["stars", "Twinkling Starlight"],
+                  ["snow", "Soft Winter Snowflakes"],
+                  ["hearts", "Floating Romantic Hearts"],
+                  ["confetti", "Festive Celebration Confetti"],
+                  ["fireflies", "Glowing Garden Fireflies"],
                   ["none", "Clean (None)"],
                 ]
                   .map(([v, l]) => `<option value="${v}" ${th.particleEffect === v ? "selected" : ""}>${l}</option>`)

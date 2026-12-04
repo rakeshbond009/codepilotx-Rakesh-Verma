@@ -79,7 +79,17 @@
       html = html.replace("</head>", customCss + "\n</head>");
       iframe.srcdoc = html;
 
-      // Stop iframe music if parent browser tab is minimized or closed
+      // Stop iframe music if parent browser tab is minimized or closed, and unlock on parent tap too
+      const tryStartIframeAudio = () => {
+        try {
+          const aud = iframe.contentDocument?.getElementById("bg-music");
+          if (aud && aud.paused) aud.play().catch(() => {});
+        } catch (_) {}
+      };
+      if (this.options.autoplay !== false) {
+        document.addEventListener("pointerdown", tryStartIframeAudio, { once: true });
+        document.addEventListener("touchstart", tryStartIframeAudio, { once: true });
+      }
       const stopIframeAudio = () => {
         try {
           const aud = iframe.contentDocument?.getElementById("bg-music");
@@ -1382,13 +1392,16 @@
       if (!canvas || effect === "none") return;
       const ctx = canvas.getContext("2d");
       const t = this.project.theme || {};
-      const particles = Array.from({ length: 24 }, () => ({
+      const falling = ["petals", "marigold", "snow", "confetti"].includes(effect);
+      const particles = Array.from({ length: 28 }, () => ({
         x: Math.random() * 430,
         y: Math.random() * 820,
-        r: 1.5 + Math.random() * 3.2,
-        vx: (Math.random() - 0.5) * 0.6,
-        vy: effect === "petals" ? 0.5 + Math.random() * 0.9 : -(0.4 + Math.random() * 0.8),
-        alpha: 0.25 + Math.random() * 0.65,
+        r: effect === "snow" ? 2 + Math.random() * 3.5 : 1.8 + Math.random() * 3.4,
+        vx: (Math.random() - 0.5) * (effect === "fireflies" ? 1.2 : 0.7),
+        vy: falling ? 0.55 + Math.random() * 1.1 : -(0.35 + Math.random() * 0.85),
+        alpha: 0.3 + Math.random() * 0.65,
+        hue: Math.floor(Math.random() * 360),
+        phase: Math.random() * Math.PI * 2,
       }));
 
       const tick = () => {
@@ -1397,22 +1410,50 @@
         ctx.clearRect(0, 0, w, h);
 
         particles.forEach((p) => {
-          p.x += p.vx;
+          p.x += p.vx + (effect === "snow" || effect === "petals" ? Math.sin(p.phase += 0.03) * 0.35 : 0);
           p.y += p.vy;
-          if (p.y < -10) p.y = h + 10;
-          if (p.y > h + 10) p.y = -10;
-          if (p.x < -10) p.x = w + 10;
-          if (p.x > w + 10) p.x = -10;
+          if (p.y < -12) p.y = h + 12;
+          if (p.y > h + 12) p.y = -12;
+          if (p.x < -12) p.x = w + 12;
+          if (p.x > w + 12) p.x = -12;
 
-          ctx.globalAlpha = p.alpha;
-          ctx.fillStyle = effect === "petals" ? t.accentBright || "#F7B79D" : t.accent || "#D4AF37";
-          ctx.beginPath();
+          ctx.globalAlpha = effect === "stars" || effect === "fireflies" ? 0.25 + Math.abs(Math.sin(p.phase += 0.04)) * 0.75 : p.alpha;
           if (effect === "petals") {
-            ctx.ellipse(p.x, p.y, p.r * 1.6, p.r * 0.9, p.x * 0.02, 0, Math.PI * 2);
-          } else {
+            ctx.fillStyle = t.accentBright || "#F7B79D";
+            ctx.beginPath();
+            ctx.ellipse(p.x, p.y, p.r * 1.7, p.r * 0.9, p.x * 0.02, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (effect === "marigold") {
+            ctx.fillStyle = p.r > 3.5 ? "#FF9800" : "#FFC107";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * 1.3, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (effect === "snow") {
+            ctx.fillStyle = "#FFFFFF";
+            ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (effect === "confetti") {
+            ctx.fillStyle = `hsl(${p.hue}, 85%, 65%)`;
+            ctx.fillRect(p.x, p.y, p.r * 1.8, p.r * 0.9);
+          } else if (effect === "hearts") {
+            ctx.fillStyle = t.accentBright || "#FF6B8B";
+            ctx.font = `${Math.round(p.r * 3.5)}px sans-serif`;
+            ctx.fillText("♥", p.x, p.y);
+          } else if (effect === "fireflies") {
+            ctx.fillStyle = "#D9FF70";
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = "#D9FF70";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * 0.9, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+          } else {
+            ctx.fillStyle = t.accent || "#D4AF37";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
           }
-          ctx.fill();
         });
         ctx.globalAlpha = 1;
         this.rafIds.push(requestAnimationFrame(tick));
