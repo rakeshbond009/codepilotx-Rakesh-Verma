@@ -964,7 +964,16 @@
             <h2 class="inv-heading text-xl font-bold inv-foil">Bride &amp; Groom</h2>
             <p class="text-[11px] opacity-75">Tap either card to read family blessings</p>
           </div>
-
+          ${
+            c.couplePhoto
+              ? `<div class="inv-card overflow-hidden relative h-36 flex-shrink-0">
+                  <img src="${esc(c.couplePhoto)}" alt="${esc(c.brideName)} &amp; ${esc(c.groomName)}" class="w-full h-full object-cover">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-2.5">
+                    <span class="text-[11px] font-bold text-white tracking-wide">${esc(c.brideName)} &amp; ${esc(c.groomName)} • Together Forever</span>
+                  </div>
+                </div>`
+              : ""
+          }
           <div class="grid grid-cols-1 gap-3">
             ${this.htmlPersonCard("Bride", c.brideName, c.brideParents, c.brideBio, c.brideBlessing, c.bridePhoto)}
             ${this.htmlPersonCard("Groom", c.groomName, c.groomParents, c.groomBio, c.groomBlessing, c.groomPhoto)}
