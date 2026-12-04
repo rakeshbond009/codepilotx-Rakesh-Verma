@@ -852,46 +852,15 @@
     );
   }
 
-  function openPrintWindow(project, sizeKey) {
-    const tmp = document.createElement("div");
-    window.VowCraftRenderer.mountPrint(tmp, project, sizeKey);
-    const cardHtml = tmp.innerHTML;
-    const spec = window.VowCraftRenderer.PRINT_SIZES[sizeKey] || window.VowCraftRenderer.PRINT_SIZES["5x7"];
-    const baseHref = window.location.origin + window.location.pathname.replace(/[^/]*$/, "");
-    const win = window.open("", "_blank");
-    if (!win) return;
-    win.document.write(`<!DOCTYPE html>
-<html><head><base href="${baseHref}"><title>${esc(project.content?.brideName)} & ${esc(project.content?.groomName)} — Print Cards</title>
-<script src="https://cdn.tailwindcss.com"><\/script>
-<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:wght@500;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@500;700&family=DM+Serif+Display&family=Great+Vibes&family=Italiana&family=Marcellus&family=Noto+Serif+Devanagari:wght@500;700&family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Prata&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=202612041801">
-<style>
-  @page { size: ${spec.cssSize}; margin: 0; }
-  html, body { margin:0; padding:12px; background:#111; overflow:auto; }
-  .print-sheet { margin: 0 auto 20px auto; }
-  @media print {
-    html, body { padding:0; background:none; }
-    .print-sheet { margin: 0; box-shadow: none !important; }
-  }
-</style></head><body>${cardHtml}<script>setTimeout(()=>window.print(), 800);<\/script></body></html>`);
-    win.document.close();
-  }
-
   function openTemplatePreviewModal(projectOrTemplate, isTemplate) {
     const modal = document.getElementById("modal-template-preview");
     modal.classList.remove("hidden");
 
     const list = isTemplate ? window.VOWCRAFT_TEMPLATES : state.clients;
     let currentIdx = Math.max(0, list.findIndex((x) => x.id === projectOrTemplate.id));
-    let previewFormat = projectOrTemplate.theme?.outputFormat === "print" ? "print" : "digital";
-    let printSize = projectOrTemplate.theme?.printSize || "5x7";
 
     const btnPrevTpl = document.getElementById("btn-preview-prev-tpl");
     const btnNextTpl = document.getElementById("btn-preview-next-tpl");
-    const btnDigital = document.getElementById("btn-preview-mode-digital");
-    const btnPrint = document.getElementById("btn-preview-mode-print");
-    const sizeSelect = document.getElementById("preview-print-size");
-    const btnPrintPdf = document.getElementById("btn-preview-print-pdf");
     const selectBtn = document.getElementById("modal-preview-select-btn");
     const title = document.getElementById("modal-preview-title");
     const mount = document.getElementById("modal-preview-mount");
@@ -902,29 +871,11 @@
         ? `${item.name} (${currentIdx + 1}/${list.length})`
         : `${item.content?.brideName} & ${item.content?.groomName}`;
 
-      btnDigital.className = previewFormat === "digital"
-        ? "px-3 py-1 rounded-full bg-amber-400 text-stone-950 text-[11px] font-bold cursor-pointer"
-        : "px-3 py-1 rounded-full text-stone-300 text-[11px] font-semibold cursor-pointer";
-      btnPrint.className = previewFormat === "print"
-        ? "px-3 py-1 rounded-full bg-amber-400 text-stone-950 text-[11px] font-bold cursor-pointer"
-        : "px-3 py-1 rounded-full text-stone-300 text-[11px] font-semibold cursor-pointer";
-
-      sizeSelect.classList.toggle("hidden", previewFormat !== "print");
-      btnPrintPdf.classList.toggle("hidden", previewFormat !== "print");
-      sizeSelect.value = printSize;
-
       if (state.modalRenderer) {
         state.modalRenderer.destroy();
         state.modalRenderer = null;
       }
-
-      if (previewFormat === "print") {
-        mount.className = "w-full min-h-full flex items-start justify-center";
-        window.VowCraftRenderer.mountPrint(mount, item, printSize);
-      } else {
-        mount.className = "w-full h-[82vh] flex items-center justify-center";
-        state.modalRenderer = window.VowCraftRenderer.mount(mount, item, {});
-      }
+      state.modalRenderer = window.VowCraftRenderer.mount(mount, item, {});
 
       if (isTemplate) {
         selectBtn.classList.remove("hidden");
@@ -935,8 +886,6 @@
             openClientRequestModal(item);
           } else {
             const client = createClientFromTemplate(item);
-            client.theme.outputFormat = previewFormat;
-            client.theme.printSize = printSize;
             saveClients(client);
             state.draftClient = null;
             state.hasUnsavedChanges = false;
@@ -951,8 +900,6 @@
       } else {
         selectBtn.classList.add("hidden");
       }
-
-      btnPrintPdf.onclick = () => openPrintWindow(item, printSize);
     };
 
     btnPrevTpl.onclick = () => {
@@ -963,9 +910,6 @@
       currentIdx = (currentIdx + 1) % list.length;
       renderCurrent();
     };
-    btnDigital.onclick = () => { previewFormat = "digital"; renderCurrent(); };
-    btnPrint.onclick = () => { previewFormat = "print"; renderCurrent(); };
-    sizeSelect.onchange = (e) => { printSize = e.target.value; renderCurrent(); };
 
     renderCurrent();
   }
@@ -1324,37 +1268,12 @@
                   .join("")}
               </select>
             </div>
-            <div>
-              <label class="block text-[11px] text-stone-400 mb-1">Output Format (Digital vs Print Card)</label>
-              <select data-bind="th.outputFormat" class="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-xs text-white">
-                <option value="digital" ${(th.outputFormat || "digital") === "digital" ? "selected" : ""}>📱 Digital Interactive Invite</option>
-                <option value="print" ${th.outputFormat === "print" ? "selected" : ""}>🖨️ Printable Wedding Card</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-[11px] text-stone-400 mb-1">Standard Print Size (for Print Card)</label>
-              <select data-bind="th.printSize" class="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-xs text-white">
-                ${[
-                  ["5x7", '5" × 7" (A7 Classic)'],
-                  ["4x6", '4" × 6" (Postcard)'],
-                  ["6x9", '6" × 9" (Royal Large)'],
-                  ["6x6", '6" × 6" (Square)'],
-                  ["a5", 'A5 (5.8" × 8.3")'],
-                  ["dl", 'DL (3.9" × 8.3")'],
-                ]
-                  .map(([v, l]) => `<option value="${v}" ${(th.printSize || "5x7") === v ? "selected" : ""}>${l}</option>`)
-                  .join("")}
-              </select>
-            </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <label class="flex items-center gap-2 text-xs text-stone-200 cursor-pointer">
               <input type="checkbox" id="ed-is-light" ${th.isLight ? "checked" : ""}> Light Theme Mode (dark text/pills)
             </label>
-            <button type="button" id="ed-btn-print-pdf" class="ml-auto px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold cursor-pointer">
-              🖨️ Print / Save PDF
-            </button>
           </div>
 
           <div class="pt-2 border-t border-stone-800">
@@ -1389,11 +1308,6 @@
         });
         renderEditorPanel(getActiveClient());
         showToast(`Applied "${tpl.name}" visual theme!`);
-      });
-
-      document.getElementById("ed-btn-print-pdf")?.addEventListener("click", () => {
-        const cl = getActiveClient();
-        if (cl) openPrintWindow(cl, cl.theme?.printSize || "5x7");
       });
 
       document.getElementById("ed-is-light")?.addEventListener("change", (e) => {
@@ -1447,11 +1361,6 @@
           th.particleEffect = v;
         },
         "th.layoutStyle": (v) => (th.layoutStyle = v),
-        "th.outputFormat": (v) => (th.outputFormat = v),
-        "th.printSize": (v) => {
-          th.printSize = v;
-          th.outputFormat = "print";
-        },
         "th.interactionMode": (v) => {
           th.interactionMode = v;
           if (th.layoutStyle === "original-default") th.layoutStyle = "royal-booklet";

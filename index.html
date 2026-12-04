@@ -15,7 +15,7 @@
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="css/app.css?v=202612041818">
+  <link rel="stylesheet" href="css/app.css?v=202612041822">
   <script>
     (function(){
       var q = window.location.search || "";
@@ -230,10 +230,10 @@
   </main>
 
   <!-- =======================================================================
-       MODAL: FULL-SIZE TEMPLATE PREVIEW (Digital & Standard Print Sizes + Prev/Next)
+       MODAL: FULL-SIZE DIGITAL TEMPLATE PREVIEW (With Prev/Next Swiping)
        ======================================================================= -->
   <div id="modal-template-preview" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex flex-col p-3 sm:p-5">
-    <div class="w-full max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 bg-stone-900 border border-stone-700 rounded-2xl px-4 py-2.5">
+    <div class="w-full max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-2 bg-stone-900 border border-stone-700 rounded-2xl px-4 py-2.5">
       <div class="flex items-center gap-2 min-w-0">
         <button type="button" id="btn-preview-prev-tpl" class="px-3 py-1.5 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-100 text-xs font-bold cursor-pointer">
           ← Prev
@@ -245,28 +245,6 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <div class="flex items-center bg-stone-950 border border-stone-700 rounded-full p-0.5">
-          <button type="button" id="btn-preview-mode-digital" class="px-3 py-1 rounded-full bg-amber-400 text-stone-950 text-[11px] font-bold cursor-pointer">
-            📱 Digital
-          </button>
-          <button type="button" id="btn-preview-mode-print" class="px-3 py-1 rounded-full text-stone-300 text-[11px] font-semibold cursor-pointer">
-            🖨️ Print Card
-          </button>
-        </div>
-
-        <select id="preview-print-size" class="hidden px-2.5 py-1.5 rounded-full bg-stone-950 border border-stone-700 text-[11px] text-amber-300 font-semibold">
-          <option value="5x7">5&quot; × 7&quot; (A7 Classic)</option>
-          <option value="4x6">4&quot; × 6&quot; (Postcard)</option>
-          <option value="6x9">6&quot; × 9&quot; (Royal Large)</option>
-          <option value="6x6">6&quot; × 6&quot; (Square)</option>
-          <option value="a5">A5 (5.8&quot; × 8.3&quot;)</option>
-          <option value="dl">DL (3.9&quot; × 8.3&quot;)</option>
-        </select>
-
-        <button type="button" id="btn-preview-print-pdf" class="hidden px-3 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-stone-950 text-[11px] font-bold cursor-pointer">
-          🖨️ Print / Save PDF
-        </button>
-
         <button type="button" id="modal-preview-select-btn" class="px-3.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold cursor-pointer">
           ✨ Select This Style
         </button>
@@ -276,8 +254,8 @@
       </div>
     </div>
 
-    <div class="flex-1 min-h-0 w-full overflow-y-auto py-4">
-      <div id="modal-preview-mount" class="w-full min-h-full flex items-start justify-center"></div>
+    <div class="flex-1 min-h-0 w-full flex items-center justify-center py-3">
+      <div id="modal-preview-mount" class="w-full h-[84vh] flex items-center justify-center"></div>
     </div>
   </div>
 
@@ -325,10 +303,10 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 
   <!-- App Scripts (cache-busted) -->
-  <script src="js/cloud.js?v=202612041818"></script>
-  <script src="js/templates.js?v=202612041818"></script>
-  <script src="js/renderer.js?v=202612041818"></script>
-  <script src="js/exporter.js?v=202612041818"></script>
-  <script src="js/studio.js?v=202612041818"></script>
+  <script src="js/cloud.js?v=202612041822"></script>
+  <script src="js/templates.js?v=202612041822"></script>
+  <script src="js/renderer.js?v=202612041822"></script>
+  <script src="js/exporter.js?v=202612041822"></script>
+  <script src="js/studio.js?v=202612041822"></script>
 </body>
 </html>
