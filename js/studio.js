@@ -24,7 +24,7 @@
     modalRenderer: null,
     guestRenderer: null,
     settings: {
-      businessName: "VowCraft Studio",
+      businessName: "Codepilotx",
       whatsappNumber: "",
       currency: "₹",
     },
