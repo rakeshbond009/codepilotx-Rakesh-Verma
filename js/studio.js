@@ -1143,6 +1143,11 @@
         mobEdit.className = "flex-1 py-1.5 rounded-full text-stone-300 font-semibold text-xs cursor-pointer";
         mountLivePreview(getActiveClient());
       });
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 1024) {
+          edLeft?.classList.remove("hidden");
+        }
+      });
     }
 
     document.getElementById("btn-editor-back").onclick = () => {
