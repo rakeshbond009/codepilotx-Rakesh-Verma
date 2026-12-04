@@ -395,6 +395,11 @@
       renderApp();
     });
 
+    document.getElementById("nav-btn-print")?.addEventListener("click", () => {
+      state.mode = "print";
+      renderApp();
+    });
+
     document.getElementById("btn-showcase-back")?.addEventListener("click", () => {
       state.mode = "studio";
       state.studioView = "dashboard";
@@ -438,19 +443,20 @@
 
   function renderApp() {
     const isStudio = state.mode === "studio";
+    const isShowcase = state.mode === "showcase";
+    const isPrint = state.mode === "print";
     document.getElementById("view-studio").classList.toggle("hidden", !isStudio);
-    document.getElementById("view-showcase").classList.toggle("hidden", isStudio);
+    document.getElementById("view-showcase").classList.toggle("hidden", !isShowcase);
+    document.getElementById("view-print-designer")?.classList.toggle("hidden", !isPrint);
 
+    const activeCls = "px-4 py-1.5 rounded-full bg-amber-400 text-stone-950 font-bold text-xs transition cursor-pointer";
+    const idleCls = "px-4 py-1.5 rounded-full bg-white/10 text-stone-200 hover:bg-white/15 font-semibold text-xs transition cursor-pointer";
     const btnStudio = document.getElementById("nav-btn-studio");
     const btnShowcase = document.getElementById("nav-btn-showcase");
-    if (btnStudio && btnShowcase) {
-      btnStudio.className = isStudio
-        ? "px-4 py-1.5 rounded-full bg-amber-400 text-stone-950 font-bold text-xs transition cursor-pointer"
-        : "px-4 py-1.5 rounded-full bg-white/10 text-stone-200 hover:bg-white/15 font-semibold text-xs transition cursor-pointer";
-      btnShowcase.className = !isStudio
-        ? "px-4 py-1.5 rounded-full bg-amber-400 text-stone-950 font-bold text-xs transition cursor-pointer"
-        : "px-4 py-1.5 rounded-full bg-white/10 text-stone-200 hover:bg-white/15 font-semibold text-xs transition cursor-pointer";
-    }
+    const btnPrint = document.getElementById("nav-btn-print");
+    if (btnStudio) btnStudio.className = isStudio ? activeCls : idleCls;
+    if (btnShowcase) btnShowcase.className = isShowcase ? activeCls : idleCls;
+    if (btnPrint) btnPrint.className = isPrint ? activeCls : idleCls;
 
     if (isStudio) {
       if (state.studioView === "editor" && getActiveClient()) {
@@ -463,6 +469,8 @@
         document.getElementById("studio-editor").classList.add("hidden");
         renderDashboard();
       }
+    } else if (isPrint) {
+      window.CodepilotxPrintDesigner?.mount(state.clients);
     } else {
       renderShowcase();
     }
