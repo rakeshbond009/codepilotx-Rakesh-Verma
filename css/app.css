@@ -236,9 +236,15 @@ html, body {
    CARD / LAYOUT MODES (3D vs Normal vs 3D Glass vs Ultra-Flat)
    ========================================================================== */
 
-.inv-shell[data-mode="3d"] .inv-card {
+.inv-shell[data-mode="3d"] .inv-card:not(.flip-face) {
   box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45), 0 4px 0 color-mix(in srgb, var(--inv-accent) 65%, transparent), 0 1px 0 rgba(255, 255, 255, 0.18) inset;
   transform: perspective(900px) rotateX(1.5deg);
+}
+.inv-shell .flip-face.inv-card {
+  background: var(--inv-surface) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
 }
 .inv-shell[data-mode="3d"] .inv-btn-primary {
   box-shadow: 0 6px 0 color-mix(in srgb, var(--inv-accent) 60%, #000), 0 12px 24px rgba(0, 0, 0, 0.4);
