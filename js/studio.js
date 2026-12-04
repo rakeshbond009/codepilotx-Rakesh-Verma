@@ -1100,7 +1100,56 @@
       };
     }
 
+    const toggleTopBtn = document.getElementById("btn-toggle-top-sections");
+    if (toggleTopBtn && !toggleTopBtn.dataset.bound) {
+      toggleTopBtn.dataset.bound = "1";
+      toggleTopBtn.addEventListener("click", () => {
+        const hdr = document.getElementById("app-header");
+        const topbar = document.getElementById("studio-editor-topbar");
+        const mainStudio = document.getElementById("view-studio");
+        const isHidden = hdr?.classList.contains("hidden");
+        if (isHidden) {
+          hdr?.classList.remove("hidden");
+          topbar?.classList.remove("hidden");
+          mainStudio?.classList.remove("py-2");
+          toggleTopBtn.textContent = "▲ Hide Top Bars";
+        } else {
+          hdr?.classList.add("hidden");
+          topbar?.classList.add("hidden");
+          mainStudio?.classList.add("py-2");
+          toggleTopBtn.textContent = "▼ Show Top Bars";
+        }
+      });
+    }
+
+    const mobEdit = document.getElementById("btn-mobile-tab-edit");
+    const mobPrev = document.getElementById("btn-mobile-tab-preview");
+    const edLeft = document.getElementById("studio-editor-left");
+    const edRight = document.getElementById("studio-editor-right");
+    if (mobEdit && mobPrev && !mobEdit.dataset.bound) {
+      mobEdit.dataset.bound = "1";
+      mobEdit.addEventListener("click", () => {
+        edLeft?.classList.remove("hidden");
+        edRight?.classList.add("hidden");
+        edRight?.classList.remove("flex");
+        mobEdit.className = "flex-1 py-1.5 rounded-full bg-amber-400 text-stone-950 font-bold text-xs cursor-pointer";
+        mobPrev.className = "flex-1 py-1.5 rounded-full text-stone-300 font-semibold text-xs cursor-pointer";
+      });
+      mobPrev.addEventListener("click", () => {
+        edLeft?.classList.add("hidden");
+        edRight?.classList.remove("hidden");
+        edRight?.classList.add("flex");
+        mobPrev.className = "flex-1 py-1.5 rounded-full bg-amber-400 text-stone-950 font-bold text-xs cursor-pointer";
+        mobEdit.className = "flex-1 py-1.5 rounded-full text-stone-300 font-semibold text-xs cursor-pointer";
+        mountLivePreview(getActiveClient());
+      });
+    }
+
     document.getElementById("btn-editor-back").onclick = () => {
+      document.getElementById("app-header")?.classList.remove("hidden");
+      document.getElementById("studio-editor-topbar")?.classList.remove("hidden");
+      document.getElementById("view-studio")?.classList.remove("py-2");
+      if (toggleTopBtn) toggleTopBtn.textContent = "▲ Hide Top Bars";
       if (state.hasUnsavedChanges && !confirm("You have unsaved changes. Discard them and go back?")) return;
       if (state.previewRenderer) {
         state.previewRenderer.destroy();
