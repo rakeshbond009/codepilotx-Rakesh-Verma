@@ -142,6 +142,28 @@
       } catch (_) {
         return [];
       }
+    },
+
+    async saveCustomTemplate(tpl) {
+      const firestore = getDb();
+      if (!firestore || !tpl || !tpl.id) return false;
+      try {
+        await firestore.collection("custom_templates").doc(tpl.id).set(tpl);
+        return true;
+      } catch (_) {
+        return false;
+      }
+    },
+
+    async loadCustomTemplates() {
+      const firestore = getDb();
+      if (!firestore) return [];
+      try {
+        const snap = await firestore.collection("custom_templates").get();
+        return snap.docs.map((d) => d.data());
+      } catch (_) {
+        return [];
+      }
     }
   };
 })(window);

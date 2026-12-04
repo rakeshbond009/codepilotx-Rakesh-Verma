@@ -349,9 +349,23 @@ html, body {
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  transition: opacity 0.25s ease;
+}
+.flip-face:not(.flip-back) {
+  transform: rotateY(0deg);
+  z-index: 2;
+}
+.flip-card.flipped .flip-face:not(.flip-back) {
+  opacity: 0;
+  pointer-events: none;
 }
 .flip-back {
   transform: rotateY(180deg);
+  z-index: 1;
+}
+.flip-card:not(.flipped) .flip-back {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Scratch Canvas */

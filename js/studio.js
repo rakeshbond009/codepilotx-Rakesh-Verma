@@ -4,6 +4,7 @@
 
 (function () {
   const STORAGE_KEY_CLIENTS = "vowcraft_clients_v1";
+  const STORAGE_KEY_CUSTOM_TPLS = "vowcraft_custom_templates_v1";
   const STORAGE_KEY_SETTINGS = "vowcraft_studio_settings_v1";
   const STORAGE_KEY_PIN = "vowcraft_studio_pin_v1";
   const SESSION_UNLOCK_KEY = "vowcraft_studio_unlocked";
@@ -124,7 +125,71 @@
     });
   }
 
+  function buildDummyTemplateFromClient(cl) {
+    const baseDummy = deepClone(window.VOWCRAFT_TEMPLATES[1] || window.VOWCRAFT_TEMPLATES[0]);
+    const layoutName = (cl.theme?.layoutStyle || "custom").replace(/-/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
+    const tplId = "custom-" + slugify(cl.slug || cl.id);
+    const dummyPairs = [
+      { bride: "Aanya", groom: "Vivaan", mono: "A & V", city: "Udaipur" },
+      { bride: "Kavya", groom: "Siddharth", mono: "K & S", city: "Jaipur" },
+      { bride: "Nisha", groom: "Arjun", mono: "N & A", city: "Goa" },
+      { bride: "Ira", groom: "Rohan", mono: "I & R", city: "Mumbai" },
+    ];
+    const pick = dummyPairs[Math.floor(Math.random() * dummyPairs.length)];
+    return {
+      id: tplId,
+      name: `${layoutName} • ${cl.theme?.fontHeading || "Custom"}`,
+      category: cl.theme?.isLight ? "Modern & Minimalist" : "Royal & Traditional",
+      dimension: cl.theme?.interactionMode === "normal" || cl.theme?.interactionMode === "minimal-flat" ? "normal" : "3d",
+      colorFamily: cl.theme?.isLight ? "Light & Ivory" : "Maroon & Gold",
+      tier: cl.clientInfo?.packageTier || "Signature",
+      suggestedPrice: Number(cl.clientInfo?.price || 4499),
+      badge: "Studio Custom",
+      description: `Custom ${layoutName} design featuring ${cl.theme?.fontHeading || "serif"} typography and ${cl.theme?.particleEffect || "ambient"} effects.`,
+      tags: [layoutName, cl.theme?.fontHeading || "Custom", cl.theme?.motif || "Bespoke"],
+      theme: deepClone(cl.theme),
+      sections: deepClone(cl.sections),
+      content: {
+        ...baseDummy.content,
+        brideName: pick.bride,
+        groomName: pick.groom,
+        monogram: pick.mono,
+        city: pick.city,
+        brideParents: "Daughter of Mr. Arvind & Mrs. Meera Kapoor",
+        groomParents: "Son of Mr. Sanjay & Mrs. Sunita Verma",
+        primaryVenue: `The Grand Palace, ${pick.city}`,
+        primaryAddress: `${pick.city}, India`,
+        audioSrc: "mondamusic-indian-wedding-499177.mp3",
+        audioLabel: "Royal Shehnai & Strings",
+      },
+    };
+  }
+
+  function mergeCustomTemplateIntoCatalog(tpl) {
+    if (!tpl || !tpl.id) return;
+    const idx = window.VOWCRAFT_TEMPLATES.findIndex((t) => t.id === tpl.id);
+    if (idx !== -1) window.VOWCRAFT_TEMPLATES[idx] = tpl;
+    else window.VOWCRAFT_TEMPLATES.push(tpl);
+  }
+
+  async function loadCustomTemplates() {
+    let list = [];
+    try {
+      const localRaw = localStorage.getItem(STORAGE_KEY_CUSTOM_TPLS);
+      if (localRaw) list = JSON.parse(localRaw);
+    } catch (_) {}
+    if (window.CodepilotxCloud && window.CodepilotxCloud.isReady()) {
+      const cloudTpls = await window.CodepilotxCloud.loadCustomTemplates();
+      if (Array.isArray(cloudTpls) && cloudTpls.length > 0) {
+        list = cloudTpls;
+        try { localStorage.setItem(STORAGE_KEY_CUSTOM_TPLS, JSON.stringify(list)); } catch (_) {}
+      }
+    }
+    if (Array.isArray(list)) list.forEach(mergeCustomTemplateIntoCatalog);
+  }
+
   async function loadData() {
+    await loadCustomTemplates();
     try {
       const savedSettings = localStorage.getItem(STORAGE_KEY_SETTINGS);
       if (savedSettings) state.settings = { ...state.settings, ...JSON.parse(savedSettings) };
@@ -992,12 +1057,27 @@
         if (window.CodepilotxCloud && window.CodepilotxCloud.isReady()) {
           ok = await window.CodepilotxCloud.saveClient(state.draftClient);
         }
+        // Also publish a sanitized dummy-data template into Showcase & Presets
+        if (state.draftClient.templateId !== "default") {
+          const dummyTpl = buildDummyTemplateFromClient(state.draftClient);
+          mergeCustomTemplateIntoCatalog(dummyTpl);
+          try {
+            const existing = JSON.parse(localStorage.getItem(STORAGE_KEY_CUSTOM_TPLS) || "[]");
+            const idx = existing.findIndex((t) => t.id === dummyTpl.id);
+            if (idx !== -1) existing[idx] = dummyTpl;
+            else existing.push(dummyTpl);
+            localStorage.setItem(STORAGE_KEY_CUSTOM_TPLS, JSON.stringify(existing));
+          } catch (_) {}
+          if (window.CodepilotxCloud && window.CodepilotxCloud.isReady()) {
+            window.CodepilotxCloud.saveCustomTemplate(dummyTpl);
+          }
+        }
         state.hasUnsavedChanges = false;
         saveBtn.disabled = false;
         saveBtn.textContent = "💾 Save & Publish";
         const badge = document.getElementById("cloud-sync-badge");
         if (badge) badge.textContent = ok ? "☁️ Cloud Synced" : "☁️ Saved Locally";
-        showToast(ok ? "✓ Saved & Published to Cloud (Live on Mobile & Laptop)!" : "✓ Saved locally!");
+        showToast(ok ? "✓ Saved, Published & Added as Dummy Template!" : "✓ Saved locally & Added as Template!");
       };
     }
 

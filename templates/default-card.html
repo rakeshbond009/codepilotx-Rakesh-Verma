@@ -1381,6 +1381,15 @@
             });
           });
         }
+        if (__d.couplePhoto && !galleryPhotos.some(g => g.src === __d.couplePhoto)) {
+          galleryPhotos.unshift({
+            title: (__d.brideName || 'Bride') + ' & ' + (__d.groomName || 'Groom'),
+            loc: __d.city || 'Together Forever',
+            src: __d.couplePhoto,
+            likes: 99,
+            liked: false
+          });
+        }
       } catch(_) {}
       const lbModal = document.getElementById('lightbox-modal');
       const lbImg = document.getElementById('lb-img');

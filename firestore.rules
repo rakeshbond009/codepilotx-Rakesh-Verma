@@ -10,5 +10,8 @@ service cloud.firestore {
     match /rsvps/{document=**} {
       allow read, write: if true;
     }
+    match /custom_templates/{document=**} {
+      allow read, write: if true;
+    }
   }
 }
