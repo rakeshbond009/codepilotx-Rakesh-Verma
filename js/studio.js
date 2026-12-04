@@ -1977,11 +1977,11 @@
 
   function colorField(label, bind, value) {
     return `
-      <div class="bg-stone-950 border border-stone-800 rounded-xl p-2 flex items-center gap-2">
-        <input type="color" data-bind="${esc(bind)}" value="${esc(value || "#000000")}" class="w-8 h-8 rounded cursor-pointer bg-transparent border-0">
-        <div class="min-w-0">
+      <div class="bg-stone-950 border border-stone-800 rounded-xl p-2 flex items-center gap-2 min-w-0">
+        <input type="color" data-bind="${esc(bind)}" value="${esc(value || "#000000")}" class="w-8 h-8 rounded cursor-pointer bg-transparent border-0 flex-shrink-0">
+        <div class="min-w-0 flex-1">
           <p class="text-[10px] text-stone-400 truncate">${esc(label)}</p>
-          <p class="text-[11px] font-mono text-stone-200">${esc(value)}</p>
+          <p class="text-[11px] font-mono text-stone-200 truncate">${esc(value)}</p>
         </div>
       </div>`;
   }

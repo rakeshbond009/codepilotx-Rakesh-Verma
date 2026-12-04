@@ -1,5 +1,5 @@
 /**
- * VOWCRAFT STUDIO — 18 Complete Wedding Invitation Templates
+ * VOWCRAFT STUDIO — 31 Wedding Invitation Templates (All 22 Layout Architectures)
  */
 
 window.VOWCRAFT_TEMPLATES = [
@@ -2816,6 +2816,1904 @@ window.VOWCRAFT_TEMPLATES = [
       ],
       "couplePhoto": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80",
       "sanskritInvocation": "॥ श्री गणेशाय नमः • शुभमस्तु ॥"
+    }
+  },
+  {
+    "id": "royal-7step-booklet",
+    "name": "Jaipur Heritage Booklet",
+    "category": "Royal & Traditional",
+    "dimension": "3d",
+    "colorFamily": "Maroon & Gold",
+    "tier": "Royal Bespoke",
+    "suggestedPrice": 5499,
+    "badge": "7-Step Booklet",
+    "description": "Jaipur Heritage Booklet using the royal-booklet architecture with Cinzel typography.",
+    "tags": [
+      "7-Step Booklet",
+      "Maroon & Gold",
+      "3D Interactive"
+    ],
+    "theme": {
+      "bgPrimary": "#3B0A12",
+      "bgSecondary": "#59101C",
+      "bgOuter": "#1E0408",
+      "accent": "#E5C158",
+      "accentBright": "#FFF0B8",
+      "textPrimary": "#FAF3E3",
+      "textMuted": "#FAF3E3",
+      "buttonText": "#3B0A12",
+      "fontHeading": "Cinzel",
+      "fontBody": "Plus Jakarta Sans",
+      "motif": "royal-arch",
+      "particleEffect": "embers",
+      "envelopeStyle": "wax-seal",
+      "layoutStyle": "royal-booklet",
+      "interactionMode": "3d",
+      "cardRadius": "20px",
+      "isLight": false
+    },
+    "sections": {
+      "envelope": true,
+      "cinemaScratch": true,
+      "couple": true,
+      "countdownVenue": true,
+      "events": true,
+      "gallery": true,
+      "rsvp": true
+    },
+    "content": {
+      "brideName": "Padma",
+      "brideParents": "Daughter of Mr. Rajesh & Mrs. Sunita Sharma",
+      "brideBio": "Graceful, warm-hearted, and radiant—bringing timeless poise and joy to every moment.",
+      "brideBlessing": "May your path together always be lit with laughter, mutual respect, and endless grace. — With love, Sharma Family",
+      "bridePhoto": "https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=700&q=80",
+      "groomName": "Devraj",
+      "groomParents": "Son of Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomBio": "Devoted, spirited, and full of warmth—ready to walk hand-in-hand into a lifetime of togetherness.",
+      "groomBlessing": "As two families unite in Chandigarh, may your bond grow stronger with every sunrise. — Blessings, Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomPhoto": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80",
+      "monogram": "P & D",
+      "weddingIso": "2027-12-16T10:30:00+05:30",
+      "displayDate": "Thursday, 16 December 2027",
+      "muhuratTime": "10:30 AM IST • Shubh Anand Karaj / Pheras",
+      "city": "Jaipur",
+      "primaryVenue": "City Palace Courtyard, Jaipur",
+      "primaryAddress": "Jaipur, India",
+      "tagline": "Together with their beloved families, request the honour of your presence at their Royal Union",
+      "sanskritInvocation": "॥ श्री गणेशाय नमः ॥",
+      "envelopeHeading": "Shubh Vivaah",
+      "envelopeSub": "Tap Seal to Open & Play Music",
+      "scratchSubtitle": "Auspicious Wedding Muhurat",
+      "scratchMantra": "॥ मांगल्यं तन्तुनानेन मम जीवनहेतुना ॥",
+      "audioSrc": "mondamusic-indian-wedding-499177.mp3",
+      "audioLabel": "Royal Shehnai & Strings",
+      "videoUrl": "",
+      "whatsappTemplate": "✨ *Padma & Devraj* invite you to *City Palace Courtyard, Jaipur*!",
+      "events": [
+        {
+          "id": "ev-1",
+          "day": "14 Dec",
+          "dateTime": "Tue, 14 Dec 2027 • 11:00 AM",
+          "title": "Haldi & Marigold Ubtan",
+          "venue": "Hyatt Regency Chandigarh",
+          "address": "Phase 1, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Chandigarh",
+          "dressCode": "Mustard & Marigold",
+          "icon": "🌼"
+        },
+        {
+          "id": "ev-2",
+          "day": "15 Dec",
+          "dateTime": "Wed, 15 Dec 2027 • 7:30 PM",
+          "title": "Candlelit Sangeet & Sufi Night",
+          "venue": "JW Marriott Chandigarh",
+          "address": "Sector 35B, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=JW+Marriott+Hotel+Chandigarh",
+          "dressCode": "Midnight Maroon & Gold",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-3",
+          "day": "16 Dec",
+          "dateTime": "Thu, 16 Dec 2027 • 10:30 AM",
+          "title": "Royal Wedding Ceremony",
+          "venue": "The Oberoi Sukhvilas",
+          "address": "New Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Oberoi+Sukhvilas",
+          "dressCode": "Regal Crimson & Gold",
+          "icon": "🔥"
+        }
+      ],
+      "gallery": [
+        {
+          "id": "gal-1",
+          "url": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80",
+          "caption": "Golden Hour Promises",
+          "location": "Sukhna Lake",
+          "likes": 48
+        },
+        {
+          "id": "gal-2",
+          "url": "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80",
+          "caption": "Hand in Hand Forever",
+          "location": "Rose Garden",
+          "likes": 62
+        },
+        {
+          "id": "gal-3",
+          "url": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+          "caption": "Ring Exchange",
+          "location": "Chandigarh",
+          "likes": 74
+        },
+        {
+          "id": "gal-4",
+          "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+          "caption": "Laughter & Celebrations",
+          "location": "Chandigarh",
+          "likes": 53
+        },
+        {
+          "id": "gal-5",
+          "url": "https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=800&q=80",
+          "caption": "Written in the Stars",
+          "location": "Chandigarh",
+          "likes": 85
+        }
+      ],
+      "couplePhoto": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
+    }
+  },
+  {
+    "id": "countdown-hero-gold",
+    "name": "Grand Countdown Hero",
+    "category": "Destination & Evening",
+    "dimension": "3d",
+    "colorFamily": "Dark & Noir",
+    "tier": "Signature",
+    "suggestedPrice": 4499,
+    "badge": "Countdown Hero",
+    "description": "Grand Countdown Hero using the countdown-hero architecture with DM Serif Display typography.",
+    "tags": [
+      "Countdown Hero",
+      "Dark & Noir",
+      "3D Interactive"
+    ],
+    "theme": {
+      "bgPrimary": "#0F172A",
+      "bgSecondary": "#1E293B",
+      "bgOuter": "#020617",
+      "accent": "#F59E0B",
+      "accentBright": "#FDE68A",
+      "textPrimary": "#F8FAFC",
+      "textMuted": "#F8FAFC",
+      "buttonText": "#0F172A",
+      "fontHeading": "DM Serif Display",
+      "fontBody": "Plus Jakarta Sans",
+      "motif": "double-bevel",
+      "particleEffect": "sparkles",
+      "envelopeStyle": "wax-seal",
+      "layoutStyle": "countdown-hero",
+      "interactionMode": "3d",
+      "cardRadius": "20px",
+      "isLight": false
+    },
+    "sections": {
+      "envelope": true,
+      "cinemaScratch": true,
+      "couple": true,
+      "countdownVenue": true,
+      "events": true,
+      "gallery": true,
+      "rsvp": true
+    },
+    "content": {
+      "brideName": "Alisha",
+      "brideParents": "Daughter of Mr. Rajesh & Mrs. Sunita Sharma",
+      "brideBio": "Graceful, warm-hearted, and radiant—bringing timeless poise and joy to every moment.",
+      "brideBlessing": "May your path together always be lit with laughter, mutual respect, and endless grace. — With love, Sharma Family",
+      "bridePhoto": "https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=700&q=80",
+      "groomName": "Kunal",
+      "groomParents": "Son of Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomBio": "Devoted, spirited, and full of warmth—ready to walk hand-in-hand into a lifetime of togetherness.",
+      "groomBlessing": "As two families unite in Chandigarh, may your bond grow stronger with every sunrise. — Blessings, Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomPhoto": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80",
+      "monogram": "A & K",
+      "weddingIso": "2027-12-16T10:30:00+05:30",
+      "displayDate": "Thursday, 16 December 2027",
+      "muhuratTime": "10:30 AM IST • Shubh Anand Karaj / Pheras",
+      "city": "Udaipur",
+      "primaryVenue": "Oberoi Udaivilas, Udaipur",
+      "primaryAddress": "Udaipur, India",
+      "tagline": "Together with their beloved families, request the honour of your presence at their Royal Union",
+      "sanskritInvocation": "॥ श्री गणेशाय नमः ॥",
+      "envelopeHeading": "Shubh Vivaah",
+      "envelopeSub": "Tap Seal to Open & Play Music",
+      "scratchSubtitle": "Auspicious Wedding Muhurat",
+      "scratchMantra": "॥ मांगल्यं तन्तुनानेन मम जीवनहेतुना ॥",
+      "audioSrc": "mondamusic-indian-wedding-499177.mp3",
+      "audioLabel": "Royal Shehnai & Strings",
+      "videoUrl": "",
+      "whatsappTemplate": "✨ *Alisha & Kunal* invite you to *Oberoi Udaivilas, Udaipur*!",
+      "events": [
+        {
+          "id": "ev-1",
+          "day": "14 Dec",
+          "dateTime": "Tue, 14 Dec 2027 • 11:00 AM",
+          "title": "Haldi & Marigold Ubtan",
+          "venue": "Hyatt Regency Chandigarh",
+          "address": "Phase 1, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Chandigarh",
+          "dressCode": "Mustard & Marigold",
+          "icon": "🌼"
+        },
+        {
+          "id": "ev-2",
+          "day": "15 Dec",
+          "dateTime": "Wed, 15 Dec 2027 • 7:30 PM",
+          "title": "Candlelit Sangeet & Sufi Night",
+          "venue": "JW Marriott Chandigarh",
+          "address": "Sector 35B, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=JW+Marriott+Hotel+Chandigarh",
+          "dressCode": "Midnight Maroon & Gold",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-3",
+          "day": "16 Dec",
+          "dateTime": "Thu, 16 Dec 2027 • 10:30 AM",
+          "title": "Royal Wedding Ceremony",
+          "venue": "The Oberoi Sukhvilas",
+          "address": "New Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Oberoi+Sukhvilas",
+          "dressCode": "Regal Crimson & Gold",
+          "icon": "🔥"
+        }
+      ],
+      "gallery": [
+        {
+          "id": "gal-1",
+          "url": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80",
+          "caption": "Golden Hour Promises",
+          "location": "Sukhna Lake",
+          "likes": 48
+        },
+        {
+          "id": "gal-2",
+          "url": "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80",
+          "caption": "Hand in Hand Forever",
+          "location": "Rose Garden",
+          "likes": 62
+        },
+        {
+          "id": "gal-3",
+          "url": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+          "caption": "Ring Exchange",
+          "location": "Chandigarh",
+          "likes": 74
+        },
+        {
+          "id": "gal-4",
+          "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+          "caption": "Laughter & Celebrations",
+          "location": "Chandigarh",
+          "likes": 53
+        },
+        {
+          "id": "gal-5",
+          "url": "https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=800&q=80",
+          "caption": "Written in the Stars",
+          "location": "Chandigarh",
+          "likes": 85
+        }
+      ],
+      "couplePhoto": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
+    }
+  },
+  {
+    "id": "milestone-timeline",
+    "name": "Milestone Vertical Timeline",
+    "category": "Modern & Minimalist",
+    "dimension": "normal",
+    "colorFamily": "Light & Ivory",
+    "tier": "Signature",
+    "suggestedPrice": 3999,
+    "badge": "Timeline",
+    "description": "Milestone Vertical Timeline using the timeline-vertical architecture with Cormorant Garamond typography.",
+    "tags": [
+      "Timeline",
+      "Light & Ivory",
+      "Normal"
+    ],
+    "theme": {
+      "bgPrimary": "#FAF8F5",
+      "bgSecondary": "#EFECE6",
+      "bgOuter": "#E2DDD4",
+      "accent": "#8C6239",
+      "accentBright": "#B8895C",
+      "textPrimary": "#241E18",
+      "textMuted": "#241E18",
+      "buttonText": "#FFFFFF",
+      "fontHeading": "Cormorant Garamond",
+      "fontBody": "Plus Jakarta Sans",
+      "motif": "minimal-hairline",
+      "particleEffect": "none",
+      "envelopeStyle": "wax-seal",
+      "layoutStyle": "timeline-vertical",
+      "interactionMode": "normal",
+      "cardRadius": "20px",
+      "isLight": true
+    },
+    "sections": {
+      "envelope": true,
+      "cinemaScratch": true,
+      "couple": true,
+      "countdownVenue": true,
+      "events": true,
+      "gallery": true,
+      "rsvp": true
+    },
+    "content": {
+      "brideName": "Nandini",
+      "brideParents": "Daughter of Mr. Rajesh & Mrs. Sunita Sharma",
+      "brideBio": "Graceful, warm-hearted, and radiant—bringing timeless poise and joy to every moment.",
+      "brideBlessing": "May your path together always be lit with laughter, mutual respect, and endless grace. — With love, Sharma Family",
+      "bridePhoto": "https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=700&q=80",
+      "groomName": "Pranav",
+      "groomParents": "Son of Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomBio": "Devoted, spirited, and full of warmth—ready to walk hand-in-hand into a lifetime of togetherness.",
+      "groomBlessing": "As two families unite in Chandigarh, may your bond grow stronger with every sunrise. — Blessings, Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomPhoto": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80",
+      "monogram": "N & P",
+      "weddingIso": "2027-12-16T10:30:00+05:30",
+      "displayDate": "Thursday, 16 December 2027",
+      "muhuratTime": "10:30 AM IST • Shubh Anand Karaj / Pheras",
+      "city": "Bengaluru",
+      "primaryVenue": "Taj West End, Bengaluru",
+      "primaryAddress": "Bengaluru, India",
+      "tagline": "Together with their beloved families, request the honour of your presence at their Royal Union",
+      "sanskritInvocation": "॥ श्री गणेशाय नमः ॥",
+      "envelopeHeading": "Shubh Vivaah",
+      "envelopeSub": "Tap Seal to Open & Play Music",
+      "scratchSubtitle": "Auspicious Wedding Muhurat",
+      "scratchMantra": "॥ मांगल्यं तन्तुनानेन मम जीवनहेतुना ॥",
+      "audioSrc": "mondamusic-indian-wedding-499177.mp3",
+      "audioLabel": "Royal Shehnai & Strings",
+      "videoUrl": "",
+      "whatsappTemplate": "✨ *Nandini & Pranav* invite you to *Taj West End, Bengaluru*!",
+      "events": [
+        {
+          "id": "ev-1",
+          "day": "14 Dec",
+          "dateTime": "Tue, 14 Dec 2027 • 11:00 AM",
+          "title": "Haldi & Marigold Ubtan",
+          "venue": "Hyatt Regency Chandigarh",
+          "address": "Phase 1, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Chandigarh",
+          "dressCode": "Mustard & Marigold",
+          "icon": "🌼"
+        },
+        {
+          "id": "ev-2",
+          "day": "15 Dec",
+          "dateTime": "Wed, 15 Dec 2027 • 7:30 PM",
+          "title": "Candlelit Sangeet & Sufi Night",
+          "venue": "JW Marriott Chandigarh",
+          "address": "Sector 35B, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=JW+Marriott+Hotel+Chandigarh",
+          "dressCode": "Midnight Maroon & Gold",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-3",
+          "day": "16 Dec",
+          "dateTime": "Thu, 16 Dec 2027 • 10:30 AM",
+          "title": "Royal Wedding Ceremony",
+          "venue": "The Oberoi Sukhvilas",
+          "address": "New Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Oberoi+Sukhvilas",
+          "dressCode": "Regal Crimson & Gold",
+          "icon": "🔥"
+        }
+      ],
+      "gallery": [
+        {
+          "id": "gal-1",
+          "url": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80",
+          "caption": "Golden Hour Promises",
+          "location": "Sukhna Lake",
+          "likes": 48
+        },
+        {
+          "id": "gal-2",
+          "url": "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80",
+          "caption": "Hand in Hand Forever",
+          "location": "Rose Garden",
+          "likes": 62
+        },
+        {
+          "id": "gal-3",
+          "url": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+          "caption": "Ring Exchange",
+          "location": "Chandigarh",
+          "likes": 74
+        },
+        {
+          "id": "gal-4",
+          "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+          "caption": "Laughter & Celebrations",
+          "location": "Chandigarh",
+          "likes": 53
+        },
+        {
+          "id": "gal-5",
+          "url": "https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=800&q=80",
+          "caption": "Written in the Stars",
+          "location": "Chandigarh",
+          "likes": 85
+        }
+      ],
+      "couplePhoto": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
+    }
+  },
+  {
+    "id": "split-arch-jharokha",
+    "name": "Twin Jharokha Arch",
+    "category": "Royal & Traditional",
+    "dimension": "3d",
+    "colorFamily": "Maroon & Gold",
+    "tier": "Royal Bespoke",
+    "suggestedPrice": 5999,
+    "badge": "Split Arch",
+    "description": "Twin Jharokha Arch using the split-arch architecture with Cinzel typography.",
+    "tags": [
+      "Split Arch",
+      "Maroon & Gold",
+      "3D Interactive"
+    ],
+    "theme": {
+      "bgPrimary": "#4A0E17",
+      "bgSecondary": "#6B1421",
+      "bgOuter": "#26050A",
+      "accent": "#F4C430",
+      "accentBright": "#FFE680",
+      "textPrimary": "#FFF7EB",
+      "textMuted": "#FFF7EB",
+      "buttonText": "#4A0E17",
+      "fontHeading": "Cinzel",
+      "fontBody": "Plus Jakarta Sans",
+      "motif": "royal-arch",
+      "particleEffect": "marigold",
+      "envelopeStyle": "wax-seal",
+      "layoutStyle": "split-arch",
+      "interactionMode": "3d",
+      "cardRadius": "20px",
+      "isLight": false
+    },
+    "sections": {
+      "envelope": true,
+      "cinemaScratch": true,
+      "couple": true,
+      "countdownVenue": true,
+      "events": true,
+      "gallery": true,
+      "rsvp": true
+    },
+    "content": {
+      "brideName": "Vaishali",
+      "brideParents": "Daughter of Mr. Rajesh & Mrs. Sunita Sharma",
+      "brideBio": "Graceful, warm-hearted, and radiant—bringing timeless poise and joy to every moment.",
+      "brideBlessing": "May your path together always be lit with laughter, mutual respect, and endless grace. — With love, Sharma Family",
+      "bridePhoto": "https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=700&q=80",
+      "groomName": "Harsh",
+      "groomParents": "Son of Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomBio": "Devoted, spirited, and full of warmth—ready to walk hand-in-hand into a lifetime of togetherness.",
+      "groomBlessing": "As two families unite in Chandigarh, may your bond grow stronger with every sunrise. — Blessings, Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomPhoto": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80",
+      "monogram": "V & H",
+      "weddingIso": "2027-12-16T10:30:00+05:30",
+      "displayDate": "Thursday, 16 December 2027",
+      "muhuratTime": "10:30 AM IST • Shubh Anand Karaj / Pheras",
+      "city": "Jodhpur",
+      "primaryVenue": "Umaid Bhawan Palace, Jodhpur",
+      "primaryAddress": "Jodhpur, India",
+      "tagline": "Together with their beloved families, request the honour of your presence at their Royal Union",
+      "sanskritInvocation": "॥ श्री गणेशाय नमः ॥",
+      "envelopeHeading": "Shubh Vivaah",
+      "envelopeSub": "Tap Seal to Open & Play Music",
+      "scratchSubtitle": "Auspicious Wedding Muhurat",
+      "scratchMantra": "॥ मांगल्यं तन्तुनानेन मम जीवनहेतुना ॥",
+      "audioSrc": "mondamusic-indian-wedding-499177.mp3",
+      "audioLabel": "Royal Shehnai & Strings",
+      "videoUrl": "",
+      "whatsappTemplate": "✨ *Vaishali & Harsh* invite you to *Umaid Bhawan Palace, Jodhpur*!",
+      "events": [
+        {
+          "id": "ev-1",
+          "day": "14 Dec",
+          "dateTime": "Tue, 14 Dec 2027 • 11:00 AM",
+          "title": "Haldi & Marigold Ubtan",
+          "venue": "Hyatt Regency Chandigarh",
+          "address": "Phase 1, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Chandigarh",
+          "dressCode": "Mustard & Marigold",
+          "icon": "🌼"
+        },
+        {
+          "id": "ev-2",
+          "day": "15 Dec",
+          "dateTime": "Wed, 15 Dec 2027 • 7:30 PM",
+          "title": "Candlelit Sangeet & Sufi Night",
+          "venue": "JW Marriott Chandigarh",
+          "address": "Sector 35B, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=JW+Marriott+Hotel+Chandigarh",
+          "dressCode": "Midnight Maroon & Gold",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-3",
+          "day": "16 Dec",
+          "dateTime": "Thu, 16 Dec 2027 • 10:30 AM",
+          "title": "Royal Wedding Ceremony",
+          "venue": "The Oberoi Sukhvilas",
+          "address": "New Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Oberoi+Sukhvilas",
+          "dressCode": "Regal Crimson & Gold",
+          "icon": "🔥"
+        }
+      ],
+      "gallery": [
+        {
+          "id": "gal-1",
+          "url": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80",
+          "caption": "Golden Hour Promises",
+          "location": "Sukhna Lake",
+          "likes": 48
+        },
+        {
+          "id": "gal-2",
+          "url": "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80",
+          "caption": "Hand in Hand Forever",
+          "location": "Rose Garden",
+          "likes": 62
+        },
+        {
+          "id": "gal-3",
+          "url": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+          "caption": "Ring Exchange",
+          "location": "Chandigarh",
+          "likes": 74
+        },
+        {
+          "id": "gal-4",
+          "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+          "caption": "Laughter & Celebrations",
+          "location": "Chandigarh",
+          "likes": 53
+        },
+        {
+          "id": "gal-5",
+          "url": "https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=800&q=80",
+          "caption": "Written in the Stars",
+          "location": "Chandigarh",
+          "likes": 85
+        }
+      ],
+      "couplePhoto": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
+    }
+  },
+  {
+    "id": "bento-grid-modern",
+    "name": "Modern Bento Grid Suite",
+    "category": "Modern & Minimalist",
+    "dimension": "normal",
+    "colorFamily": "Light & Ivory",
+    "tier": "Classic",
+    "suggestedPrice": 3299,
+    "badge": "Bento Grid",
+    "description": "Modern Bento Grid Suite using the minimal-grid architecture with Italiana typography.",
+    "tags": [
+      "Bento Grid",
+      "Light & Ivory",
+      "Normal"
+    ],
+    "theme": {
+      "bgPrimary": "#F3F4F6",
+      "bgSecondary": "#FFFFFF",
+      "bgOuter": "#E5E7EB",
+      "accent": "#374151",
+      "accentBright": "#6B7280",
+      "textPrimary": "#111827",
+      "textMuted": "#111827",
+      "buttonText": "#FFFFFF",
+      "fontHeading": "Italiana",
+      "fontBody": "Plus Jakarta Sans",
+      "motif": "shadow-float",
+      "particleEffect": "none",
+      "envelopeStyle": "wax-seal",
+      "layoutStyle": "minimal-grid",
+      "interactionMode": "normal",
+      "cardRadius": "20px",
+      "isLight": true
+    },
+    "sections": {
+      "envelope": true,
+      "cinemaScratch": true,
+      "couple": true,
+      "countdownVenue": true,
+      "events": true,
+      "gallery": true,
+      "rsvp": true
+    },
+    "content": {
+      "brideName": "Zara",
+      "brideParents": "Daughter of Mr. Rajesh & Mrs. Sunita Sharma",
+      "brideBio": "Graceful, warm-hearted, and radiant—bringing timeless poise and joy to every moment.",
+      "brideBlessing": "May your path together always be lit with laughter, mutual respect, and endless grace. — With love, Sharma Family",
+      "bridePhoto": "https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=700&q=80",
+      "groomName": "Ishaan",
+      "groomParents": "Son of Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomBio": "Devoted, spirited, and full of warmth—ready to walk hand-in-hand into a lifetime of togetherness.",
+      "groomBlessing": "As two families unite in Chandigarh, may your bond grow stronger with every sunrise. — Blessings, Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomPhoto": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80",
+      "monogram": "Z & I",
+      "weddingIso": "2027-12-16T10:30:00+05:30",
+      "displayDate": "Thursday, 16 December 2027",
+      "muhuratTime": "10:30 AM IST • Shubh Anand Karaj / Pheras",
+      "city": "Mumbai",
+      "primaryVenue": "Four Seasons Worli, Mumbai",
+      "primaryAddress": "Mumbai, India",
+      "tagline": "Together with their beloved families, request the honour of your presence at their Royal Union",
+      "sanskritInvocation": "॥ श्री गणेशाय नमः ॥",
+      "envelopeHeading": "Shubh Vivaah",
+      "envelopeSub": "Tap Seal to Open & Play Music",
+      "scratchSubtitle": "Auspicious Wedding Muhurat",
+      "scratchMantra": "॥ मांगल्यं तन्तुनानेन मम जीवनहेतुना ॥",
+      "audioSrc": "mondamusic-indian-wedding-499177.mp3",
+      "audioLabel": "Royal Shehnai & Strings",
+      "videoUrl": "",
+      "whatsappTemplate": "✨ *Zara & Ishaan* invite you to *Four Seasons Worli, Mumbai*!",
+      "events": [
+        {
+          "id": "ev-1",
+          "day": "14 Dec",
+          "dateTime": "Tue, 14 Dec 2027 • 11:00 AM",
+          "title": "Haldi & Marigold Ubtan",
+          "venue": "Hyatt Regency Chandigarh",
+          "address": "Phase 1, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Chandigarh",
+          "dressCode": "Mustard & Marigold",
+          "icon": "🌼"
+        },
+        {
+          "id": "ev-2",
+          "day": "15 Dec",
+          "dateTime": "Wed, 15 Dec 2027 • 7:30 PM",
+          "title": "Candlelit Sangeet & Sufi Night",
+          "venue": "JW Marriott Chandigarh",
+          "address": "Sector 35B, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=JW+Marriott+Hotel+Chandigarh",
+          "dressCode": "Midnight Maroon & Gold",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-3",
+          "day": "16 Dec",
+          "dateTime": "Thu, 16 Dec 2027 • 10:30 AM",
+          "title": "Royal Wedding Ceremony",
+          "venue": "The Oberoi Sukhvilas",
+          "address": "New Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Oberoi+Sukhvilas",
+          "dressCode": "Regal Crimson & Gold",
+          "icon": "🔥"
+        }
+      ],
+      "gallery": [
+        {
+          "id": "gal-1",
+          "url": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80",
+          "caption": "Golden Hour Promises",
+          "location": "Sukhna Lake",
+          "likes": 48
+        },
+        {
+          "id": "gal-2",
+          "url": "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80",
+          "caption": "Hand in Hand Forever",
+          "location": "Rose Garden",
+          "likes": 62
+        },
+        {
+          "id": "gal-3",
+          "url": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+          "caption": "Ring Exchange",
+          "location": "Chandigarh",
+          "likes": 74
+        },
+        {
+          "id": "gal-4",
+          "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+          "caption": "Laughter & Celebrations",
+          "location": "Chandigarh",
+          "likes": 53
+        },
+        {
+          "id": "gal-5",
+          "url": "https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=800&q=80",
+          "caption": "Written in the Stars",
+          "location": "Chandigarh",
+          "likes": 85
+        }
+      ],
+      "couplePhoto": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
+    }
+  },
+  {
+    "id": "royal-gatefold-doors",
+    "name": "Two-Panel Gatefold Doors",
+    "category": "Royal & Traditional",
+    "dimension": "3d",
+    "colorFamily": "Jewel Tones",
+    "tier": "Royal Bespoke",
+    "suggestedPrice": 5499,
+    "badge": "Gatefold",
+    "description": "Two-Panel Gatefold Doors using the gatefold-reveal architecture with Marcellus typography.",
+    "tags": [
+      "Gatefold",
+      "Jewel Tones",
+      "3D Interactive"
+    ],
+    "theme": {
+      "bgPrimary": "#102A24",
+      "bgSecondary": "#193F36",
+      "bgOuter": "#071411",
+      "accent": "#D4AF37",
+      "accentBright": "#F4D87E",
+      "textPrimary": "#F2F7F5",
+      "textMuted": "#F2F7F5",
+      "buttonText": "#102A24",
+      "fontHeading": "Marcellus",
+      "fontBody": "Plus Jakarta Sans",
+      "motif": "art-deco",
+      "particleEffect": "sparkles",
+      "envelopeStyle": "wax-seal",
+      "layoutStyle": "gatefold-reveal",
+      "interactionMode": "3d",
+      "cardRadius": "20px",
+      "isLight": false
+    },
+    "sections": {
+      "envelope": true,
+      "cinemaScratch": true,
+      "couple": true,
+      "countdownVenue": true,
+      "events": true,
+      "gallery": true,
+      "rsvp": true
+    },
+    "content": {
+      "brideName": "Meher",
+      "brideParents": "Daughter of Mr. Rajesh & Mrs. Sunita Sharma",
+      "brideBio": "Graceful, warm-hearted, and radiant—bringing timeless poise and joy to every moment.",
+      "brideBlessing": "May your path together always be lit with laughter, mutual respect, and endless grace. — With love, Sharma Family",
+      "bridePhoto": "https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=700&q=80",
+      "groomName": "Zorawar",
+      "groomParents": "Son of Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomBio": "Devoted, spirited, and full of warmth—ready to walk hand-in-hand into a lifetime of togetherness.",
+      "groomBlessing": "As two families unite in Chandigarh, may your bond grow stronger with every sunrise. — Blessings, Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomPhoto": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80",
+      "monogram": "M & Z",
+      "weddingIso": "2027-12-16T10:30:00+05:30",
+      "displayDate": "Thursday, 16 December 2027",
+      "muhuratTime": "10:30 AM IST • Shubh Anand Karaj / Pheras",
+      "city": "Lucknow",
+      "primaryVenue": "Taj Mahal Lucknow, Lucknow",
+      "primaryAddress": "Lucknow, India",
+      "tagline": "Together with their beloved families, request the honour of your presence at their Royal Union",
+      "sanskritInvocation": "॥ श्री गणेशाय नमः ॥",
+      "envelopeHeading": "Shubh Vivaah",
+      "envelopeSub": "Tap Seal to Open & Play Music",
+      "scratchSubtitle": "Auspicious Wedding Muhurat",
+      "scratchMantra": "॥ मांगल्यं तन्तुनानेन मम जीवनहेतुना ॥",
+      "audioSrc": "mondamusic-indian-wedding-499177.mp3",
+      "audioLabel": "Royal Shehnai & Strings",
+      "videoUrl": "",
+      "whatsappTemplate": "✨ *Meher & Zorawar* invite you to *Taj Mahal Lucknow, Lucknow*!",
+      "events": [
+        {
+          "id": "ev-1",
+          "day": "14 Dec",
+          "dateTime": "Tue, 14 Dec 2027 • 11:00 AM",
+          "title": "Haldi & Marigold Ubtan",
+          "venue": "Hyatt Regency Chandigarh",
+          "address": "Phase 1, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Chandigarh",
+          "dressCode": "Mustard & Marigold",
+          "icon": "🌼"
+        },
+        {
+          "id": "ev-2",
+          "day": "15 Dec",
+          "dateTime": "Wed, 15 Dec 2027 • 7:30 PM",
+          "title": "Candlelit Sangeet & Sufi Night",
+          "venue": "JW Marriott Chandigarh",
+          "address": "Sector 35B, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=JW+Marriott+Hotel+Chandigarh",
+          "dressCode": "Midnight Maroon & Gold",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-3",
+          "day": "16 Dec",
+          "dateTime": "Thu, 16 Dec 2027 • 10:30 AM",
+          "title": "Royal Wedding Ceremony",
+          "venue": "The Oberoi Sukhvilas",
+          "address": "New Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Oberoi+Sukhvilas",
+          "dressCode": "Regal Crimson & Gold",
+          "icon": "🔥"
+        }
+      ],
+      "gallery": [
+        {
+          "id": "gal-1",
+          "url": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80",
+          "caption": "Golden Hour Promises",
+          "location": "Sukhna Lake",
+          "likes": 48
+        },
+        {
+          "id": "gal-2",
+          "url": "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80",
+          "caption": "Hand in Hand Forever",
+          "location": "Rose Garden",
+          "likes": 62
+        },
+        {
+          "id": "gal-3",
+          "url": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+          "caption": "Ring Exchange",
+          "location": "Chandigarh",
+          "likes": 74
+        },
+        {
+          "id": "gal-4",
+          "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+          "caption": "Laughter & Celebrations",
+          "location": "Chandigarh",
+          "likes": 53
+        },
+        {
+          "id": "gal-5",
+          "url": "https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=800&q=80",
+          "caption": "Written in the Stars",
+          "location": "Chandigarh",
+          "likes": 85
+        }
+      ],
+      "couplePhoto": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
+    }
+  },
+  {
+    "id": "sidebar-icon-rail",
+    "name": "Left Dock Luxury App",
+    "category": "Modern & Minimalist",
+    "dimension": "3d",
+    "colorFamily": "Dark & Noir",
+    "tier": "Signature",
+    "suggestedPrice": 4799,
+    "badge": "Sidebar Rail",
+    "description": "Left Dock Luxury App using the sidebar-nav architecture with Prata typography.",
+    "tags": [
+      "Sidebar Rail",
+      "Dark & Noir",
+      "3D Interactive"
+    ],
+    "theme": {
+      "bgPrimary": "#111827",
+      "bgSecondary": "#1F2937",
+      "bgOuter": "#030712",
+      "accent": "#34D399",
+      "accentBright": "#A7F3D0",
+      "textPrimary": "#F9FAFB",
+      "textMuted": "#F9FAFB",
+      "buttonText": "#111827",
+      "fontHeading": "Prata",
+      "fontBody": "Plus Jakarta Sans",
+      "motif": "glass",
+      "particleEffect": "fireflies",
+      "envelopeStyle": "wax-seal",
+      "layoutStyle": "sidebar-nav",
+      "interactionMode": "3d",
+      "cardRadius": "20px",
+      "isLight": false
+    },
+    "sections": {
+      "envelope": true,
+      "cinemaScratch": true,
+      "couple": true,
+      "countdownVenue": true,
+      "events": true,
+      "gallery": true,
+      "rsvp": true
+    },
+    "content": {
+      "brideName": "Sanya",
+      "brideParents": "Daughter of Mr. Rajesh & Mrs. Sunita Sharma",
+      "brideBio": "Graceful, warm-hearted, and radiant—bringing timeless poise and joy to every moment.",
+      "brideBlessing": "May your path together always be lit with laughter, mutual respect, and endless grace. — With love, Sharma Family",
+      "bridePhoto": "https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=700&q=80",
+      "groomName": "Aryan",
+      "groomParents": "Son of Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomBio": "Devoted, spirited, and full of warmth—ready to walk hand-in-hand into a lifetime of togetherness.",
+      "groomBlessing": "As two families unite in Chandigarh, may your bond grow stronger with every sunrise. — Blessings, Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomPhoto": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80",
+      "monogram": "S & A",
+      "weddingIso": "2027-12-16T10:30:00+05:30",
+      "displayDate": "Thursday, 16 December 2027",
+      "muhuratTime": "10:30 AM IST • Shubh Anand Karaj / Pheras",
+      "city": "Shimla",
+      "primaryVenue": "Wildflower Hall, Shimla",
+      "primaryAddress": "Shimla, India",
+      "tagline": "Together with their beloved families, request the honour of your presence at their Royal Union",
+      "sanskritInvocation": "॥ श्री गणेशाय नमः ॥",
+      "envelopeHeading": "Shubh Vivaah",
+      "envelopeSub": "Tap Seal to Open & Play Music",
+      "scratchSubtitle": "Auspicious Wedding Muhurat",
+      "scratchMantra": "॥ मांगल्यं तन्तुनानेन मम जीवनहेतुना ॥",
+      "audioSrc": "mondamusic-indian-wedding-499177.mp3",
+      "audioLabel": "Royal Shehnai & Strings",
+      "videoUrl": "",
+      "whatsappTemplate": "✨ *Sanya & Aryan* invite you to *Wildflower Hall, Shimla*!",
+      "events": [
+        {
+          "id": "ev-1",
+          "day": "14 Dec",
+          "dateTime": "Tue, 14 Dec 2027 • 11:00 AM",
+          "title": "Haldi & Marigold Ubtan",
+          "venue": "Hyatt Regency Chandigarh",
+          "address": "Phase 1, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Chandigarh",
+          "dressCode": "Mustard & Marigold",
+          "icon": "🌼"
+        },
+        {
+          "id": "ev-2",
+          "day": "15 Dec",
+          "dateTime": "Wed, 15 Dec 2027 • 7:30 PM",
+          "title": "Candlelit Sangeet & Sufi Night",
+          "venue": "JW Marriott Chandigarh",
+          "address": "Sector 35B, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=JW+Marriott+Hotel+Chandigarh",
+          "dressCode": "Midnight Maroon & Gold",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-3",
+          "day": "16 Dec",
+          "dateTime": "Thu, 16 Dec 2027 • 10:30 AM",
+          "title": "Royal Wedding Ceremony",
+          "venue": "The Oberoi Sukhvilas",
+          "address": "New Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Oberoi+Sukhvilas",
+          "dressCode": "Regal Crimson & Gold",
+          "icon": "🔥"
+        }
+      ],
+      "gallery": [
+        {
+          "id": "gal-1",
+          "url": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80",
+          "caption": "Golden Hour Promises",
+          "location": "Sukhna Lake",
+          "likes": 48
+        },
+        {
+          "id": "gal-2",
+          "url": "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80",
+          "caption": "Hand in Hand Forever",
+          "location": "Rose Garden",
+          "likes": 62
+        },
+        {
+          "id": "gal-3",
+          "url": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+          "caption": "Ring Exchange",
+          "location": "Chandigarh",
+          "likes": 74
+        },
+        {
+          "id": "gal-4",
+          "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+          "caption": "Laughter & Celebrations",
+          "location": "Chandigarh",
+          "likes": 53
+        },
+        {
+          "id": "gal-5",
+          "url": "https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=800&q=80",
+          "caption": "Written in the Stars",
+          "location": "Chandigarh",
+          "likes": 85
+        }
+      ],
+      "couplePhoto": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
+    }
+  },
+  {
+    "id": "accordion-ivory-cards",
+    "name": "Collapsible Accordion Suite",
+    "category": "Modern & Minimalist",
+    "dimension": "normal",
+    "colorFamily": "Pastel & Floral",
+    "tier": "Classic",
+    "suggestedPrice": 2999,
+    "badge": "Accordion",
+    "description": "Collapsible Accordion Suite using the accordion-cards architecture with Playfair Display typography.",
+    "tags": [
+      "Accordion",
+      "Pastel & Floral",
+      "Normal"
+    ],
+    "theme": {
+      "bgPrimary": "#FDF8F6",
+      "bgSecondary": "#F7ECE8",
+      "bgOuter": "#EADAD4",
+      "accent": "#A26769",
+      "accentBright": "#C98D8F",
+      "textPrimary": "#3B2627",
+      "textMuted": "#3B2627",
+      "buttonText": "#FFFFFF",
+      "fontHeading": "Playfair Display",
+      "fontBody": "Plus Jakarta Sans",
+      "motif": "pill-capsule",
+      "particleEffect": "petals",
+      "envelopeStyle": "wax-seal",
+      "layoutStyle": "accordion-cards",
+      "interactionMode": "normal",
+      "cardRadius": "20px",
+      "isLight": true
+    },
+    "sections": {
+      "envelope": true,
+      "cinemaScratch": true,
+      "couple": true,
+      "countdownVenue": true,
+      "events": true,
+      "gallery": true,
+      "rsvp": true
+    },
+    "content": {
+      "brideName": "Tanya",
+      "brideParents": "Daughter of Mr. Rajesh & Mrs. Sunita Sharma",
+      "brideBio": "Graceful, warm-hearted, and radiant—bringing timeless poise and joy to every moment.",
+      "brideBlessing": "May your path together always be lit with laughter, mutual respect, and endless grace. — With love, Sharma Family",
+      "bridePhoto": "https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=700&q=80",
+      "groomName": "Karan",
+      "groomParents": "Son of Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomBio": "Devoted, spirited, and full of warmth—ready to walk hand-in-hand into a lifetime of togetherness.",
+      "groomBlessing": "As two families unite in Chandigarh, may your bond grow stronger with every sunrise. — Blessings, Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomPhoto": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80",
+      "monogram": "T & K",
+      "weddingIso": "2027-12-16T10:30:00+05:30",
+      "displayDate": "Thursday, 16 December 2027",
+      "muhuratTime": "10:30 AM IST • Shubh Anand Karaj / Pheras",
+      "city": "Chandigarh",
+      "primaryVenue": "Taj Chandigarh, Chandigarh",
+      "primaryAddress": "Chandigarh, India",
+      "tagline": "Together with their beloved families, request the honour of your presence at their Royal Union",
+      "sanskritInvocation": "॥ श्री गणेशाय नमः ॥",
+      "envelopeHeading": "Shubh Vivaah",
+      "envelopeSub": "Tap Seal to Open & Play Music",
+      "scratchSubtitle": "Auspicious Wedding Muhurat",
+      "scratchMantra": "॥ मांगल्यं तन्तुनानेन मम जीवनहेतुना ॥",
+      "audioSrc": "mondamusic-indian-wedding-499177.mp3",
+      "audioLabel": "Royal Shehnai & Strings",
+      "videoUrl": "",
+      "whatsappTemplate": "✨ *Tanya & Karan* invite you to *Taj Chandigarh, Chandigarh*!",
+      "events": [
+        {
+          "id": "ev-1",
+          "day": "14 Dec",
+          "dateTime": "Tue, 14 Dec 2027 • 11:00 AM",
+          "title": "Haldi & Marigold Ubtan",
+          "venue": "Hyatt Regency Chandigarh",
+          "address": "Phase 1, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Chandigarh",
+          "dressCode": "Mustard & Marigold",
+          "icon": "🌼"
+        },
+        {
+          "id": "ev-2",
+          "day": "15 Dec",
+          "dateTime": "Wed, 15 Dec 2027 • 7:30 PM",
+          "title": "Candlelit Sangeet & Sufi Night",
+          "venue": "JW Marriott Chandigarh",
+          "address": "Sector 35B, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=JW+Marriott+Hotel+Chandigarh",
+          "dressCode": "Midnight Maroon & Gold",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-3",
+          "day": "16 Dec",
+          "dateTime": "Thu, 16 Dec 2027 • 10:30 AM",
+          "title": "Royal Wedding Ceremony",
+          "venue": "The Oberoi Sukhvilas",
+          "address": "New Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Oberoi+Sukhvilas",
+          "dressCode": "Regal Crimson & Gold",
+          "icon": "🔥"
+        }
+      ],
+      "gallery": [
+        {
+          "id": "gal-1",
+          "url": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80",
+          "caption": "Golden Hour Promises",
+          "location": "Sukhna Lake",
+          "likes": 48
+        },
+        {
+          "id": "gal-2",
+          "url": "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80",
+          "caption": "Hand in Hand Forever",
+          "location": "Rose Garden",
+          "likes": 62
+        },
+        {
+          "id": "gal-3",
+          "url": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+          "caption": "Ring Exchange",
+          "location": "Chandigarh",
+          "likes": 74
+        },
+        {
+          "id": "gal-4",
+          "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+          "caption": "Laughter & Celebrations",
+          "location": "Chandigarh",
+          "likes": 53
+        },
+        {
+          "id": "gal-5",
+          "url": "https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=800&q=80",
+          "caption": "Written in the Stars",
+          "location": "Chandigarh",
+          "likes": 85
+        }
+      ],
+      "couplePhoto": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
+    }
+  },
+  {
+    "id": "royal-poster-frame",
+    "name": "Full-Page Royal Poster",
+    "category": "Royal & Traditional",
+    "dimension": "normal",
+    "colorFamily": "Maroon & Gold",
+    "tier": "Classic",
+    "suggestedPrice": 3499,
+    "badge": "Poster",
+    "description": "Full-Page Royal Poster using the envelope-poster architecture with Cinzel typography.",
+    "tags": [
+      "Poster",
+      "Maroon & Gold",
+      "Normal"
+    ],
+    "theme": {
+      "bgPrimary": "#2A080C",
+      "bgSecondary": "#420D13",
+      "bgOuter": "#140305",
+      "accent": "#E5B84B",
+      "accentBright": "#FFE08A",
+      "textPrimary": "#FAF3E3",
+      "textMuted": "#FAF3E3",
+      "buttonText": "#2A080C",
+      "fontHeading": "Cinzel",
+      "fontBody": "Plus Jakarta Sans",
+      "motif": "double-bevel",
+      "particleEffect": "embers",
+      "envelopeStyle": "wax-seal",
+      "layoutStyle": "envelope-poster",
+      "interactionMode": "normal",
+      "cardRadius": "20px",
+      "isLight": false
+    },
+    "sections": {
+      "envelope": true,
+      "cinemaScratch": true,
+      "couple": true,
+      "countdownVenue": true,
+      "events": true,
+      "gallery": true,
+      "rsvp": true
+    },
+    "content": {
+      "brideName": "Gauri",
+      "brideParents": "Daughter of Mr. Rajesh & Mrs. Sunita Sharma",
+      "brideBio": "Graceful, warm-hearted, and radiant—bringing timeless poise and joy to every moment.",
+      "brideBlessing": "May your path together always be lit with laughter, mutual respect, and endless grace. — With love, Sharma Family",
+      "bridePhoto": "https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=700&q=80",
+      "groomName": "Manav",
+      "groomParents": "Son of Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomBio": "Devoted, spirited, and full of warmth—ready to walk hand-in-hand into a lifetime of togetherness.",
+      "groomBlessing": "As two families unite in Chandigarh, may your bond grow stronger with every sunrise. — Blessings, Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomPhoto": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80",
+      "monogram": "G & M",
+      "weddingIso": "2027-12-16T10:30:00+05:30",
+      "displayDate": "Thursday, 16 December 2027",
+      "muhuratTime": "10:30 AM IST • Shubh Anand Karaj / Pheras",
+      "city": "Agra",
+      "primaryVenue": "Oberoi Amarvilas, Agra",
+      "primaryAddress": "Agra, India",
+      "tagline": "Together with their beloved families, request the honour of your presence at their Royal Union",
+      "sanskritInvocation": "॥ श्री गणेशाय नमः ॥",
+      "envelopeHeading": "Shubh Vivaah",
+      "envelopeSub": "Tap Seal to Open & Play Music",
+      "scratchSubtitle": "Auspicious Wedding Muhurat",
+      "scratchMantra": "॥ मांगल्यं तन्तुनानेन मम जीवनहेतुना ॥",
+      "audioSrc": "mondamusic-indian-wedding-499177.mp3",
+      "audioLabel": "Royal Shehnai & Strings",
+      "videoUrl": "",
+      "whatsappTemplate": "✨ *Gauri & Manav* invite you to *Oberoi Amarvilas, Agra*!",
+      "events": [
+        {
+          "id": "ev-1",
+          "day": "14 Dec",
+          "dateTime": "Tue, 14 Dec 2027 • 11:00 AM",
+          "title": "Haldi & Marigold Ubtan",
+          "venue": "Hyatt Regency Chandigarh",
+          "address": "Phase 1, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Chandigarh",
+          "dressCode": "Mustard & Marigold",
+          "icon": "🌼"
+        },
+        {
+          "id": "ev-2",
+          "day": "15 Dec",
+          "dateTime": "Wed, 15 Dec 2027 • 7:30 PM",
+          "title": "Candlelit Sangeet & Sufi Night",
+          "venue": "JW Marriott Chandigarh",
+          "address": "Sector 35B, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=JW+Marriott+Hotel+Chandigarh",
+          "dressCode": "Midnight Maroon & Gold",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-3",
+          "day": "16 Dec",
+          "dateTime": "Thu, 16 Dec 2027 • 10:30 AM",
+          "title": "Royal Wedding Ceremony",
+          "venue": "The Oberoi Sukhvilas",
+          "address": "New Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Oberoi+Sukhvilas",
+          "dressCode": "Regal Crimson & Gold",
+          "icon": "🔥"
+        }
+      ],
+      "gallery": [
+        {
+          "id": "gal-1",
+          "url": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80",
+          "caption": "Golden Hour Promises",
+          "location": "Sukhna Lake",
+          "likes": 48
+        },
+        {
+          "id": "gal-2",
+          "url": "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80",
+          "caption": "Hand in Hand Forever",
+          "location": "Rose Garden",
+          "likes": 62
+        },
+        {
+          "id": "gal-3",
+          "url": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+          "caption": "Ring Exchange",
+          "location": "Chandigarh",
+          "likes": 74
+        },
+        {
+          "id": "gal-4",
+          "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+          "caption": "Laughter & Celebrations",
+          "location": "Chandigarh",
+          "likes": 53
+        },
+        {
+          "id": "gal-5",
+          "url": "https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=800&q=80",
+          "caption": "Written in the Stars",
+          "location": "Chandigarh",
+          "likes": 85
+        }
+      ],
+      "couplePhoto": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
+    }
+  },
+  {
+    "id": "swipe-carousel-deck",
+    "name": "Horizontal Swipe Card Deck",
+    "category": "Destination & Evening",
+    "dimension": "3d",
+    "colorFamily": "Jewel Tones",
+    "tier": "Signature",
+    "suggestedPrice": 4299,
+    "badge": "Swipe Deck",
+    "description": "Horizontal Swipe Card Deck using the carousel-deck architecture with Bodoni Moda typography.",
+    "tags": [
+      "Swipe Deck",
+      "Jewel Tones",
+      "3D Interactive"
+    ],
+    "theme": {
+      "bgPrimary": "#162447",
+      "bgSecondary": "#1F4068",
+      "bgOuter": "#0B1326",
+      "accent": "#E43F5A",
+      "accentBright": "#FF758F",
+      "textPrimary": "#F8F9FA",
+      "textMuted": "#F8F9FA",
+      "buttonText": "#162447",
+      "fontHeading": "Bodoni Moda",
+      "fontBody": "Plus Jakarta Sans",
+      "motif": "gradient-border",
+      "particleEffect": "confetti",
+      "envelopeStyle": "wax-seal",
+      "layoutStyle": "carousel-deck",
+      "interactionMode": "3d",
+      "cardRadius": "20px",
+      "isLight": false
+    },
+    "sections": {
+      "envelope": true,
+      "cinemaScratch": true,
+      "couple": true,
+      "countdownVenue": true,
+      "events": true,
+      "gallery": true,
+      "rsvp": true
+    },
+    "content": {
+      "brideName": "Roshni",
+      "brideParents": "Daughter of Mr. Rajesh & Mrs. Sunita Sharma",
+      "brideBio": "Graceful, warm-hearted, and radiant—bringing timeless poise and joy to every moment.",
+      "brideBlessing": "May your path together always be lit with laughter, mutual respect, and endless grace. — With love, Sharma Family",
+      "bridePhoto": "https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=700&q=80",
+      "groomName": "Sahil",
+      "groomParents": "Son of Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomBio": "Devoted, spirited, and full of warmth—ready to walk hand-in-hand into a lifetime of togetherness.",
+      "groomBlessing": "As two families unite in Chandigarh, may your bond grow stronger with every sunrise. — Blessings, Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomPhoto": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80",
+      "monogram": "R & S",
+      "weddingIso": "2027-12-16T10:30:00+05:30",
+      "displayDate": "Thursday, 16 December 2027",
+      "muhuratTime": "10:30 AM IST • Shubh Anand Karaj / Pheras",
+      "city": "Kochi",
+      "primaryVenue": "Grand Hyatt Bolgatty, Kochi",
+      "primaryAddress": "Kochi, India",
+      "tagline": "Together with their beloved families, request the honour of your presence at their Royal Union",
+      "sanskritInvocation": "॥ श्री गणेशाय नमः ॥",
+      "envelopeHeading": "Shubh Vivaah",
+      "envelopeSub": "Tap Seal to Open & Play Music",
+      "scratchSubtitle": "Auspicious Wedding Muhurat",
+      "scratchMantra": "॥ मांगल्यं तन्तुनानेन मम जीवनहेतुना ॥",
+      "audioSrc": "mondamusic-indian-wedding-499177.mp3",
+      "audioLabel": "Royal Shehnai & Strings",
+      "videoUrl": "",
+      "whatsappTemplate": "✨ *Roshni & Sahil* invite you to *Grand Hyatt Bolgatty, Kochi*!",
+      "events": [
+        {
+          "id": "ev-1",
+          "day": "14 Dec",
+          "dateTime": "Tue, 14 Dec 2027 • 11:00 AM",
+          "title": "Haldi & Marigold Ubtan",
+          "venue": "Hyatt Regency Chandigarh",
+          "address": "Phase 1, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Chandigarh",
+          "dressCode": "Mustard & Marigold",
+          "icon": "🌼"
+        },
+        {
+          "id": "ev-2",
+          "day": "15 Dec",
+          "dateTime": "Wed, 15 Dec 2027 • 7:30 PM",
+          "title": "Candlelit Sangeet & Sufi Night",
+          "venue": "JW Marriott Chandigarh",
+          "address": "Sector 35B, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=JW+Marriott+Hotel+Chandigarh",
+          "dressCode": "Midnight Maroon & Gold",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-3",
+          "day": "16 Dec",
+          "dateTime": "Thu, 16 Dec 2027 • 10:30 AM",
+          "title": "Royal Wedding Ceremony",
+          "venue": "The Oberoi Sukhvilas",
+          "address": "New Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Oberoi+Sukhvilas",
+          "dressCode": "Regal Crimson & Gold",
+          "icon": "🔥"
+        }
+      ],
+      "gallery": [
+        {
+          "id": "gal-1",
+          "url": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80",
+          "caption": "Golden Hour Promises",
+          "location": "Sukhna Lake",
+          "likes": 48
+        },
+        {
+          "id": "gal-2",
+          "url": "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80",
+          "caption": "Hand in Hand Forever",
+          "location": "Rose Garden",
+          "likes": 62
+        },
+        {
+          "id": "gal-3",
+          "url": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+          "caption": "Ring Exchange",
+          "location": "Chandigarh",
+          "likes": 74
+        },
+        {
+          "id": "gal-4",
+          "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+          "caption": "Laughter & Celebrations",
+          "location": "Chandigarh",
+          "likes": 53
+        },
+        {
+          "id": "gal-5",
+          "url": "https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=800&q=80",
+          "caption": "Written in the Stars",
+          "location": "Chandigarh",
+          "likes": 85
+        }
+      ],
+      "couplePhoto": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
+    }
+  },
+  {
+    "id": "wedding-gazette-press",
+    "name": "The Wedding Gazette Press",
+    "category": "Modern & Minimalist",
+    "dimension": "normal",
+    "colorFamily": "Light & Ivory",
+    "tier": "Signature",
+    "suggestedPrice": 3799,
+    "badge": "Newspaper",
+    "description": "The Wedding Gazette Press using the newspaper-gazette architecture with DM Serif Display typography.",
+    "tags": [
+      "Newspaper",
+      "Light & Ivory",
+      "Normal"
+    ],
+    "theme": {
+      "bgPrimary": "#F5F2EB",
+      "bgSecondary": "#EAE5DA",
+      "bgOuter": "#D8D2C5",
+      "accent": "#1C1917",
+      "accentBright": "#44403C",
+      "textPrimary": "#1C1917",
+      "textMuted": "#1C1917",
+      "buttonText": "#FFFFFF",
+      "fontHeading": "DM Serif Display",
+      "fontBody": "Plus Jakarta Sans",
+      "motif": "editorial",
+      "particleEffect": "none",
+      "envelopeStyle": "wax-seal",
+      "layoutStyle": "newspaper-gazette",
+      "interactionMode": "normal",
+      "cardRadius": "20px",
+      "isLight": true
+    },
+    "sections": {
+      "envelope": true,
+      "cinemaScratch": true,
+      "couple": true,
+      "countdownVenue": true,
+      "events": true,
+      "gallery": true,
+      "rsvp": true
+    },
+    "content": {
+      "brideName": "Kavita",
+      "brideParents": "Daughter of Mr. Rajesh & Mrs. Sunita Sharma",
+      "brideBio": "Graceful, warm-hearted, and radiant—bringing timeless poise and joy to every moment.",
+      "brideBlessing": "May your path together always be lit with laughter, mutual respect, and endless grace. — With love, Sharma Family",
+      "bridePhoto": "https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=700&q=80",
+      "groomName": "Nikhil",
+      "groomParents": "Son of Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomBio": "Devoted, spirited, and full of warmth—ready to walk hand-in-hand into a lifetime of togetherness.",
+      "groomBlessing": "As two families unite in Chandigarh, may your bond grow stronger with every sunrise. — Blessings, Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomPhoto": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80",
+      "monogram": "K & N",
+      "weddingIso": "2027-12-16T10:30:00+05:30",
+      "displayDate": "Thursday, 16 December 2027",
+      "muhuratTime": "10:30 AM IST • Shubh Anand Karaj / Pheras",
+      "city": "Kolkata",
+      "primaryVenue": "Oberoi Grand, Kolkata",
+      "primaryAddress": "Kolkata, India",
+      "tagline": "Together with their beloved families, request the honour of your presence at their Royal Union",
+      "sanskritInvocation": "॥ श्री गणेशाय नमः ॥",
+      "envelopeHeading": "Shubh Vivaah",
+      "envelopeSub": "Tap Seal to Open & Play Music",
+      "scratchSubtitle": "Auspicious Wedding Muhurat",
+      "scratchMantra": "॥ मांगल्यं तन्तुनानेन मम जीवनहेतुना ॥",
+      "audioSrc": "mondamusic-indian-wedding-499177.mp3",
+      "audioLabel": "Royal Shehnai & Strings",
+      "videoUrl": "",
+      "whatsappTemplate": "✨ *Kavita & Nikhil* invite you to *Oberoi Grand, Kolkata*!",
+      "events": [
+        {
+          "id": "ev-1",
+          "day": "14 Dec",
+          "dateTime": "Tue, 14 Dec 2027 • 11:00 AM",
+          "title": "Haldi & Marigold Ubtan",
+          "venue": "Hyatt Regency Chandigarh",
+          "address": "Phase 1, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Chandigarh",
+          "dressCode": "Mustard & Marigold",
+          "icon": "🌼"
+        },
+        {
+          "id": "ev-2",
+          "day": "15 Dec",
+          "dateTime": "Wed, 15 Dec 2027 • 7:30 PM",
+          "title": "Candlelit Sangeet & Sufi Night",
+          "venue": "JW Marriott Chandigarh",
+          "address": "Sector 35B, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=JW+Marriott+Hotel+Chandigarh",
+          "dressCode": "Midnight Maroon & Gold",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-3",
+          "day": "16 Dec",
+          "dateTime": "Thu, 16 Dec 2027 • 10:30 AM",
+          "title": "Royal Wedding Ceremony",
+          "venue": "The Oberoi Sukhvilas",
+          "address": "New Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Oberoi+Sukhvilas",
+          "dressCode": "Regal Crimson & Gold",
+          "icon": "🔥"
+        }
+      ],
+      "gallery": [
+        {
+          "id": "gal-1",
+          "url": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80",
+          "caption": "Golden Hour Promises",
+          "location": "Sukhna Lake",
+          "likes": 48
+        },
+        {
+          "id": "gal-2",
+          "url": "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80",
+          "caption": "Hand in Hand Forever",
+          "location": "Rose Garden",
+          "likes": 62
+        },
+        {
+          "id": "gal-3",
+          "url": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+          "caption": "Ring Exchange",
+          "location": "Chandigarh",
+          "likes": 74
+        },
+        {
+          "id": "gal-4",
+          "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+          "caption": "Laughter & Celebrations",
+          "location": "Chandigarh",
+          "likes": 53
+        },
+        {
+          "id": "gal-5",
+          "url": "https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=800&q=80",
+          "caption": "Written in the Stars",
+          "location": "Chandigarh",
+          "likes": 85
+        }
+      ],
+      "couplePhoto": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
+    }
+  },
+  {
+    "id": "destination-passport-book",
+    "name": "Destination Wedding Passport",
+    "category": "Destination & Evening",
+    "dimension": "normal",
+    "colorFamily": "Dark & Noir",
+    "tier": "Signature",
+    "suggestedPrice": 4499,
+    "badge": "Passport",
+    "description": "Destination Wedding Passport using the passport-book architecture with Cinzel typography.",
+    "tags": [
+      "Passport",
+      "Dark & Noir",
+      "Normal"
+    ],
+    "theme": {
+      "bgPrimary": "#1B263B",
+      "bgSecondary": "#283854",
+      "bgOuter": "#0D131F",
+      "accent": "#E0C097",
+      "accentBright": "#FFE8C7",
+      "textPrimary": "#F8F9FA",
+      "textMuted": "#F8F9FA",
+      "buttonText": "#1B263B",
+      "fontHeading": "Cinzel",
+      "fontBody": "Plus Jakarta Sans",
+      "motif": "stitch-craft",
+      "particleEffect": "stars",
+      "envelopeStyle": "wax-seal",
+      "layoutStyle": "passport-book",
+      "interactionMode": "normal",
+      "cardRadius": "20px",
+      "isLight": false
+    },
+    "sections": {
+      "envelope": true,
+      "cinemaScratch": true,
+      "couple": true,
+      "countdownVenue": true,
+      "events": true,
+      "gallery": true,
+      "rsvp": true
+    },
+    "content": {
+      "brideName": "Mahi",
+      "brideParents": "Daughter of Mr. Rajesh & Mrs. Sunita Sharma",
+      "brideBio": "Graceful, warm-hearted, and radiant—bringing timeless poise and joy to every moment.",
+      "brideBlessing": "May your path together always be lit with laughter, mutual respect, and endless grace. — With love, Sharma Family",
+      "bridePhoto": "https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=700&q=80",
+      "groomName": "Dhruv",
+      "groomParents": "Son of Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomBio": "Devoted, spirited, and full of warmth—ready to walk hand-in-hand into a lifetime of togetherness.",
+      "groomBlessing": "As two families unite in Chandigarh, may your bond grow stronger with every sunrise. — Blessings, Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomPhoto": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80",
+      "monogram": "M & D",
+      "weddingIso": "2027-12-16T10:30:00+05:30",
+      "displayDate": "Thursday, 16 December 2027",
+      "muhuratTime": "10:30 AM IST • Shubh Anand Karaj / Pheras",
+      "city": "Bali / Goa",
+      "primaryVenue": "Taj Fort Aguada, Bali / Goa",
+      "primaryAddress": "Bali / Goa, India",
+      "tagline": "Together with their beloved families, request the honour of your presence at their Royal Union",
+      "sanskritInvocation": "॥ श्री गणेशाय नमः ॥",
+      "envelopeHeading": "Shubh Vivaah",
+      "envelopeSub": "Tap Seal to Open & Play Music",
+      "scratchSubtitle": "Auspicious Wedding Muhurat",
+      "scratchMantra": "॥ मांगल्यं तन्तुनानेन मम जीवनहेतुना ॥",
+      "audioSrc": "mondamusic-indian-wedding-499177.mp3",
+      "audioLabel": "Royal Shehnai & Strings",
+      "videoUrl": "",
+      "whatsappTemplate": "✨ *Mahi & Dhruv* invite you to *Taj Fort Aguada, Bali / Goa*!",
+      "events": [
+        {
+          "id": "ev-1",
+          "day": "14 Dec",
+          "dateTime": "Tue, 14 Dec 2027 • 11:00 AM",
+          "title": "Haldi & Marigold Ubtan",
+          "venue": "Hyatt Regency Chandigarh",
+          "address": "Phase 1, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Chandigarh",
+          "dressCode": "Mustard & Marigold",
+          "icon": "🌼"
+        },
+        {
+          "id": "ev-2",
+          "day": "15 Dec",
+          "dateTime": "Wed, 15 Dec 2027 • 7:30 PM",
+          "title": "Candlelit Sangeet & Sufi Night",
+          "venue": "JW Marriott Chandigarh",
+          "address": "Sector 35B, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=JW+Marriott+Hotel+Chandigarh",
+          "dressCode": "Midnight Maroon & Gold",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-3",
+          "day": "16 Dec",
+          "dateTime": "Thu, 16 Dec 2027 • 10:30 AM",
+          "title": "Royal Wedding Ceremony",
+          "venue": "The Oberoi Sukhvilas",
+          "address": "New Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Oberoi+Sukhvilas",
+          "dressCode": "Regal Crimson & Gold",
+          "icon": "🔥"
+        }
+      ],
+      "gallery": [
+        {
+          "id": "gal-1",
+          "url": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80",
+          "caption": "Golden Hour Promises",
+          "location": "Sukhna Lake",
+          "likes": 48
+        },
+        {
+          "id": "gal-2",
+          "url": "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80",
+          "caption": "Hand in Hand Forever",
+          "location": "Rose Garden",
+          "likes": 62
+        },
+        {
+          "id": "gal-3",
+          "url": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+          "caption": "Ring Exchange",
+          "location": "Chandigarh",
+          "likes": 74
+        },
+        {
+          "id": "gal-4",
+          "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+          "caption": "Laughter & Celebrations",
+          "location": "Chandigarh",
+          "likes": 53
+        },
+        {
+          "id": "gal-5",
+          "url": "https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=800&q=80",
+          "caption": "Written in the Stars",
+          "location": "Chandigarh",
+          "likes": 85
+        }
+      ],
+      "couplePhoto": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
+    }
+  },
+  {
+    "id": "cinema-filmstrip-retro",
+    "name": "Cinema Filmstrip Frames",
+    "category": "Floral & Pastel",
+    "dimension": "normal",
+    "colorFamily": "Pastel & Floral",
+    "tier": "Signature",
+    "suggestedPrice": 4199,
+    "badge": "Filmstrip",
+    "description": "Cinema Filmstrip Frames using the filmstrip-cinema architecture with Great Vibes typography.",
+    "tags": [
+      "Filmstrip",
+      "Pastel & Floral",
+      "Normal"
+    ],
+    "theme": {
+      "bgPrimary": "#FFF8FA",
+      "bgSecondary": "#F9EBF0",
+      "bgOuter": "#EED6DF",
+      "accent": "#9E4770",
+      "accentBright": "#C96D98",
+      "textPrimary": "#361826",
+      "textMuted": "#361826",
+      "buttonText": "#FFFFFF",
+      "fontHeading": "Great Vibes",
+      "fontBody": "Plus Jakarta Sans",
+      "motif": "scalloped",
+      "particleEffect": "flowers",
+      "envelopeStyle": "wax-seal",
+      "layoutStyle": "filmstrip-cinema",
+      "interactionMode": "normal",
+      "cardRadius": "20px",
+      "isLight": true
+    },
+    "sections": {
+      "envelope": true,
+      "cinemaScratch": true,
+      "couple": true,
+      "countdownVenue": true,
+      "events": true,
+      "gallery": true,
+      "rsvp": true
+    },
+    "content": {
+      "brideName": "Aarohi",
+      "brideParents": "Daughter of Mr. Rajesh & Mrs. Sunita Sharma",
+      "brideBio": "Graceful, warm-hearted, and radiant—bringing timeless poise and joy to every moment.",
+      "brideBlessing": "May your path together always be lit with laughter, mutual respect, and endless grace. — With love, Sharma Family",
+      "bridePhoto": "https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=700&q=80",
+      "groomName": "Reyansh",
+      "groomParents": "Son of Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomBio": "Devoted, spirited, and full of warmth—ready to walk hand-in-hand into a lifetime of togetherness.",
+      "groomBlessing": "As two families unite in Chandigarh, may your bond grow stronger with every sunrise. — Blessings, Mr. Madan Lal & Mrs. Pinky Devi",
+      "groomPhoto": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80",
+      "monogram": "A & R",
+      "weddingIso": "2027-12-16T10:30:00+05:30",
+      "displayDate": "Thursday, 16 December 2027",
+      "muhuratTime": "10:30 AM IST • Shubh Anand Karaj / Pheras",
+      "city": "Mussoorie",
+      "primaryVenue": "Savoy Mussoorie, Mussoorie",
+      "primaryAddress": "Mussoorie, India",
+      "tagline": "Together with their beloved families, request the honour of your presence at their Royal Union",
+      "sanskritInvocation": "॥ श्री गणेशाय नमः ॥",
+      "envelopeHeading": "Shubh Vivaah",
+      "envelopeSub": "Tap Seal to Open & Play Music",
+      "scratchSubtitle": "Auspicious Wedding Muhurat",
+      "scratchMantra": "॥ मांगल्यं तन्तुनानेन मम जीवनहेतुना ॥",
+      "audioSrc": "mondamusic-indian-wedding-499177.mp3",
+      "audioLabel": "Royal Shehnai & Strings",
+      "videoUrl": "",
+      "whatsappTemplate": "✨ *Aarohi & Reyansh* invite you to *Savoy Mussoorie, Mussoorie*!",
+      "events": [
+        {
+          "id": "ev-1",
+          "day": "14 Dec",
+          "dateTime": "Tue, 14 Dec 2027 • 11:00 AM",
+          "title": "Haldi & Marigold Ubtan",
+          "venue": "Hyatt Regency Chandigarh",
+          "address": "Phase 1, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Chandigarh",
+          "dressCode": "Mustard & Marigold",
+          "icon": "🌼"
+        },
+        {
+          "id": "ev-2",
+          "day": "15 Dec",
+          "dateTime": "Wed, 15 Dec 2027 • 7:30 PM",
+          "title": "Candlelit Sangeet & Sufi Night",
+          "venue": "JW Marriott Chandigarh",
+          "address": "Sector 35B, Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=JW+Marriott+Hotel+Chandigarh",
+          "dressCode": "Midnight Maroon & Gold",
+          "icon": "🎶"
+        },
+        {
+          "id": "ev-3",
+          "day": "16 Dec",
+          "dateTime": "Thu, 16 Dec 2027 • 10:30 AM",
+          "title": "Royal Wedding Ceremony",
+          "venue": "The Oberoi Sukhvilas",
+          "address": "New Chandigarh",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=The+Oberoi+Sukhvilas",
+          "dressCode": "Regal Crimson & Gold",
+          "icon": "🔥"
+        }
+      ],
+      "gallery": [
+        {
+          "id": "gal-1",
+          "url": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80",
+          "caption": "Golden Hour Promises",
+          "location": "Sukhna Lake",
+          "likes": 48
+        },
+        {
+          "id": "gal-2",
+          "url": "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80",
+          "caption": "Hand in Hand Forever",
+          "location": "Rose Garden",
+          "likes": 62
+        },
+        {
+          "id": "gal-3",
+          "url": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+          "caption": "Ring Exchange",
+          "location": "Chandigarh",
+          "likes": 74
+        },
+        {
+          "id": "gal-4",
+          "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+          "caption": "Laughter & Celebrations",
+          "location": "Chandigarh",
+          "likes": 53
+        },
+        {
+          "id": "gal-5",
+          "url": "https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=800&q=80",
+          "caption": "Written in the Stars",
+          "location": "Chandigarh",
+          "likes": 85
+        }
+      ],
+      "couplePhoto": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
     }
   }
 ];

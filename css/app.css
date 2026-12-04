@@ -1,3 +1,4 @@
+
 /* ==========================================================================
    VOWCRAFT STUDIO — Universal Theme Engine & App Styles
    ========================================================================== */
@@ -27,6 +28,8 @@ body {
   margin: 0;
   padding: 0;
   width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
   min-height: 100%;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
