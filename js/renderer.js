@@ -1584,9 +1584,95 @@
     }
   }
 
+  const PRINT_SIZES = {
+    "5x7": { label: '5" × 7" (A7 Classic)', w: 500, h: 700, cssSize: "5in 7in" },
+    "4x6": { label: '4" × 6" (Postcard)', w: 400, h: 600, cssSize: "4in 6in" },
+    "6x9": { label: '6" × 9" (Royal Large)', w: 540, h: 810, cssSize: "6in 9in" },
+    "6x6": { label: '6" × 6" (Square)', w: 600, h: 600, cssSize: "6in 6in" },
+    "a5":  { label: 'A5 (5.8" × 8.3")', w: 520, h: 740, cssSize: "A5" },
+    "dl":  { label: 'DL (3.9" × 8.3")', w: 390, h: 830, cssSize: "99mm 210mm" },
+  };
+
+  function renderPrintCard(container, project, sizeKey = "5x7") {
+    const spec = PRINT_SIZES[sizeKey] || PRINT_SIZES["5x7"];
+    const t = project.theme || {};
+    const c = project.content || {};
+    const events = (c.events || []).slice(0, 4);
+
+    container.innerHTML = "";
+    const card = document.createElement("div");
+    card.id = "vowcraft-printable-card";
+    card.className = "relative overflow-hidden flex flex-col justify-between text-center shadow-2xl mx-auto";
+    card.style.width = spec.w + "px";
+    card.style.height = spec.h + "px";
+    card.style.maxWidth = "100%";
+    card.style.maxHeight = "100%";
+    card.style.aspectRatio = `${spec.w} / ${spec.h}`;
+    card.style.background = `radial-gradient(circle at 50% 20%, ${t.bgSecondary || "#28040B"}, ${t.bgPrimary || "#160206"} 75%, ${t.bgOuter || "#090002"} 100%)`;
+    card.style.color = t.textPrimary || "#FAF3E3";
+    card.style.fontFamily = `'${t.fontBody || "Plus Jakarta Sans"}', sans-serif`;
+    card.style.border = `2px solid ${t.accent || "#D4AF37"}`;
+    card.style.padding = "28px 24px";
+
+    card.innerHTML = `
+      <div style="position:absolute; inset:10px; border:1px solid ${t.accent || "#D4AF37"}66; pointer-events:none;"></div>
+      <div style="position:absolute; inset:16px; border:1px dashed ${t.accent || "#D4AF37"}40; pointer-events:none;"></div>
+
+      <div class="relative z-10 space-y-1">
+        ${c.sanskritInvocation ? `<p style="font-family:'Noto Serif Devanagari',serif; color:${t.accentBright || "#F4D87E"}; font-size:13px;">${esc(c.sanskritInvocation)}</p>` : ""}
+        <p style="color:${t.accent || "#D4AF37"}; font-size:10px; letter-spacing:0.28em; text-transform:uppercase; font-weight:700;">${esc(c.envelopeHeading || "Shubh Vivaah")}</p>
+        <p style="font-size:11px; opacity:0.8; max-width:88%; margin:4px auto 0;">${esc(c.tagline || "")}</p>
+      </div>
+
+      <div class="relative z-10 my-auto py-3 space-y-2">
+        <div style="display:inline-block; padding:4px 14px; border:1px solid ${t.accent || "#D4AF37"}66; border-radius:999px; font-size:11px; font-weight:700; color:${t.accentBright || "#F4D87E"};">
+          ${esc(c.monogram || "")}
+        </div>
+        <h1 style="font-family:'${t.fontHeading || "Cinzel"}', serif; color:${t.accentBright || "#F4D87E"}; font-size:${spec.w < 440 ? "26px" : "34px"}; font-weight:700; line-height:1.15; margin:6px 0;">
+          ${esc(c.brideName)}<br><span style="font-size:18px; opacity:0.75;">&amp;</span><br>${esc(c.groomName)}
+        </h1>
+        <p style="font-size:11px; opacity:0.85;">${esc(c.brideParents || "")}</p>
+        <p style="font-size:11px; opacity:0.85;">${esc(c.groomParents || "")}</p>
+      </div>
+
+      <div class="relative z-10 space-y-2.5">
+        <div style="border-top:1px solid ${t.accent || "#D4AF37"}45; border-bottom:1px solid ${t.accent || "#D4AF37"}45; padding:10px 6px;">
+          <p style="font-size:13px; font-weight:700; color:${t.accentBright || "#F4D87E"};">${esc(c.displayDate)}</p>
+          <p style="font-size:11px; opacity:0.85;">${esc(c.muhuratTime)}</p>
+          <p style="font-size:12px; font-weight:600; margin-top:4px;">${esc(c.primaryVenue)}</p>
+          <p style="font-size:10px; opacity:0.75;">${esc(c.primaryAddress || c.city || "")}</p>
+        </div>
+        ${
+          events.length && spec.h >= 600
+            ? `<div style="display:grid; grid-template-columns:repeat(${events.length > 2 ? 2 : 1}, minmax(0,1fr)); gap:6px; text-align:left; font-size:10px;">
+                ${events
+                  .map(
+                    (ev) => `<div style="padding:5px 8px; border:1px solid ${t.accent || "#D4AF37"}33; border-radius:6px;">
+                      <strong style="color:${t.accentBright || "#F4D87E"};">${esc(ev.icon || "")} ${esc(ev.title)}</strong>
+                      <div style="opacity:0.8;">${esc(ev.dateTime)}</div>
+                    </div>`
+                  )
+                  .join("")}
+              </div>`
+            : ""
+        }
+        <p style="font-size:9px; opacity:0.6; letter-spacing:0.15em; text-transform:uppercase;">Print Size: ${esc(spec.label)}</p>
+      </div>
+    `;
+    container.appendChild(card);
+  }
+
   global.VowCraftRenderer = {
+    PRINT_SIZES,
     mount(container, project, options) {
+      if (project?.theme?.outputFormat === "print") {
+        renderPrintCard(container, project, project.theme.printSize || "5x7");
+        return { destroy() {}, currentStep: 0 };
+      }
       return new InvitationInstance(container, project, options);
+    },
+    mountPrint(container, project, sizeKey) {
+      renderPrintCard(container, project, sizeKey);
     },
   };
 })(window);
