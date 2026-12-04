@@ -7,7 +7,7 @@ window.VowCraftExporter = {
   async exportStandaloneHtml(project) {
     let html = "";
     if (project.theme?.layoutStyle === "original-default" || project.templateId === "default") {
-      html = await fetch("templates/default-card.html").then((r) => r.text());
+      html = await fetch("templates/default-card.html?v=" + Date.now(), { cache: "no-store" }).then((r) => r.text());
       const safeContent = JSON.stringify(project.content || {}).replace(/<\/script>/gi, "<\\/script>");
       html = html.replace(
         /<script id="embedded-wedding-data" type="application\/json">[\s\S]*?<\/script>/,
@@ -15,9 +15,10 @@ window.VowCraftExporter = {
       );
     } else {
       // Fetch local css and renderer script so the exported file is 100% self-contained
+      const ts = Date.now();
       const [cssText, rendererText] = await Promise.all([
-        fetch("css/app.css").then((r) => r.text()),
-        fetch("js/renderer.js").then((r) => r.text()),
+        fetch("css/app.css?v=" + ts, { cache: "no-store" }).then((r) => r.text()),
+        fetch("js/renderer.js?v=" + ts, { cache: "no-store" }).then((r) => r.text()),
       ]);
 
       const safeJson = JSON.stringify(project).replace(/<\/script>/gi, "<\\/script>");

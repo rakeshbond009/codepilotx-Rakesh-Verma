@@ -276,7 +276,7 @@
       let client = state.clients.find((c) => c.slug === inviteSlug);
       if (!client) {
         try {
-          const res = await fetch(`clients/${encodeURIComponent(inviteSlug)}/data.json`);
+          const res = await fetch(`clients/${encodeURIComponent(inviteSlug)}/data.json?v=${Date.now()}`, { cache: "no-store" });
           if (res.ok) client = await res.json();
         } catch (_) {}
       }

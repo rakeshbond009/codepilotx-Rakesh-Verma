@@ -47,7 +47,7 @@
       this.container.appendChild(iframe);
 
       if (!global.__VOWCRAFT_DEFAULT_HTML__) {
-        global.__VOWCRAFT_DEFAULT_HTML__ = await fetch("templates/default-card.html").then((r) => r.text());
+        global.__VOWCRAFT_DEFAULT_HTML__ = await fetch("templates/default-card.html?v=" + Date.now(), { cache: "no-store" }).then((r) => r.text());
       }
       let html = global.__VOWCRAFT_DEFAULT_HTML__;
       const baseHref = window.location.origin + window.location.pathname.replace(/[^/]*$/, "");
