@@ -1603,17 +1603,17 @@
     const wrapper = document.createElement("div");
     wrapper.className = "flex flex-wrap items-start justify-center gap-6 p-4 w-full";
 
-    // Build a temporary InvitationInstance to reuse the exact digital screens!
+    // Build a temporary InvitationInstance to reuse the exact digital screens in flat print mode
     const tmpDiv = document.createElement("div");
-    const dummy = new InvitationInstance(tmpDiv, { ...project, theme: { ...t, outputFormat: "digital" } }, { autoplay: false });
+    const dummy = new InvitationInstance(tmpDiv, { ...project, theme: { ...t, outputFormat: "digital", interactionMode: "normal" } }, { autoplay: false });
 
     const pagesToPrint = [];
-    if (s.envelope !== false) pagesToPrint.push({ title: "Page 1 • Cover", html: dummy.htmlEnvelope(c, t) });
-    if (s.couple !== false) pagesToPrint.push({ title: "Page 2 • Bride & Groom", html: dummy.htmlCouple(c) });
-    if (s.countdownVenue !== false) pagesToPrint.push({ title: "Page 3 • Date & Venue", html: dummy.htmlVenueCountdown(c) });
-    if (s.events !== false) pagesToPrint.push({ title: "Page 4 • Events", html: dummy.htmlEvents(c) });
-    if (s.gallery !== false) pagesToPrint.push({ title: "Page 5 • Gallery", html: dummy.htmlGallery(c) });
-    if (s.rsvp !== false) pagesToPrint.push({ title: "Page 6 • RSVP", html: dummy.htmlRsvp(c) });
+    if (s.envelope !== false) pagesToPrint.push({ title: "Page 1 • Cover", center: true, html: dummy.htmlEnvelope(c, t) });
+    if (s.couple !== false) pagesToPrint.push({ title: "Page 2 • Bride & Groom", center: false, html: dummy.htmlCouple(c) });
+    if (s.countdownVenue !== false) pagesToPrint.push({ title: "Page 3 • Date & Venue", center: true, html: dummy.htmlVenueCountdown(c) });
+    if (s.events !== false) pagesToPrint.push({ title: "Page 4 • Events", center: false, html: dummy.htmlEvents(c) });
+    if (s.gallery !== false) pagesToPrint.push({ title: "Page 5 • Gallery", center: false, html: dummy.htmlGallery(c) });
+    if (s.rsvp !== false) pagesToPrint.push({ title: "Page 6 • RSVP", center: true, html: dummy.htmlRsvp(c) });
     dummy.destroy();
 
     pagesToPrint.forEach((pg) => {
@@ -1624,14 +1624,14 @@
       sheet.style.height = spec.h + "px";
       sheet.style.maxHeight = "none";
       sheet.style.borderRadius = t.cardRadius || "16px";
-      sheet.style.padding = "18px";
+      sheet.style.padding = "16px";
       sheet.style.pageBreakAfter = "always";
       sheet.innerHTML = `
-        <div class="flex items-center justify-between text-[9px] uppercase tracking-widest opacity-60 pb-1 border-b" style="border-color:var(--inv-border);">
+        <div class="flex items-center justify-between text-[9px] uppercase tracking-widest opacity-60 pb-1.5 border-b flex-shrink-0" style="border-color:var(--inv-border);">
           <span>${esc(pg.title)}</span>
           <span>${esc(spec.label)}</span>
         </div>
-        <div class="flex-1 min-h-0 overflow-hidden flex flex-col justify-center py-2">${pg.html}</div>
+        <div class="flex-1 min-h-0 overflow-hidden flex flex-col ${pg.center ? "justify-center" : "justify-start pt-2"}">${pg.html}</div>
       `;
       wrapper.appendChild(sheet);
     });
