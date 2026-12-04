@@ -1,0 +1,93 @@
+{
+  "id": "client-ananya-kabir",
+  "slug": "ananya-and-kabir",
+  "templateId": "nordic-minimalist",
+  "clientInfo": {
+    "clientName": "Vikram Verma",
+    "phone": "+91 98111 22334",
+    "packageTier": "Signature",
+    "price": 3999,
+    "advancePaid": 2000,
+    "currency": "₹",
+    "status": "Client Review",
+    "notes": "Minimalist Nordic Linen & Slate theme.",
+    "createdAt": "2026-12-03"
+  },
+  "theme": {
+    "bgPrimary": "#F4F1EA",
+    "bgSecondary": "#EAE5DA",
+    "bgOuter": "#DCD5C7",
+    "accent": "#2F3E46",
+    "accentBright": "#52796F",
+    "textPrimary": "#1D262B",
+    "textMuted": "#5A656B",
+    "buttonText": "#FFFFFF",
+    "fontHeading": "Cormorant Garamond",
+    "fontBody": "Plus Jakarta Sans",
+    "motif": "minimal-hairline",
+    "particleEffect": "none",
+    "envelopeStyle": "ribbon",
+    "layoutStyle": "editorial-scroll",
+    "cardRadius": "4px",
+    "isLight": true
+  },
+  "sections": {
+    "envelope": true,
+    "cinemaScratch": true,
+    "couple": true,
+    "countdownVenue": true,
+    "events": true,
+    "gallery": true,
+    "rsvp": true
+  },
+  "content": {
+    "brideName": "Elena",
+    "brideParents": "Daughter of Thomas & Claire Lindqvist",
+    "brideBio": "Ceramicist & minimalist designer.",
+    "brideBlessing": "May your home always be peaceful and bright.",
+    "bridePhoto": "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=80",
+    "groomName": "Arjun",
+    "groomParents": "Son of Ravi & Maya Sen",
+    "groomBio": "Architectural photographer.",
+    "groomBlessing": "Wishing you a lifetime of quiet joy.",
+    "groomPhoto": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80",
+    "monogram": "E & A",
+    "weddingIso": "2027-05-15T16:00:00+05:30",
+    "displayDate": "Saturday, 15 May 2027",
+    "muhuratTime": "4:00 PM • Intimate Vows",
+    "city": "Mussoorie",
+    "primaryVenue": "JW Marriott Walnut Grove",
+    "primaryAddress": "Mussoorie, Uttarakhand",
+    "tagline": "Join us for a serene weekend in the hills",
+    "envelopeHeading": "THE CELEBRATION",
+    "envelopeSub": "Scroll to explore",
+    "scratchSubtitle": "Save The Date",
+    "scratchMantra": "“Simplicity is the soul of elegance.”",
+    "audioSrc": "mondamusic-indian-wedding-499177.mp3",
+    "audioLabel": "Acoustic Piano",
+    "videoUrl": "",
+    "whatsappTemplate": "🌿 *Elena & Arjun* invite you to Mussoorie on *15 May 2027*.",
+    "events": [
+      {
+        "id": "ev-1",
+        "day": "15 May",
+        "dateTime": "Sat, 15 May • 4:00 PM",
+        "title": "Hillside Ceremony & Dinner",
+        "venue": "Walnut Grove Lawn",
+        "address": "Mussoorie",
+        "mapsUrl": "https://maps.google.com/?q=Mussoorie",
+        "dressCode": "Linen & Earth Tones",
+        "icon": "🕊️"
+      }
+    ],
+    "gallery": [
+      {
+        "id": "gal-1",
+        "url": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+        "caption": "Mountain Morning",
+        "location": "Mussoorie",
+        "likes": 34
+      }
+    ]
+  }
+}

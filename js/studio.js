@@ -49,7 +49,7 @@
       .replace(/"/g, "&quot;");
   }
 
-  function compressImageFile(file, maxWidth = 720, quality = 0.78) {
+  function compressImageFile(file, maxWidth = 600, quality = 0.72) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => {
@@ -57,13 +57,13 @@
         img.onload = () => {
           const scale = Math.min(1, maxWidth / img.width);
           const canvas = document.createElement("canvas");
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
           resolve(canvas.toDataURL("image/jpeg", quality));
         };
-        img.onerror = reject;
+        img.onerror = () => resolve(reader.result);
         img.src = reader.result;
       };
       reader.onerror = reject;
@@ -155,7 +155,11 @@
   }
 
   function saveClients() {
-    localStorage.setItem(STORAGE_KEY_CLIENTS, JSON.stringify(state.clients));
+    try {
+      localStorage.setItem(STORAGE_KEY_CLIENTS, JSON.stringify(state.clients));
+    } catch (err) {
+      showToast("Browser storage limit reached—export client HTML/JSON to save large media!");
+    }
   }
 
   function saveSettings() {
@@ -220,16 +224,21 @@
   // =========================================================================
   // ROUTING & INITIALIZATION
   // =========================================================================
-  function init() {
+  async function init() {
     loadData();
     const params = new URLSearchParams(window.location.search);
     const inviteSlug = params.get("invite");
     const isShowcaseOnly = params.get("showcase") === "1";
 
     if (inviteSlug) {
-      const client =
-        state.clients.find((c) => c.slug === inviteSlug) ||
-        state.clients[0];
+      let client = state.clients.find((c) => c.slug === inviteSlug);
+      if (!client) {
+        try {
+          const res = await fetch(`clients/${encodeURIComponent(inviteSlug)}/data.json`);
+          if (res.ok) client = await res.json();
+        } catch (_) {}
+      }
+      client = client || state.clients[0];
       if (client) {
         enterGuestMode(client);
         return;
@@ -898,21 +907,22 @@
     mountLivePreview(client);
   }
 
-  function mountLivePreview(client) {
+  function mountLivePreview(client, forceAutoplay = false) {
     const mount = document.getElementById("editor-live-preview");
     const currentStep = state.previewRenderer ? state.previewRenderer.currentStep : 0;
+    if (state.previewRenderer) state.previewRenderer.destroy();
     state.previewRenderer = window.VowCraftRenderer.mount(mount, client, {
       initialStep: currentStep,
-      autoplay: false,
+      autoplay: forceAutoplay,
     });
   }
 
-  function updateClientAndPreview(mutator) {
+  function updateClientAndPreview(mutator, forceAutoplay = false) {
     const client = getActiveClient();
     if (!client) return;
     mutator(client);
     saveClients();
-    mountLivePreview(client);
+    mountLivePreview(client, forceAutoplay);
     document.getElementById("editor-client-title").textContent =
       `${client.content?.brideName || "Bride"} & ${client.content?.groomName || "Groom"}`;
   }
@@ -1309,15 +1319,18 @@
             ${field("Primary Venue Address", "primaryAddress", c.primaryAddress)}
             ${field("Scratch Card Subtitle", "scratchSubtitle", c.scratchSubtitle)}
             ${field("Scratch Card Mantra / Quote", "scratchMantra", c.scratchMantra)}
-            <div class="bg-stone-950 border border-stone-800 rounded-xl p-2.5 flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <p class="text-[11px] text-stone-400">Background Music (Auto-plays on open)</p>
-                <p class="text-[11px] font-semibold text-stone-200 truncate">${esc(c.audioLabel || c.audioSrc || "Default Music")}</p>
+            <div class="bg-stone-950 border border-stone-800 rounded-xl p-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-[11px] text-stone-400">Background Music (Auto-plays on open)</p>
+                  <p class="text-[11px] font-semibold text-stone-200 truncate">${esc(c.audioLabel || c.audioSrc || "Default Music")}</p>
+                </div>
+                <label class="px-3 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-[11px] font-bold cursor-pointer whitespace-nowrap">
+                  🎵 Upload MP3
+                  <input type="file" id="upload-audio-file" accept="audio/*" class="hidden">
+                </label>
               </div>
-              <label class="px-3 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-[11px] font-bold cursor-pointer whitespace-nowrap">
-                🎵 Upload MP3
-                <input type="file" id="upload-audio-file" accept="audio/*" class="hidden">
-              </label>
+              <audio id="ed-audio-preview" controls src="${esc(c.audioSrc)}" class="w-full h-8"></audio>
             </div>
             ${field("Custom Intro Video URL (optional MP4)", "videoUrl", c.videoUrl)}
           </div>
@@ -1348,13 +1361,19 @@
       document.getElementById("upload-audio-file")?.addEventListener("change", async (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
-        const dataUrl = await readAudioFile(file);
-        updateClientAndPreview((cl) => {
-          cl.content.audioSrc = dataUrl;
-          cl.content.audioLabel = file.name;
-        });
-        renderEditorPanel(getActiveClient());
-        showToast("Background music uploaded!");
+        try {
+          const dataUrl = await readAudioFile(file);
+          updateClientAndPreview((cl) => {
+            cl.content.audioSrc = dataUrl;
+            cl.content.audioLabel = file.name;
+          }, true);
+          renderEditorPanel(getActiveClient());
+          const aud = document.getElementById("ed-audio-preview");
+          if (aud) aud.play().catch(() => {});
+          showToast("Music updated & playing live!");
+        } catch (_) {
+          showToast("Could not load audio file.");
+        }
       });
 
       bindInputs(panel, {
@@ -1510,15 +1529,20 @@
       panel.innerHTML = `
         <div class="space-y-4">
           <div class="bg-stone-950 border border-stone-800 rounded-xl p-4 space-y-2.5">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400">Client Delivery &amp; Export</h4>
-            <p class="text-xs text-stone-300">Share the live guest URL or download a 100% standalone HTML file for this client.</p>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400">Client Delivery &amp; Folder Export</h4>
+            <p class="text-xs text-stone-300">Save to <code class="text-amber-300">clients/${esc(client.slug)}/</code> in your GitHub repo for a clean dedicated URL (<code class="text-stone-400">.../clients/${esc(client.slug)}/</code>).</p>
             <div class="flex gap-2">
               <input type="text" readonly value="${esc(guestUrl)}" class="flex-1 px-3 py-2 rounded-xl bg-stone-900 border border-stone-700 text-xs text-stone-300">
               <button type="button" id="tab-copy-url" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-xs font-semibold text-white cursor-pointer">Copy</button>
             </div>
-            <button type="button" id="tab-export-html" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs cursor-pointer">
-              ⬇️ Download Standalone Client HTML (${esc(client.slug)}-invitation.html)
-            </button>
+            <div class="grid sm:grid-cols-2 gap-2">
+              <button type="button" id="tab-export-html" class="py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs cursor-pointer">
+                ⬇️ Download index.html
+              </button>
+              <button type="button" id="tab-export-json" class="py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-100 font-bold text-xs cursor-pointer">
+                ⬇️ Download data.json
+              </button>
+            </div>
           </div>
 
           <div class="bg-stone-950 border border-stone-800 rounded-xl p-4 space-y-2">
@@ -1548,6 +1572,18 @@
       });
       document.getElementById("tab-export-html")?.addEventListener("click", () => {
         window.VowCraftExporter.exportStandaloneHtml(getActiveClient());
+      });
+      document.getElementById("tab-export-json")?.addEventListener("click", () => {
+        const c = getActiveClient();
+        const blob = new Blob([JSON.stringify(c, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "data.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
     }
   }

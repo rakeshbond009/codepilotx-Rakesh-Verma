@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Elena &amp; Arjun — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Italiana&family=Marcellus&family=Noto+Serif+Devanagari:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prata&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>/* ==========================================================================
+   VOWCRAFT STUDIO — Universal Theme Engine & App Styles
+   ========================================================================== */
+
+:root {
+  --inv-bg: #160206;
+  --inv-surface: #28040B;
+  --inv-outer: #090002;
+  --inv-accent: #D4AF37;
+  --inv-accent-bright: #F4D87E;
+  --inv-text: #FAF3E3;
+  --inv-muted: rgba(250, 243, 227, 0.78);
+  --inv-btn-text: #160206;
+  --inv-font-heading: 'Cinzel', serif;
+  --inv-font-body: 'Plus Jakarta Sans', sans-serif;
+  --inv-radius: 20px;
+  --inv-border: rgba(212, 175, 55, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Thin custom scrollbars */
+.thin-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.35);
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   INVITATION PHONE SHELL & THEME ENGINE
+   ========================================================================== */
+
+.inv-shell {
+  width: 100%;
+  max-width: 430px;
+  height: 100%;
+  max-height: 860px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 50% 18%, var(--inv-surface) 0%, var(--inv-bg) 70%, var(--inv-outer) 100%);
+  color: var(--inv-text);
+  font-family: var(--inv-font-body);
+  border: 1.5px solid var(--inv-border);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+}
+
+@media (min-width: 640px) {
+  .inv-shell {
+    border-radius: 34px;
+    height: min(860px, 92vh);
+  }
+}
+
+.inv-heading {
+  font-family: var(--inv-font-heading);
+}
+
+.inv-foil {
+  background: linear-gradient(135deg, var(--inv-accent) 0%, var(--inv-accent-bright) 45%, var(--inv-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.inv-card {
+  background: color-mix(in srgb, var(--inv-surface) 82%, transparent);
+  border: 1px solid var(--inv-border);
+  border-radius: var(--inv-radius);
+  backdrop-filter: blur(8px);
+}
+
+.inv-btn-primary {
+  background: linear-gradient(135deg, var(--inv-accent) 0%, var(--inv-accent-bright) 55%, var(--inv-accent) 100%);
+  color: var(--inv-btn-text);
+  font-weight: 800;
+  border-radius: 999px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--inv-accent) 30%, transparent);
+}
+.inv-btn-primary:active {
+  transform: scale(0.96);
+}
+
+.inv-btn-outline {
+  background: color-mix(in srgb, var(--inv-accent) 12%, transparent);
+  border: 1px solid var(--inv-border);
+  color: var(--inv-text);
+  border-radius: 999px;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+.inv-btn-outline:hover {
+  background: color-mix(in srgb, var(--inv-accent) 22%, transparent);
+}
+
+/* ==========================================================================
+   MOTIF STYLES (Changes architectural feel per client/template)
+   ========================================================================== */
+
+.inv-shell[data-motif="royal-arch"] .inv-ornament-frame,
+.inv-shell[data-motif="royal-arch"] .inv-card {
+  border: 1.5px solid var(--inv-border);
+  border-radius: 28px 28px 14px 14px;
+  box-shadow: inset 0 0 24px color-mix(in srgb, var(--inv-accent) 12%, transparent);
+}
+.inv-shell[data-motif="royal-arch"] .inv-ornament-frame {
+  border-radius: 140px 140px 18px 18px;
+}
+
+.inv-shell[data-motif="minimal-hairline"] .inv-ornament-frame,
+.inv-shell[data-motif="minimal-hairline"] .inv-card {
+  border: 1px solid var(--inv-border);
+  border-radius: 2px;
+}
+
+.inv-shell[data-motif="botanical"] .inv-ornament-frame,
+.inv-shell[data-motif="botanical"] .inv-card {
+  border: 1.5px dashed color-mix(in srgb, var(--inv-accent) 65%, transparent);
+  border-radius: 26px;
+}
+
+.inv-shell[data-motif="art-deco"] .inv-ornament-frame,
+.inv-shell[data-motif="art-deco"] .inv-card {
+  border: 2px solid var(--inv-accent);
+  border-radius: 0px;
+  box-shadow: 0 0 0 3px var(--inv-bg), 0 0 0 4px var(--inv-border);
+}
+
+.inv-shell[data-motif="temple-gold"] .inv-ornament-frame,
+.inv-shell[data-motif="temple-gold"] .inv-card {
+  border: 2px solid var(--inv-accent);
+  border-radius: 22px 22px 6px 6px;
+  box-shadow: inset 0 0 26px color-mix(in srgb, var(--inv-accent) 18%, transparent);
+}
+
+.inv-shell[data-motif="editorial"] .inv-ornament-frame,
+.inv-shell[data-motif="editorial"] .inv-card {
+  border-top: 2px solid var(--inv-accent);
+  border-bottom: 2px solid var(--inv-accent);
+  border-left: none;
+  border-right: none;
+  border-radius: 0px;
+}
+
+.inv-shell[data-motif="glass"] .inv-ornament-frame,
+.inv-shell[data-motif="glass"] .inv-card {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 26px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
+}
+
+.inv-shell[data-motif="double-bevel"] .inv-ornament-frame,
+.inv-shell[data-motif="double-bevel"] .inv-card {
+  border: 4px double var(--inv-accent);
+  border-radius: 14px;
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--inv-accent) 16%, transparent);
+}
+
+.inv-shell[data-motif="scalloped"] .inv-ornament-frame,
+.inv-shell[data-motif="scalloped"] .inv-card {
+  border: 2.5px dotted var(--inv-accent);
+  border-radius: 32px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--inv-accent) 12%, transparent);
+}
+
+.inv-shell[data-motif="neon-glow"] .inv-ornament-frame,
+.inv-shell[data-motif="neon-glow"] .inv-card {
+  border: 1.5px solid var(--inv-accent-bright);
+  border-radius: 18px;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--inv-accent) 50%, transparent), inset 0 0 16px color-mix(in srgb, var(--inv-accent) 22%, transparent);
+}
+
+/* ==========================================================================
+   CARD / LAYOUT MODES (3D vs Normal vs 3D Glass vs Ultra-Flat)
+   ========================================================================== */
+
+.inv-shell[data-mode="3d"] .inv-card {
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45), 0 4px 0 color-mix(in srgb, var(--inv-accent) 65%, transparent), 0 1px 0 rgba(255, 255, 255, 0.18) inset;
+  transform: perspective(900px) rotateX(1.5deg);
+}
+.inv-shell[data-mode="3d"] .inv-btn-primary {
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--inv-accent) 60%, #000), 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+.inv-shell[data-mode="3d-glass"] .inv-card {
+  background: color-mix(in srgb, var(--inv-surface) 38%, transparent) !important;
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+.inv-shell[data-mode="normal"] .inv-card {
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  background: var(--inv-surface) !important;
+  transform: none !important;
+}
+.inv-shell[data-mode="normal"] .inv-btn-primary {
+  box-shadow: none !important;
+}
+.inv-shell[data-mode="normal"] .wax-seal-pulse {
+  animation: none !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18) !important;
+}
+
+.inv-shell[data-mode="minimal-flat"] .inv-card {
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  background: transparent !important;
+  border: 1px solid var(--inv-border) !important;
+  border-radius: 4px !important;
+  transform: none !important;
+}
+.inv-shell[data-mode="minimal-flat"] .inv-btn-primary {
+  box-shadow: none !important;
+}
+.inv-shell[data-mode="minimal-flat"] .wax-seal-pulse {
+  animation: none !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   SCREENS & TRANSITIONS
+   ========================================================================== */
+
+.inv-screen {
+  position: absolute;
+  inset: 0;
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px) scale(0.985);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-y: auto;
+}
+
+.inv-screen.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+/* Wax Seal / Envelope Pulse */
+@keyframes sealPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--inv-accent) 55%, transparent); }
+  50% { transform: scale(1.04); box-shadow: 0 0 0 14px color-mix(in srgb, var(--inv-accent) 0%, transparent); }
+}
+
+.wax-seal-pulse {
+  animation: sealPulse 2.4s infinite ease-in-out;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+.float-slow {
+  animation: floatSlow 3.4s ease-in-out infinite;
+}
+
+/* 3D Flip Card for Bride & Groom */
+.flip-card {
+  perspective: 1000px;
+  cursor: pointer;
+}
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Scratch Canvas */
+.scratch-container {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+
+/* Light theme adjustments */
+.inv-shell[data-light="true"] .inv-glass-pill {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+.inv-shell[data-light="false"] .inv-glass-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+ body{background:#DCD5C7;display:flex;align-items:center;justify-content:center;height:100vh;overflow:hidden;} #guest-mount{width:100%;height:100%;display:flex;align-items:center;justify-content:center;}</style>
+</head>
+<body>
+  <div id="guest-mount"></div>
+  <script id="vowcraft-client-data" type="application/json">{"id":"client-ananya-kabir","slug":"ananya-and-kabir","templateId":"nordic-minimalist","clientInfo":{"clientName":"Vikram Verma","phone":"+91 98111 22334","packageTier":"Signature","price":3999,"advancePaid":2000,"currency":"₹","status":"Client Review","notes":"Minimalist Nordic Linen & Slate theme.","createdAt":"2026-12-03"},"theme":{"bgPrimary":"#F4F1EA","bgSecondary":"#EAE5DA","bgOuter":"#DCD5C7","accent":"#2F3E46","accentBright":"#52796F","textPrimary":"#1D262B","textMuted":"#5A656B","buttonText":"#FFFFFF","fontHeading":"Cormorant Garamond","fontBody":"Plus Jakarta Sans","motif":"minimal-hairline","particleEffect":"none","envelopeStyle":"ribbon","layoutStyle":"editorial-scroll","cardRadius":"4px","isLight":true},"sections":{"envelope":true,"cinemaScratch":true,"couple":true,"countdownVenue":true,"events":true,"gallery":true,"rsvp":true},"content":{"brideName":"Elena","brideParents":"Daughter of Thomas & Claire Lindqvist","brideBio":"Ceramicist & minimalist designer.","brideBlessing":"May your home always be peaceful and bright.","bridePhoto":"https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=80","groomName":"Arjun","groomParents":"Son of Ravi & Maya Sen","groomBio":"Architectural photographer.","groomBlessing":"Wishing you a lifetime of quiet joy.","groomPhoto":"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80","monogram":"E & A","weddingIso":"2027-05-15T16:00:00+05:30","displayDate":"Saturday, 15 May 2027","muhuratTime":"4:00 PM • Intimate Vows","city":"Mussoorie","primaryVenue":"JW Marriott Walnut Grove","primaryAddress":"Mussoorie, Uttarakhand","tagline":"Join us for a serene weekend in the hills","envelopeHeading":"THE CELEBRATION","envelopeSub":"Scroll to explore","scratchSubtitle":"Save The Date","scratchMantra":"“Simplicity is the soul of elegance.”","audioSrc":"../../mondamusic-indian-wedding-499177.mp3","audioLabel":"Acoustic Piano","videoUrl":"","whatsappTemplate":"🌿 *Elena & Arjun* invite you to Mussoorie on *15 May 2027*.","events":[{"id":"ev-1","day":"15 May","dateTime":"Sat, 15 May • 4:00 PM","title":"Hillside Ceremony & Dinner","venue":"Walnut Grove Lawn","address":"Mussoorie","mapsUrl":"https://maps.google.com/?q=Mussoorie","dressCode":"Linen & Earth Tones","icon":"🕊️"}],"gallery":[{"id":"gal-1","url":"https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80","caption":"Mountain Morning","location":"Mussoorie","likes":34}]}}</script>
+  <script>/**
+ * VOWCRAFT STUDIO — Universal Interactive Invitation Renderer
+ * Renders any client project or showcase template into a self-contained
+ * interactive mobile phone invitation shell.
+ */
+
+(function (global) {
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  class InvitationInstance {
+    constructor(container, project, options = {}) {
+      this.container = container;
+      this.project = project;
+      this.options = options; // { showGuestControls: true, initialStep: 0, onStepChange }
+      this.currentStep = options.initialStep || 0;
+      this.timers = [];
+      this.rafIds = [];
+      this.audio = null;
+      this.isPlaying = false;
+      this.render();
+    }
+
+    destroy() {
+      this.timers.forEach((id) => clearInterval(id));
+      this.rafIds.forEach((id) => cancelAnimationFrame(id));
+      this.timers = [];
+      this.rafIds = [];
+      if (this.audio) {
+        this.audio.pause();
+        this.audio = null;
+      }
+    }
+
+    async renderOriginalDefaultIframe(c) {
+      this.container.innerHTML = "";
+      const iframe = document.createElement("iframe");
+      iframe.className = "w-full h-full border-0 rounded-3xl shadow-2xl";
+      iframe.style.maxWidth = "430px";
+      iframe.style.maxHeight = "860px";
+      iframe.setAttribute("allow", "autoplay");
+      this.container.appendChild(iframe);
+
+      if (!global.__VOWCRAFT_DEFAULT_HTML__) {
+        global.__VOWCRAFT_DEFAULT_HTML__ = await fetch("templates/default-card.html").then((r) => r.text());
+      }
+      let html = global.__VOWCRAFT_DEFAULT_HTML__;
+      const baseHref = window.location.origin + window.location.pathname.replace(/[^/]*$/, "");
+      html = html.replace("<head>", `<head>\n<base href="${baseHref}">`);
+
+      const safeContent = JSON.stringify(c).replace(/<\/script>/gi, "<\\/script>");
+      html = html.replace(
+        /<script id="embedded-wedding-data" type="application\/json">[\s\S]*?<\/script>/,
+        `<script id="embedded-wedding-data" type="application/json">\n${safeContent}\n</script>`
+      );
+
+      if (this.options.autoplay === false) {
+        html = html.replace("aud.play().catch(()=>{});", "");
+      }
+
+      // Apply custom theme overrides if user changed colors/fonts/mode on Default template
+      const th = this.project.theme || {};
+      const customCss = `<style id="vowcraft-theme-override">
+        ${th.bgPrimary ? `body { background: ${th.bgOuter || th.bgPrimary} !important; } #app-shell { background: radial-gradient(circle at 50% 15%, ${th.bgSecondary || th.bgPrimary} 0%, ${th.bgPrimary} 65%, ${th.bgOuter || th.bgPrimary} 100%) !important; }` : ""}
+        ${th.textPrimary ? `body, #app-shell { color: ${th.textPrimary} !important; }` : ""}
+        ${th.fontHeading ? `.font-bodoni, h1, h2, h3, h4 { font-family: '${th.fontHeading}', serif !important; }` : ""}
+        ${th.interactionMode === "normal" || th.interactionMode === "minimal-flat" ? `.wax-seal-btn { animation: none !important; } .flip-inner { transition: none !important; }` : ""}
+      </style>`;
+      html = html.replace("</head>", customCss + "\n</head>");
+      iframe.srcdoc = html;
+    }
+
+    getActiveScreens() {
+      const s = this.project.sections || {};
+      const list = [];
+      if (s.envelope !== false) list.push({ id: "envelope", label: "Invite" });
+      if (s.cinemaScratch !== false) list.push({ id: "cinema", label: "Reveal" });
+      if (s.couple !== false) list.push({ id: "couple", label: "Couple" });
+      if (s.countdownVenue !== false) list.push({ id: "venue", label: "Date" });
+      if (s.events !== false) list.push({ id: "events", label: "Events" });
+      if (s.gallery !== false) list.push({ id: "gallery", label: "Gallery" });
+      if (s.rsvp !== false) list.push({ id: "rsvp", label: "RSVP" });
+      if (list.length === 0) list.push({ id: "couple", label: "Couple" });
+      return list;
+    }
+
+    applyThemeVars(shell) {
+      const t = this.project.theme || {};
+      const styleMap = {
+        "--inv-bg": t.bgPrimary || "#160206",
+        "--inv-surface": t.bgSecondary || "#28040B",
+        "--inv-outer": t.bgOuter || "#090002",
+        "--inv-accent": t.accent || "#D4AF37",
+        "--inv-accent-bright": t.accentBright || "#F4D87E",
+        "--inv-text": t.textPrimary || "#FAF3E3",
+        "--inv-muted": t.textMuted || "rgba(250,243,227,0.75)",
+        "--inv-btn-text": t.buttonText || "#160206",
+        "--inv-font-heading": `'${t.fontHeading || "Cinzel"}', serif`,
+        "--inv-font-body": `'${t.fontBody || "Plus Jakarta Sans"}', sans-serif`,
+        "--inv-radius": t.cardRadius || "20px",
+        "--inv-border": t.isLight
+          ? `color-mix(in srgb, ${t.accent || "#4A6B53"} 30%, transparent)`
+          : `color-mix(in srgb, ${t.accent || "#D4AF37"} 38%, transparent)`,
+      };
+      Object.entries(styleMap).forEach(([k, v]) => shell.style.setProperty(k, v));
+      shell.setAttribute("data-motif", t.motif || "royal-arch");
+      shell.setAttribute("data-light", t.isLight ? "true" : "false");
+      shell.setAttribute("data-mode", t.interactionMode || "3d");
+    }
+
+    render() {
+      this.destroy();
+      const c = this.project.content || {};
+      const t = this.project.theme || {};
+      const screens = this.getActiveScreens();
+      if (this.currentStep >= screens.length) this.currentStep = 0;
+
+      this.container.innerHTML = "";
+      const shell = document.createElement("div");
+      shell.className = "inv-shell mx-auto";
+      this.applyThemeVars(shell);
+
+      // Particle Canvas
+      const particleCanvas = document.createElement("canvas");
+      particleCanvas.className = "absolute inset-0 w-full h-full pointer-events-none z-20";
+      shell.appendChild(particleCanvas);
+
+      const layoutStyle = t.layoutStyle || (this.project.templateId === "default" ? "original-default" : "royal-booklet");
+      if (layoutStyle === "original-default") {
+        this.renderOriginalDefaultIframe(c);
+        return;
+      }
+      const continuousLayouts = [
+        "editorial-scroll", "patrika-scroll", "boarding-pass", "polaroid-scrapbook",
+        "split-magazine", "neon-nightlife", "countdown-hero", "timeline-vertical",
+        "split-arch", "minimal-grid", "gatefold-reveal",
+        "accordion-cards", "envelope-poster", "carousel-deck",
+        "newspaper-gazette", "passport-book", "filmstrip-cinema"
+      ];
+      if (continuousLayouts.includes(layoutStyle)) {
+        this.renderContinuousLayout(shell, layoutStyle, c, t);
+      } else {
+        this.renderPagedLayout(shell, layoutStyle, screens, c, t);
+      }
+
+      this.container.appendChild(shell);
+      this.shell = shell;
+      this.screens = screens;
+
+      this.bindEvents();
+      this.initParticles(particleCanvas, t.particleEffect || "embers");
+      this.initCinemaAndScratch();
+      this.initCountdown();
+      if (!continuousLayouts.includes(layoutStyle)) {
+        this.updateNavUI();
+      }
+
+      // Autoplay music by default when invitation opens (with first-tap fallback if browser blocks)
+      if (c.audioSrc && this.options.autoplay !== false) {
+        this.tryPlayAudio();
+        const unlockAudio = () => {
+          if (!this.isPlaying) this.tryPlayAudio();
+          document.removeEventListener("pointerdown", unlockAudio);
+          document.removeEventListener("touchstart", unlockAudio);
+        };
+        document.addEventListener("pointerdown", unlockAudio, { once: true });
+        document.addEventListener("touchstart", unlockAudio, { once: true });
+      }
+    }
+
+    renderPagedLayout(shell, layoutStyle, screens, c, t) {
+      const isVip = layoutStyle === "vip-tabbed";
+      const isFloral = layoutStyle === "floral-story";
+
+      // Top Header
+      const header = document.createElement("header");
+      header.className = "relative z-30 flex items-center gap-2 px-4 pt-3.5 pb-2";
+      if (isFloral) {
+        header.innerHTML = `
+          <div class="flex-1 flex items-center gap-1 overflow-x-auto thin-scroll" data-role="step-bars">
+            ${screens
+              .map(
+                (sc, idx) => `
+              <button type="button" data-goto="${idx}"
+                class="px-2.5 py-1 rounded-full text-[10px] font-bold whitespace-nowrap cursor-pointer transition"
+                style="background:${idx === this.currentStep ? "var(--inv-accent)" : "color-mix(in srgb, var(--inv-text) 10%, transparent)"}; color:${idx === this.currentStep ? "var(--inv-btn-text)" : "var(--inv-text)"};">
+                ${esc(sc.label)}
+              </button>`
+              )
+              .join("")}
+          </div>
+          ${
+            c.audioSrc
+              ? `<button type="button" data-role="audio-btn" class="inv-glass-pill px-2.5 py-1 rounded-full border text-[10px] font-semibold flex items-center gap-1 cursor-pointer"><span data-role="audio-icon">🔇</span></button>`
+              : ""
+          }
+        `;
+      } else {
+        header.innerHTML = `
+          <div class="flex-1 flex items-center gap-1" data-role="step-bars">
+            ${screens
+              .map(
+                (sc, idx) => `
+              <button type="button" data-goto="${idx}" title="${esc(sc.label)}"
+                class="h-1.5 flex-1 rounded-full transition-all duration-300 cursor-pointer"
+                style="background:${idx === this.currentStep ? "var(--inv-accent)" : "color-mix(in srgb, var(--inv-text) 20%, transparent)"};"></button>
+            `
+              )
+              .join("")}
+          </div>
+          <span class="text-[10px] font-semibold tracking-wider opacity-80 whitespace-nowrap" data-role="step-counter">${this.currentStep + 1}/${screens.length}</span>
+          ${
+            c.audioSrc
+              ? `<button type="button" data-role="audio-btn" class="inv-glass-pill px-2.5 py-1 rounded-full border text-[10px] font-semibold flex items-center gap-1 cursor-pointer">
+                  <span data-role="audio-icon">🔇</span><span>Music</span>
+                </button>`
+              : ""
+          }
+        `;
+      }
+      shell.appendChild(header);
+
+      const isSidebar = layoutStyle === "sidebar-nav";
+      if (isSidebar) {
+        const bodyRow = document.createElement("div");
+        bodyRow.className = "relative flex-1 min-h-0 z-10 flex";
+        const rail = document.createElement("aside");
+        rail.className = "w-14 border-r flex flex-col items-center py-3 gap-2 z-20";
+        rail.style.borderColor = "var(--inv-border)";
+        const icons = { envelope: "✉️", cinema: "🎬", couple: "💑", venue: "📍", events: "📅", gallery: "🖼️", rsvp: "✅" };
+        rail.innerHTML = screens
+          .map(
+            (sc, idx) => `
+          <button type="button" data-goto="${idx}" title="${esc(sc.label)}"
+            class="w-10 h-10 rounded-xl flex items-center justify-center text-sm cursor-pointer transition"
+            style="background:${idx === this.currentStep ? "var(--inv-accent)" : "color-mix(in srgb, var(--inv-text) 8%, transparent)"}; color:${idx === this.currentStep ? "var(--inv-btn-text)" : "var(--inv-text)"};">
+            ${icons[sc.id] || "•"}
+          </button>`
+          )
+          .join("");
+        bodyRow.appendChild(rail);
+        const stage = document.createElement("div");
+        stage.className = "relative flex-1 min-h-0";
+        screens.forEach((sc, idx) => {
+          const sec = document.createElement("section");
+          sec.className = `inv-screen thin-scroll ${idx === this.currentStep ? "active" : ""}`;
+          sec.dataset.step = String(idx);
+          sec.innerHTML = this.renderScreenHtml(sc.id, c, t);
+          stage.appendChild(sec);
+        });
+        bodyRow.appendChild(stage);
+        shell.appendChild(bodyRow);
+        return;
+      }
+
+      // Screen Stage
+      const stage = document.createElement("div");
+      stage.className = "relative flex-1 min-h-0 z-10";
+      screens.forEach((sc, idx) => {
+        const sec = document.createElement("section");
+        sec.className = `inv-screen thin-scroll ${idx === this.currentStep ? "active" : ""}`;
+        sec.dataset.step = String(idx);
+        sec.innerHTML = this.renderScreenHtml(sc.id, c, t);
+        stage.appendChild(sec);
+      });
+      shell.appendChild(stage);
+
+      // Footer
+      const footer = document.createElement("footer");
+      footer.className = "relative z-30 flex items-center justify-between gap-2 px-4 py-2.5 border-t";
+      footer.style.borderColor = "var(--inv-border)";
+      if (isVip) {
+        const icons = { envelope: "💎", cinema: "🎬", couple: "💑", venue: "📍", events: "🥂", gallery: "📸", rsvp: "✉️" };
+        footer.innerHTML = `
+          <div class="w-full flex items-center justify-around">
+            ${screens
+              .map(
+                (sc, idx) => `
+              <button type="button" data-goto="${idx}" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg cursor-pointer transition ${idx === this.currentStep ? "opacity-100 scale-105" : "opacity-55"}">
+                <span class="text-sm">${icons[sc.id] || "✦"}</span>
+                <span class="text-[9px] font-bold uppercase tracking-wider">${esc(sc.label)}</span>
+              </button>`
+              )
+              .join("")}
+          </div>
+        `;
+      } else {
+        footer.innerHTML = `
+          <button type="button" data-role="prev-btn" class="inv-btn-outline px-3.5 py-1.5 text-xs font-semibold cursor-pointer">← Prev</button>
+          <span class="text-[11px] font-medium opacity-75 truncate">${esc(c.monogram || "")} • ${esc(screens[this.currentStep].label)}</span>
+          <button type="button" data-role="next-btn" class="inv-btn-primary px-4 py-1.5 text-xs cursor-pointer">Next →</button>
+        `;
+      }
+      shell.appendChild(footer);
+    }
+
+    renderContinuousLayout(shell, layoutStyle, c, t) {
+      const isPatrika = layoutStyle === "patrika-scroll";
+      const headerLabel = {
+        "patrika-scroll": "SHUBHA VIVAHA",
+        "boarding-pass": "FIRST CLASS PASS",
+        "polaroid-scrapbook": "OUR SCRAPBOOK",
+        "split-magazine": "COVER STORY",
+        "neon-nightlife": "VIP AFTERPARTY",
+        "countdown-hero": "COUNTDOWN",
+        "timeline-vertical": "TIMELINE",
+        "split-arch": "ROYAL ARCH",
+        "minimal-grid": "BENTO SUITE",
+        "gatefold-reveal": "GATEFOLD",
+        "accordion-cards": "ACCORDION",
+        "envelope-poster": "ROYAL POSTER",
+        "carousel-deck": "SWIPE DECK",
+        "newspaper-gazette": "THE GAZETTE",
+        "passport-book": "PASSPORT",
+        "filmstrip-cinema": "FILMSTRIP",
+      }[layoutStyle] || "THE WEDDING EDITION";
+
+      const header = document.createElement("header");
+      header.className = "relative z-30 flex items-center justify-between px-4 py-3 border-b";
+      header.style.borderColor = "var(--inv-border)";
+      header.innerHTML = `
+        <span class="inv-heading text-xs font-bold tracking-[0.2em] uppercase" style="color:var(--inv-accent);">${esc(c.monogram || "")} • ${headerLabel}</span>
+        ${
+          c.audioSrc
+            ? `<button type="button" data-role="audio-btn" class="inv-glass-pill px-2.5 py-1 rounded-full border text-[10px] font-semibold flex items-center gap-1 cursor-pointer">
+                <span data-role="audio-icon">🔇</span><span>Music</span>
+              </button>`
+            : ""
+        }
+      `;
+      shell.appendChild(header);
+
+      const scroller = document.createElement("div");
+      scroller.className = "relative z-10 flex-1 overflow-y-auto thin-scroll p-4 space-y-6";
+      const s = this.project.sections || {};
+
+      if (layoutStyle === "boarding-pass") {
+        scroller.innerHTML = `
+          <div class="inv-card overflow-hidden border-2" style="border-color:var(--inv-accent);">
+            <div class="px-4 py-2.5 flex items-center justify-between text-[10px] font-bold uppercase tracking-widest" style="background:var(--inv-accent); color:var(--inv-btn-text);">
+              <span>✈ WEDDING BOARDING PASS</span>
+              <span>FIRST CLASS</span>
+            </div>
+            <div class="p-4 space-y-3">
+              <div class="flex items-center justify-between text-center">
+                <div>
+                  <p class="text-[9px] uppercase opacity-65">FROM</p>
+                  <p class="inv-heading text-xl font-bold">SINGLE</p>
+                </div>
+                <div class="flex-1 px-3 flex items-center gap-1 opacity-75">
+                  <div class="h-px flex-1 border-b border-dashed" style="border-color:var(--inv-accent);"></div>
+                  <span class="text-sm">✈</span>
+                  <div class="h-px flex-1 border-b border-dashed" style="border-color:var(--inv-accent);"></div>
+                </div>
+                <div>
+                  <p class="text-[9px] uppercase opacity-65">DESTINATION</p>
+                  <p class="inv-heading text-xl font-bold inv-foil">${esc((c.city || "FOREVER").toUpperCase())}</p>
+                </div>
+              </div>
+              <div class="border-t border-dashed pt-3 grid grid-cols-2 gap-2 text-xs" style="border-color:var(--inv-border);">
+                <div><span class="text-[9px] uppercase opacity-60 block">PASSENGERS</span><strong>${esc(c.brideName)} &amp; ${esc(c.groomName)}</strong></div>
+                <div><span class="text-[9px] uppercase opacity-60 block">DEPARTURE</span><strong>${esc(c.displayDate)}</strong></div>
+                <div class="col-span-2"><span class="text-[9px] uppercase opacity-60 block">GATE / VENUE</span><strong>${esc(c.primaryVenue)}</strong></div>
+              </div>
+            </div>
+          </div>
+          ${s.couple !== false ? this.htmlCouple(c) : ""}
+          ${s.events !== false ? this.htmlEvents(c) : ""}
+          ${s.gallery !== false ? this.htmlGallery(c) : ""}
+          ${s.rsvp !== false ? this.htmlRsvp(c) : ""}
+        `;
+      } else if (layoutStyle === "polaroid-scrapbook") {
+        scroller.innerHTML = `
+          <div class="text-center space-y-1 pt-1">
+            <span class="inline-block px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest inv-glass-pill border">📸 Love Scrapbook</span>
+            <h1 class="inv-heading text-2xl font-bold inv-foil">${esc(c.brideName)} &amp; ${esc(c.groomName)}</h1>
+            <p class="text-xs opacity-80">${esc(c.displayDate)} • ${esc(c.city)}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3 px-1">
+            <div class="bg-white text-stone-900 p-2 pb-4 rounded shadow-lg -rotate-2">
+              <img src="${esc(c.bridePhoto)}" class="w-full h-36 object-cover rounded-sm">
+              <p class="text-center font-bold text-xs mt-2">${esc(c.brideName)}</p>
+              <p class="text-center text-[9px] text-stone-500 truncate">${esc(c.brideParents)}</p>
+            </div>
+            <div class="bg-white text-stone-900 p-2 pb-4 rounded shadow-lg rotate-2 mt-3">
+              <img src="${esc(c.groomPhoto)}" class="w-full h-36 object-cover rounded-sm">
+              <p class="text-center font-bold text-xs mt-2">${esc(c.groomName)}</p>
+              <p class="text-center text-[9px] text-stone-500 truncate">${esc(c.groomParents)}</p>
+            </div>
+          </div>
+          ${s.countdownVenue !== false ? this.htmlVenueCountdown(c) : ""}
+          ${s.events !== false ? this.htmlEvents(c) : ""}
+          ${s.gallery !== false ? this.htmlGallery(c) : ""}
+          ${s.rsvp !== false ? this.htmlRsvp(c) : ""}
+        `;
+      } else if (layoutStyle === "split-magazine") {
+        const heroImg = (c.gallery && c.gallery[0] && c.gallery[0].url) || c.bridePhoto;
+        scroller.innerHTML = `
+          <div class="relative rounded-2xl overflow-hidden h-64 border" style="border-color:var(--inv-border);">
+            <img src="${esc(heroImg)}" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent flex flex-col justify-end p-4 text-white">
+              <span class="text-[10px] uppercase tracking-[0.25em] font-bold" style="color:var(--inv-accent-bright);">${esc(c.envelopeHeading || "SAVE THE DATE")}</span>
+              <h1 class="inv-heading text-2xl font-bold mt-0.5">${esc(c.brideName)} &amp; ${esc(c.groomName)}</h1>
+              <p class="text-xs opacity-90">${esc(c.displayDate)} • ${esc(c.city)}</p>
+            </div>
+          </div>
+          ${s.couple !== false ? this.htmlCouple(c) : ""}
+          ${s.countdownVenue !== false ? this.htmlVenueCountdown(c) : ""}
+          ${s.events !== false ? this.htmlEvents(c) : ""}
+          ${s.gallery !== false ? this.htmlGallery(c) : ""}
+          ${s.rsvp !== false ? this.htmlRsvp(c) : ""}
+        `;
+      } else if (layoutStyle === "neon-nightlife") {
+        scroller.innerHTML = `
+          <div class="p-5 rounded-2xl border-2 text-center space-y-2" style="border-color:var(--inv-accent); box-shadow:0 0 28px color-mix(in srgb, var(--inv-accent) 35%, transparent); background:color-mix(in srgb, var(--inv-surface) 85%, transparent);">
+            <span class="px-3 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-[0.25em]" style="background:var(--inv-accent); color:var(--inv-btn-text);">🥂 SANGEET &amp; COCKTAIL</span>
+            <h1 class="inv-heading text-3xl font-extrabold inv-foil pt-1">${esc(c.brideName)} × ${esc(c.groomName)}</h1>
+            <p class="text-xs opacity-85">${esc(c.displayDate)} • ${esc(c.muhuratTime)}</p>
+            <p class="text-[11px] font-semibold" style="color:var(--inv-accent-bright);">📍 ${esc(c.primaryVenue)}</p>
+          </div>
+          ${s.countdownVenue !== false ? this.htmlVenueCountdown(c) : ""}
+          ${s.events !== false ? this.htmlEvents(c) : ""}
+          ${s.couple !== false ? this.htmlCouple(c) : ""}
+          ${s.gallery !== false ? this.htmlGallery(c) : ""}
+          ${s.rsvp !== false ? this.htmlRsvp(c) : ""}
+        `;
+      } else if (layoutStyle === "countdown-hero") {
+        scroller.innerHTML = `
+          <div class="inv-card p-5 text-center space-y-2">
+            <p class="text-[10px] uppercase tracking-[0.25em] font-bold" style="color:var(--inv-accent);">Counting Down To Forever</p>
+            <h1 class="inv-heading text-2xl font-bold inv-foil">${esc(c.brideName)} &amp; ${esc(c.groomName)}</h1>
+            <p class="text-xs opacity-80">${esc(c.displayDate)} • ${esc(c.city)}</p>
+          </div>
+          ${this.htmlVenueCountdown(c)}
+          ${s.couple !== false ? this.htmlCouple(c) : ""}
+          ${s.events !== false ? this.htmlEvents(c) : ""}
+          ${s.gallery !== false ? this.htmlGallery(c) : ""}
+          ${s.rsvp !== false ? this.htmlRsvp(c) : ""}
+        `;
+      } else if (layoutStyle === "timeline-vertical") {
+        const events = c.events || [];
+        scroller.innerHTML = `
+          <div class="text-center space-y-1">
+            <h1 class="inv-heading text-2xl font-bold inv-foil">${esc(c.brideName)} &amp; ${esc(c.groomName)}</h1>
+            <p class="text-xs opacity-80">${esc(c.displayDate)} • ${esc(c.city)}</p>
+          </div>
+          <div class="relative pl-6 space-y-4 border-l-2 ml-3" style="border-color:var(--inv-accent);">
+            ${events
+              .map(
+                (ev) => `
+              <div class="relative inv-card p-3">
+                <span class="absolute -left-[31px] top-4 w-3.5 h-3.5 rounded-full border-2" style="background:var(--inv-bg); border-color:var(--inv-accent);"></span>
+                <p class="text-[10px] font-bold uppercase tracking-wider" style="color:var(--inv-accent);">${esc(ev.dateTime)}</p>
+                <h3 class="inv-heading text-sm font-bold mt-0.5">${esc(ev.icon || "✦")} ${esc(ev.title)}</h3>
+                <p class="text-xs opacity-80 mt-0.5">📍 ${esc(ev.venue)}</p>
+              </div>`
+              )
+              .join("")}
+          </div>
+          ${s.couple !== false ? this.htmlCouple(c) : ""}
+          ${s.gallery !== false ? this.htmlGallery(c) : ""}
+          ${s.rsvp !== false ? this.htmlRsvp(c) : ""}
+        `;
+      } else if (layoutStyle === "split-arch") {
+        scroller.innerHTML = `
+          <div class="text-center space-y-1">
+            <p class="text-[10px] uppercase tracking-[0.25em] font-bold" style="color:var(--inv-accent);">${esc(c.envelopeHeading || "The Royal Union")}</p>
+            <h1 class="inv-heading text-2xl font-bold inv-foil">${esc(c.brideName)} &amp; ${esc(c.groomName)}</h1>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="inv-card p-2.5 text-center space-y-1.5">
+              <div class="w-full h-36 rounded-t-full rounded-b-lg p-1" style="background:linear-gradient(180deg, var(--inv-accent-bright), var(--inv-accent));">
+                <img src="${esc(c.bridePhoto)}" class="w-full h-full object-cover rounded-t-full rounded-b-md">
+              </div>
+              <h3 class="inv-heading text-sm font-bold">${esc(c.brideName)}</h3>
+              <p class="text-[9px] opacity-75 line-clamp-2">${esc(c.brideParents)}</p>
+            </div>
+            <div class="inv-card p-2.5 text-center space-y-1.5">
+              <div class="w-full h-36 rounded-t-full rounded-b-lg p-1" style="background:linear-gradient(180deg, var(--inv-accent-bright), var(--inv-accent));">
+                <img src="${esc(c.groomPhoto)}" class="w-full h-full object-cover rounded-t-full rounded-b-md">
+              </div>
+              <h3 class="inv-heading text-sm font-bold">${esc(c.groomName)}</h3>
+              <p class="text-[9px] opacity-75 line-clamp-2">${esc(c.groomParents)}</p>
+            </div>
+          </div>
+          ${s.countdownVenue !== false ? this.htmlVenueCountdown(c) : ""}
+          ${s.events !== false ? this.htmlEvents(c) : ""}
+          ${s.gallery !== false ? this.htmlGallery(c) : ""}
+          ${s.rsvp !== false ? this.htmlRsvp(c) : ""}
+        `;
+      } else if (layoutStyle === "minimal-grid") {
+        scroller.innerHTML = `
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="col-span-2 inv-card p-4 text-center">
+              <span class="text-[10px] uppercase tracking-widest font-bold" style="color:var(--inv-accent);">${esc(c.monogram)}</span>
+              <h1 class="inv-heading text-2xl font-bold inv-foil mt-0.5">${esc(c.brideName)} &amp; ${esc(c.groomName)}</h1>
+            </div>
+            <div class="inv-card p-3 text-center">
+              <p class="text-[9px] uppercase opacity-65">DATE</p>
+              <p class="text-xs font-bold mt-1">${esc(c.displayDate)}</p>
+            </div>
+            <div class="inv-card p-3 text-center">
+              <p class="text-[9px] uppercase opacity-65">CITY</p>
+              <p class="text-xs font-bold mt-1">${esc(c.city)}</p>
+            </div>
+            <div class="col-span-2 inv-card p-3 text-center">
+              <p class="text-[9px] uppercase opacity-65">VENUE</p>
+              <p class="text-xs font-bold mt-0.5">${esc(c.primaryVenue)}</p>
+            </div>
+          </div>
+          ${s.couple !== false ? this.htmlCouple(c) : ""}
+          ${s.events !== false ? this.htmlEvents(c) : ""}
+          ${s.gallery !== false ? this.htmlGallery(c) : ""}
+          ${s.rsvp !== false ? this.htmlRsvp(c) : ""}
+        `;
+      } else if (layoutStyle === "gatefold-reveal") {
+        scroller.innerHTML = `
+          <div class="grid grid-cols-2 gap-1 border-2 rounded-2xl p-2" style="border-color:var(--inv-accent); background:color-mix(in srgb, var(--inv-surface) 70%, transparent);">
+            <div class="p-3 border-r text-center flex flex-col justify-center" style="border-color:var(--inv-border);">
+              <p class="text-[9px] uppercase tracking-widest opacity-70">BRIDE</p>
+              <h2 class="inv-heading text-lg font-bold inv-foil mt-1">${esc(c.brideName)}</h2>
+              <p class="text-[10px] opacity-75 mt-1">${esc(c.brideParents)}</p>
+            </div>
+            <div class="p-3 text-center flex flex-col justify-center">
+              <p class="text-[9px] uppercase tracking-widest opacity-70">GROOM</p>
+              <h2 class="inv-heading text-lg font-bold inv-foil mt-1">${esc(c.groomName)}</h2>
+              <p class="text-[10px] opacity-75 mt-1">${esc(c.groomParents)}</p>
+            </div>
+            <div class="col-span-2 border-t pt-2.5 mt-1 text-center" style="border-color:var(--inv-border);">
+              <p class="text-xs font-bold" style="color:var(--inv-accent-bright);">${esc(c.displayDate)} • ${esc(c.city)}</p>
+              <p class="text-[11px] opacity-80">${esc(c.primaryVenue)}</p>
+            </div>
+          </div>
+          ${s.countdownVenue !== false ? this.htmlVenueCountdown(c) : ""}
+          ${s.events !== false ? this.htmlEvents(c) : ""}
+          ${s.gallery !== false ? this.htmlGallery(c) : ""}
+          ${s.rsvp !== false ? this.htmlRsvp(c) : ""}
+        `;
+      } else if (layoutStyle === "accordion-cards") {
+        scroller.innerHTML = `
+          <div class="text-center space-y-1">
+            <h1 class="inv-heading text-2xl font-bold inv-foil">${esc(c.brideName)} &amp; ${esc(c.groomName)}</h1>
+            <p class="text-xs opacity-80">${esc(c.displayDate)} • ${esc(c.city)}</p>
+          </div>
+          <details open class="inv-card p-3">
+            <summary class="inv-heading text-sm font-bold cursor-pointer" style="color:var(--inv-accent);">💑 The Couple</summary>
+            <div class="mt-3">${this.htmlCouple(c)}</div>
+          </details>
+          <details class="inv-card p-3">
+            <summary class="inv-heading text-sm font-bold cursor-pointer" style="color:var(--inv-accent);">📍 Date &amp; Venue</summary>
+            <div class="mt-3">${this.htmlVenueCountdown(c)}</div>
+          </details>
+          <details class="inv-card p-3">
+            <summary class="inv-heading text-sm font-bold cursor-pointer" style="color:var(--inv-accent);">📅 Wedding Events (${(c.events || []).length})</summary>
+            <div class="mt-3">${this.htmlEvents(c)}</div>
+          </details>
+          <details class="inv-card p-3">
+            <summary class="inv-heading text-sm font-bold cursor-pointer" style="color:var(--inv-accent);">📸 Photo Gallery</summary>
+            <div class="mt-3">${this.htmlGallery(c)}</div>
+          </details>
+          <details class="inv-card p-3">
+            <summary class="inv-heading text-sm font-bold cursor-pointer" style="color:var(--inv-accent);">✉️ RSVP &amp; Blessings</summary>
+            <div class="mt-3">${this.htmlRsvp(c)}</div>
+          </details>
+        `;
+      } else if (layoutStyle === "envelope-poster") {
+        scroller.innerHTML = `
+          <div class="inv-ornament-frame p-6 text-center space-y-4" style="background:color-mix(in srgb, var(--inv-surface) 80%, transparent);">
+            <p class="text-[10px] uppercase tracking-[0.35em] font-bold" style="color:var(--inv-accent);">${esc(c.envelopeHeading || "ROYAL INVITATION")}</p>
+            <div class="w-16 h-16 mx-auto rounded-full border-2 flex items-center justify-center inv-heading text-lg font-bold" style="border-color:var(--inv-accent); color:var(--inv-accent-bright);">${esc(c.monogram)}</div>
+            <h1 class="inv-heading text-3xl font-bold inv-foil leading-tight">${esc(c.brideName)}<br><span class="text-base opacity-75">&amp;</span><br>${esc(c.groomName)}</h1>
+            <p class="text-xs italic opacity-85">${esc(c.tagline)}</p>
+            <div class="border-y py-3 space-y-1" style="border-color:var(--inv-border);">
+              <p class="text-xs font-bold" style="color:var(--inv-accent-bright);">${esc(c.displayDate)}</p>
+              <p class="text-[11px] opacity-85">${esc(c.muhuratTime)}</p>
+              <p class="text-xs font-semibold">${esc(c.primaryVenue)}</p>
+            </div>
+          </div>
+          ${s.rsvp !== false ? this.htmlRsvp(c) : ""}
+        `;
+      } else if (layoutStyle === "carousel-deck") {
+        const events = c.events || [];
+        scroller.innerHTML = `
+          <div class="text-center space-y-1">
+            <h1 class="inv-heading text-2xl font-bold inv-foil">${esc(c.brideName)} &amp; ${esc(c.groomName)}</h1>
+            <p class="text-xs opacity-75">← Swipe cards horizontally →</p>
+          </div>
+          <div class="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2 thin-scroll">
+            ${events
+              .map(
+                (ev) => `
+              <div class="min-w-[260px] snap-center inv-card p-4 space-y-2 flex-shrink-0">
+                <div class="flex items-center justify-between">
+                  <span class="text-2xl">${esc(ev.icon || "✨")}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold inv-glass-pill border">${esc(ev.day)}</span>
+                </div>
+                <h3 class="inv-heading text-base font-bold" style="color:var(--inv-accent-bright);">${esc(ev.title)}</h3>
+                <p class="text-xs opacity-85">${esc(ev.dateTime)}</p>
+                <p class="text-xs opacity-90">📍 ${esc(ev.venue)}</p>
+                <p class="text-[10px] opacity-75">👗 ${esc(ev.dressCode || "")}</p>
+              </div>`
+              )
+              .join("")}
+          </div>
+          ${s.couple !== false ? this.htmlCouple(c) : ""}
+          ${s.gallery !== false ? this.htmlGallery(c) : ""}
+          ${s.rsvp !== false ? this.htmlRsvp(c) : ""}
+        `;
+      } else if (layoutStyle === "newspaper-gazette") {
+        scroller.innerHTML = `
+          <div class="border-y-2 py-3 text-center space-y-1" style="border-color:var(--inv-accent);">
+            <p class="text-[9px] uppercase tracking-[0.3em] font-bold opacity-75">SPECIAL WEDDING EDITION • ${esc(c.city || "").toUpperCase()}</p>
+            <h1 class="inv-heading text-3xl font-extrabold tracking-tight">THE WEDDING GAZETTE</h1>
+            <div class="flex justify-between text-[9px] uppercase tracking-wider border-t pt-1 opacity-75" style="border-color:var(--inv-border);">
+              <span>VOL. 01</span><span>${esc(c.displayDate)}</span><span>PRICELESS</span>
+            </div>
+          </div>
+          <div class="inv-card p-4 space-y-2 text-center">
+            <h2 class="inv-heading text-2xl font-bold inv-foil">${esc(c.brideName)} WEDS ${esc(c.groomName)}</h2>
+            <p class="text-xs leading-relaxed opacity-85">${esc(c.tagline)}</p>
+          </div>
+          ${s.couple !== false ? this.htmlCouple(c) : ""}
+          ${s.events !== false ? this.htmlEvents(c) : ""}
+          ${s.rsvp !== false ? this.htmlRsvp(c) : ""}
+        `;
+      } else if (layoutStyle === "passport-book") {
+        scroller.innerHTML = `
+          <div class="inv-card p-5 border-2 text-center space-y-3" style="border-color:var(--inv-accent);">
+            <p class="text-[10px] uppercase tracking-[0.35em] font-bold" style="color:var(--inv-accent);">PASSPORT TO FOREVER</p>
+            <div class="w-20 h-20 mx-auto rounded-full border-2 border-dashed flex items-center justify-center inv-heading text-xl font-bold" style="border-color:var(--inv-accent);">
+              ${esc(c.monogram)}
+            </div>
+            <h1 class="inv-heading text-2xl font-bold inv-foil">${esc(c.brideName)} &amp; ${esc(c.groomName)}</h1>
+            <p class="text-xs opacity-80">DESTINATION: ${esc((c.city || "").toUpperCase())}</p>
+            <span class="inline-block px-3 py-1 rounded border text-[10px] font-bold uppercase tracking-widest -rotate-3" style="border-color:var(--inv-accent); color:var(--inv-accent);">✓ VISA APPROVED • ${esc(c.displayDate)}</span>
+          </div>
+          ${s.events !== false ? this.htmlEvents(c) : ""}
+          ${s.couple !== false ? this.htmlCouple(c) : ""}
+          ${s.rsvp !== false ? this.htmlRsvp(c) : ""}
+        `;
+      } else if (layoutStyle === "filmstrip-cinema") {
+        const gallery = c.gallery || [];
+        scroller.innerHTML = `
+          <div class="text-center space-y-1">
+            <span class="text-[10px] uppercase tracking-[0.25em] font-bold" style="color:var(--inv-accent);">🎬 NOW SHOWING</span>
+            <h1 class="inv-heading text-2xl font-bold inv-foil">${esc(c.brideName)} &amp; ${esc(c.groomName)}</h1>
+            <p class="text-xs opacity-80">${esc(c.displayDate)} • ${esc(c.primaryVenue)}</p>
+          </div>
+          <div class="border-y-4 border-dashed py-3 space-y-2.5" style="border-color:var(--inv-accent);">
+            ${gallery
+              .map(
+                (g) => `
+              <div class="inv-card overflow-hidden">
+                <img src="${esc(g.url)}" class="w-full h-36 object-cover">
+                <div class="p-2 flex justify-between text-[11px]">
+                  <strong>${esc(g.caption)}</strong><span class="opacity-70">${esc(g.location)}</span>
+                </div>
+              </div>`
+              )
+              .join("")}
+          </div>
+          ${s.couple !== false ? this.htmlCouple(c) : ""}
+          ${s.events !== false ? this.htmlEvents(c) : ""}
+          ${s.rsvp !== false ? this.htmlRsvp(c) : ""}
+        `;
+      } else if (isPatrika) {
+        scroller.innerHTML = `
+          <div class="inv-ornament-frame p-5 text-center space-y-3" style="background:color-mix(in srgb, var(--inv-surface) 75%, transparent);">
+            <p class="text-sm font-semibold" style="color:var(--inv-accent-bright); font-family:'Noto Serif Devanagari', serif;">${esc(c.sanskritInvocation || "॥ श्री गणेशाय नमः ॥")}</p>
+            <p class="text-[10px] uppercase tracking-[0.25em] opacity-75">${esc(c.envelopeHeading || "Shubh Vivah Patrika")}</p>
+            <h1 class="inv-heading text-3xl font-bold inv-foil">${esc(c.brideName)}<br><span class="text-base opacity-80">&amp;</span><br>${esc(c.groomName)}</h1>
+            <p class="text-xs opacity-85 leading-relaxed">${esc(c.tagline)}</p>
+            <div class="border-y py-3 my-2 space-y-1" style="border-color:var(--inv-border);">
+              <p class="text-xs font-bold" style="color:var(--inv-accent-bright);">${esc(c.displayDate)}</p>
+              <p class="text-[11px] opacity-85">${esc(c.muhuratTime)}</p>
+              <p class="text-xs font-semibold mt-1">${esc(c.primaryVenue)}</p>
+              <p class="text-[11px] opacity-75">${esc(c.primaryAddress)}</p>
+            </div>
+          </div>
+          ${s.couple !== false ? this.htmlCouple(c) : ""}
+          ${s.countdownVenue !== false ? this.htmlVenueCountdown(c) : ""}
+          ${s.events !== false ? this.htmlEvents(c) : ""}
+          ${s.gallery !== false ? this.htmlGallery(c) : ""}
+          ${s.rsvp !== false ? this.htmlRsvp(c) : ""}
+        `;
+      } else {
+        // Editorial Magazine Scroll
+        scroller.innerHTML = `
+          <div class="py-4 border-b text-center space-y-3" style="border-color:var(--inv-border);">
+            <p class="text-[10px] uppercase tracking-[0.35em] font-bold opacity-70">${esc(c.envelopeHeading || "THE WEDDING ISSUE")}</p>
+            <h1 class="inv-heading text-4xl font-bold leading-none tracking-tight">${esc(c.brideName)}<br><span class="italic font-normal text-2xl opacity-75">&amp;</span><br>${esc(c.groomName)}</h1>
+            <p class="text-xs uppercase tracking-[0.2em] font-semibold" style="color:var(--inv-accent);">${esc(c.displayDate)} • ${esc(c.city)}</p>
+            <p class="text-xs opacity-75 max-w-xs mx-auto leading-relaxed">${esc(c.tagline)}</p>
+          </div>
+          ${
+            s.couple !== false
+              ? `<div class="grid grid-cols-2 gap-3">
+                  <div class="space-y-1.5">
+                    <img src="${esc(c.bridePhoto)}" class="w-full h-44 object-cover border" style="border-color:var(--inv-border);">
+                    <h3 class="inv-heading text-base font-bold">${esc(c.brideName)}</h3>
+                    <p class="text-[10px] opacity-75 leading-snug">${esc(c.brideParents)}</p>
+                  </div>
+                  <div class="space-y-1.5">
+                    <img src="${esc(c.groomPhoto)}" class="w-full h-44 object-cover border" style="border-color:var(--inv-border);">
+                    <h3 class="inv-heading text-base font-bold">${esc(c.groomName)}</h3>
+                    <p class="text-[10px] opacity-75 leading-snug">${esc(c.groomParents)}</p>
+                  </div>
+                </div>`
+              : ""
+          }
+          ${s.countdownVenue !== false ? this.htmlVenueCountdown(c) : ""}
+          ${s.events !== false ? this.htmlEvents(c) : ""}
+          ${s.gallery !== false ? this.htmlGallery(c) : ""}
+          ${s.rsvp !== false ? this.htmlRsvp(c) : ""}
+        `;
+      }
+      shell.appendChild(scroller);
+    }
+
+    renderScreenHtml(screenId, c, t) {
+      switch (screenId) {
+        case "envelope":
+          return this.htmlEnvelope(c, t);
+        case "cinema":
+          return this.htmlCinemaScratch(c);
+        case "couple":
+          return this.htmlCouple(c);
+        case "venue":
+          return this.htmlVenueCountdown(c);
+        case "events":
+          return this.htmlEvents(c);
+        case "gallery":
+          return this.htmlGallery(c);
+        case "rsvp":
+          return this.htmlRsvp(c);
+        default:
+          return "";
+      }
+    }
+
+    htmlEnvelope(c, t) {
+      const style = t.envelopeStyle || "wax-seal";
+      let sealBadge = "";
+      if (style === "ribbon") {
+        sealBadge = `
+          <div class="w-full py-2.5 my-3 border-y flex items-center justify-center gap-2" style="border-color:var(--inv-accent);">
+            <span class="text-xs uppercase tracking-[0.25em] font-bold" style="color:var(--inv-accent);">✦ Open Invitation ✦</span>
+          </div>`;
+      } else if (style === "gatefold") {
+        sealBadge = `
+          <div class="w-24 h-24 mx-auto my-3 rounded-xl rotate-45 flex items-center justify-center wax-seal-pulse border-2"
+               style="background:linear-gradient(135deg, var(--inv-accent), var(--inv-accent-bright)); border-color:var(--inv-text); color:var(--inv-btn-text);">
+            <span class="-rotate-45 inv-heading text-lg font-extrabold">${esc(c.monogram || "W")}</span>
+          </div>`;
+      } else if (style === "floral-arch") {
+        sealBadge = `
+          <div class="w-28 h-28 mx-auto my-3 rounded-full flex flex-col items-center justify-center wax-seal-pulse border-2"
+               style="background:color-mix(in srgb, var(--inv-accent) 18%, var(--inv-surface)); border-color:var(--inv-accent);">
+            <span class="text-xl">🌸</span>
+            <span class="inv-heading text-base font-bold mt-0.5" style="color:var(--inv-accent);">${esc(c.monogram || "W")}</span>
+          </div>`;
+      } else if (style === "monogram-crest") {
+        sealBadge = `
+          <div class="w-28 h-28 mx-auto my-2 rounded-full flex flex-col items-center justify-center border-2"
+               style="border-color:var(--inv-accent); box-shadow:0 0 0 4px var(--inv-bg), 0 0 0 5px var(--inv-accent);">
+            <span class="inv-heading text-2xl font-bold inv-foil">${esc(c.monogram || "W")}</span>
+          </div>`;
+      } else if (style === "minimal-line") {
+        sealBadge = `
+          <div class="px-6 py-2.5 my-3 border text-xs uppercase tracking-[0.28em] font-semibold" style="border-color:var(--inv-accent); color:var(--inv-accent);">
+            Open Invite →
+          </div>`;
+      } else if (style === "ticket-stub") {
+        sealBadge = `
+          <div class="w-full py-2.5 my-2 border-y border-dashed flex items-center justify-between px-4 text-xs font-bold uppercase tracking-widest" style="border-color:var(--inv-accent); color:var(--inv-accent);">
+            <span>✈ ADMIT ONE</span><span>OPEN →</span>
+          </div>`;
+      } else if (style === "none") {
+        sealBadge = `
+          <div class="inv-btn-primary px-6 py-2.5 my-2 text-xs uppercase tracking-widest">
+            View Invitation →
+          </div>`;
+      } else {
+        sealBadge = `
+          <div class="w-28 h-28 mx-auto my-2 rounded-full flex flex-col items-center justify-center wax-seal-pulse border-4 shadow-xl relative"
+               style="background:linear-gradient(135deg, #FFF0B3 0%, var(--inv-accent) 55%, #8C6414 100%); border-color:#FFF3C4; color:var(--inv-btn-text);">
+            <div class="absolute inset-1.5 rounded-full border border-black/25 pointer-events-none"></div>
+            <span class="inv-heading text-2xl font-extrabold tracking-tight leading-none">${esc(c.monogram || "I & S")}</span>
+            <span class="text-[8px] uppercase tracking-[0.2em] font-bold mt-1 opacity-85">Royal Seal</span>
+          </div>`;
+      }
+
+      return `
+        <div class="my-auto flex flex-col items-center justify-center text-center py-1">
+          ${
+            c.sanskritInvocation
+              ? `<div class="mb-2">
+                  <p class="text-sm tracking-widest font-semibold" style="color:var(--inv-accent-bright); font-family:'Noto Serif Devanagari', serif;">${esc(c.sanskritInvocation)}</p>
+                  <p class="text-[9px] uppercase tracking-[0.26em] opacity-70 mt-0.5">Royal Wedding Invitation</p>
+                </div>`
+              : ""
+          }
+          <div class="inv-ornament-frame relative w-full p-5 flex flex-col items-center justify-between gap-3" style="background:color-mix(in srgb, var(--inv-surface) 78%, transparent);">
+            <div class="absolute inset-2 rounded-2xl border pointer-events-none" style="border-color:color-mix(in srgb, var(--inv-accent) 45%, transparent);"></div>
+            <div class="absolute inset-3.5 rounded-xl border border-dashed pointer-events-none" style="border-color:color-mix(in srgb, var(--inv-accent) 25%, transparent);"></div>
+            <div class="relative z-10 space-y-1">
+              <p class="text-[10px] uppercase tracking-[0.28em] font-bold" style="color:var(--inv-accent);">${esc(c.envelopeHeading || "Shubh Vivaah")}</p>
+              <p class="text-xs italic opacity-85">A Sacred Union in ${esc(c.city || "")}</p>
+            </div>
+            <button type="button" data-role="unseal-btn" class="relative z-10 cursor-pointer bg-transparent border-0 p-1 focus:outline-none">
+              ${sealBadge}
+            </button>
+            <div class="relative z-10 space-y-1.5">
+              <h1 class="inv-heading text-2xl font-bold inv-foil leading-tight">${esc(c.brideName)} <span class="text-lg opacity-80">&amp;</span> ${esc(c.groomName)}</h1>
+              <p class="text-xs font-medium opacity-85">${esc(c.displayDate)}</p>
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] mt-1 inv-glass-pill border" style="border-color:var(--inv-accent-bright); color:var(--inv-accent-bright);">
+                <span class="w-1.5 h-1.5 rounded-full animate-ping" style="background:var(--inv-accent-bright);"></span>
+                <span>${esc(c.envelopeSub || "Tap Seal to Open & Play Music")}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    htmlCinemaScratch(c) {
+      return `
+        <div class="flex flex-col h-full gap-2.5">
+          <div class="text-center">
+            <span class="text-[10px] uppercase tracking-[0.25em] font-bold" style="color:var(--inv-accent);">Save The Date</span>
+            <h2 class="inv-heading text-lg font-bold inv-foil">Unveil Our Celebration</h2>
+          </div>
+
+          <div class="inv-card overflow-hidden relative h-36 flex-shrink-0">
+            ${
+              c.videoUrl
+                ? `<video src="${esc(c.videoUrl)}" class="w-full h-full object-cover" autoplay loop muted playsinline></video>`
+                : `<canvas data-role="cinema-canvas" class="w-full h-full block"></canvas>`
+            }
+          </div>
+
+          <div class="inv-card p-3 flex-1 min-h-[210px] flex flex-col">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[10px] uppercase tracking-wider font-bold" style="color:var(--inv-accent);">✦ Scratch Foil To Reveal</span>
+              <button type="button" data-role="reveal-scratch-btn" class="text-[10px] underline font-semibold cursor-pointer" style="color:var(--inv-accent-bright);">Quick Reveal</button>
+            </div>
+            <div class="scratch-container flex-1 rounded-xl border flex flex-col items-center justify-center text-center p-4 relative" style="border-color:var(--inv-border); background:color-mix(in srgb, var(--inv-bg) 70%, transparent);">
+              <p class="text-[10px] uppercase tracking-[0.2em] font-semibold opacity-75">${esc(c.scratchSubtitle || "Auspicious Muhurat")}</p>
+              <h3 class="inv-heading text-xl font-bold inv-foil mt-1">${esc(c.displayDate)}</h3>
+              <p class="text-xs font-medium mt-1 opacity-90">${esc(c.muhuratTime)}</p>
+              <p class="text-xs italic mt-2 opacity-80">${esc(c.scratchMantra || "")}</p>
+              <p class="text-[11px] font-semibold mt-2" style="color:var(--inv-accent);">${esc(c.primaryVenue)}</p>
+              <canvas data-role="scratch-canvas" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    htmlCouple(c) {
+      return `
+        <div class="flex flex-col gap-3 pb-2">
+          <div class="text-center">
+            <span class="text-[10px] uppercase tracking-[0.25em] font-bold" style="color:var(--inv-accent);">The Happy Couple</span>
+            <h2 class="inv-heading text-xl font-bold inv-foil">Bride &amp; Groom</h2>
+            <p class="text-[11px] opacity-75">Tap either card to read family blessings</p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3">
+            ${this.htmlPersonCard("Bride", c.brideName, c.brideParents, c.brideBio, c.brideBlessing, c.bridePhoto)}
+            ${this.htmlPersonCard("Groom", c.groomName, c.groomParents, c.groomBio, c.groomBlessing, c.groomPhoto)}
+          </div>
+        </div>
+      `;
+    }
+
+    htmlPersonCard(role, name, parents, bio, blessing, photo) {
+      const isNormal = this.project.theme?.interactionMode === "normal";
+      const isArch = ["royal-arch", "temple-gold"].includes(this.project.theme?.motif || "royal-arch");
+      const frameCls = isArch
+        ? "w-24 h-36 rounded-t-full rounded-b-xl p-1 flex-shrink-0 shadow-lg"
+        : "w-24 h-32 rounded-2xl p-0.5 flex-shrink-0 shadow";
+      const imgCls = isArch
+        ? "w-full h-full object-cover rounded-t-full rounded-b-lg"
+        : "w-full h-full object-cover rounded-xl";
+
+      if (isNormal) {
+        return `
+          <div class="inv-card p-3.5 flex items-start gap-3">
+            <div class="${frameCls}" style="background:linear-gradient(180deg, var(--inv-accent-bright), var(--inv-accent));">
+              <img src="${esc(photo)}" alt="${esc(name)}" class="${imgCls}" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=60'">
+            </div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <span class="text-[9px] uppercase tracking-[0.2em] font-bold px-2 py-0.5 rounded-full inv-glass-pill border">${esc(role)}</span>
+              <h3 class="inv-heading text-lg font-bold inv-foil truncate">${esc(name)}</h3>
+              <p class="text-[11px] font-medium opacity-85 leading-snug">${esc(parents)}</p>
+              <p class="text-[11px] opacity-70 leading-snug">${esc(bio)}</p>
+              <p class="text-[10px] italic pt-1 border-t opacity-85" style="border-color:var(--inv-border); color:var(--inv-accent-bright);">“${esc(blessing)}”</p>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="flip-card h-44" data-role="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-face inv-card p-3 flex items-center gap-3">
+              <div class="${frameCls}" style="background:linear-gradient(180deg, var(--inv-accent-bright), var(--inv-accent));">
+                <img src="${esc(photo)}" alt="${esc(name)}" class="${imgCls}" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=60'">
+              </div>
+              <div class="min-w-0 flex-1">
+                <span class="text-[9px] uppercase tracking-[0.2em] font-bold px-2 py-0.5 rounded-full inv-glass-pill border">${esc(role)}</span>
+                <h3 class="inv-heading text-lg font-bold inv-foil mt-1 truncate">${esc(name)}</h3>
+                <p class="text-[11px] font-medium opacity-85 leading-snug mt-0.5">${esc(parents)}</p>
+                <p class="text-[11px] opacity-70 leading-snug mt-1 line-clamp-2">${esc(bio)}</p>
+                <span class="inline-block text-[10px] font-semibold mt-1.5" style="color:var(--inv-accent);">↻ Tap for blessings</span>
+              </div>
+            </div>
+            <div class="flip-face flip-back inv-card p-4 flex flex-col items-center justify-center text-center">
+              <span class="text-[10px] uppercase tracking-[0.2em] font-bold" style="color:var(--inv-accent);">Family Blessings</span>
+              <p class="text-xs italic leading-relaxed mt-2 opacity-90">“${esc(blessing)}”</p>
+              <span class="text-[10px] mt-3 opacity-65">↻ Tap to flip back</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    htmlVenueCountdown(c) {
+      const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.primaryVenue || c.city || "")}`;
+      return `
+        <div class="flex flex-col gap-3 my-auto py-1">
+          <div class="text-center">
+            <span class="text-[10px] uppercase tracking-[0.25em] font-bold" style="color:var(--inv-accent);">Counting Every Moment</span>
+            <h2 class="inv-heading text-xl font-bold inv-foil">The Royal Countdown</h2>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2" data-role="countdown-box">
+            ${["Days", "Hours", "Mins", "Secs"]
+              .map(
+                (lbl) => `
+              <div class="inv-card py-3 px-1 text-center">
+                <div class="inv-heading text-xl font-bold inv-foil" data-cd="${lbl.toLowerCase()}">00</div>
+                <div class="text-[9px] uppercase tracking-wider opacity-75 mt-0.5">${lbl}</div>
+              </div>`
+              )
+              .join("")}
+          </div>
+
+          <div class="inv-ornament-frame p-5 text-center space-y-2.5" style="background:color-mix(in srgb, var(--inv-surface) 75%, transparent);">
+            <span class="text-2xl">🏰</span>
+            <p class="text-[10px] uppercase tracking-[0.2em] font-bold" style="color:var(--inv-accent);">Primary Wedding Venue</p>
+            <h3 class="inv-heading text-lg font-bold">${esc(c.primaryVenue)}</h3>
+            <p class="text-xs opacity-80 leading-relaxed">${esc(c.primaryAddress)}</p>
+            <p class="text-xs font-semibold" style="color:var(--inv-accent-bright);">${esc(c.displayDate)} • ${esc(c.muhuratTime)}</p>
+            <a href="${mapsLink}" target="_blank" rel="noopener" class="inv-btn-primary inline-flex items-center gap-1.5 px-5 py-2 text-xs mt-1 no-underline">
+              <span>📍 Open in Google Maps</span>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    htmlEvents(c) {
+      const events = c.events || [];
+      return `
+        <div class="flex flex-col gap-2.5 pb-2">
+          <div class="text-center">
+            <span class="text-[10px] uppercase tracking-[0.25em] font-bold" style="color:var(--inv-accent);">Celebration Itinerary</span>
+            <h2 class="inv-heading text-xl font-bold inv-foil">Wedding Events</h2>
+          </div>
+          <div class="space-y-2.5">
+            ${
+              events.length
+                ? events
+                    .map(
+                      (ev) => `
+              <div class="inv-card p-3.5 space-y-1.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xl">${esc(ev.icon || "✨")}</span>
+                    <div>
+                      <h3 class="inv-heading text-sm font-bold" style="color:var(--inv-accent-bright);">${esc(ev.title)}</h3>
+                      <p class="text-[11px] opacity-80">${esc(ev.dateTime)}</p>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full text-[9px] font-bold inv-glass-pill border whitespace-nowrap">${esc(ev.day)}</span>
+                </div>
+                <p class="text-xs font-medium opacity-90">📍 ${esc(ev.venue)}${ev.address ? ` — ${esc(ev.address)}` : ""}</p>
+                <div class="flex items-center justify-between pt-1">
+                  <span class="text-[10px] opacity-75">👗 ${esc(ev.dressCode || "Festive Attire")}</span>
+                  ${
+                    ev.mapsUrl
+                      ? `<a href="${esc(ev.mapsUrl)}" target="_blank" rel="noopener" class="text-[10px] font-bold underline" style="color:var(--inv-accent);">Directions →</a>`
+                      : ""
+                  }
+                </div>
+              </div>`
+                    )
+                    .join("")
+                : `<p class="text-xs text-center opacity-70 py-8">No events added yet.</p>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    htmlGallery(c) {
+      const gallery = c.gallery || [];
+      return `
+        <div class="flex flex-col gap-2.5 pb-2">
+          <div class="text-center">
+            <span class="text-[10px] uppercase tracking-[0.25em] font-bold" style="color:var(--inv-accent);">Captured Moments</span>
+            <h2 class="inv-heading text-xl font-bold inv-foil">Our Gallery</h2>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            ${
+              gallery.length
+                ? gallery
+                    .map(
+                      (item, idx) => `
+              <div class="inv-card overflow-hidden flex flex-col">
+                <div class="relative h-32 overflow-hidden">
+                  <img src="${esc(item.url)}" alt="${esc(item.caption)}" class="w-full h-full object-cover transition duration-300 hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=60'">
+                </div>
+                <div class="p-2 flex items-center justify-between gap-1">
+                  <div class="min-w-0">
+                    <p class="text-[11px] font-semibold truncate">${esc(item.caption)}</p>
+                    <p class="text-[9px] opacity-65 truncate">${esc(item.location)}</p>
+                  </div>
+                  <button type="button" data-like-idx="${idx}" class="text-[10px] px-1.5 py-0.5 rounded-full inv-glass-pill border cursor-pointer flex-shrink-0">
+                    ❤️ <span>${Number(item.likes || 0)}</span>
+                  </button>
+                </div>
+              </div>`
+                    )
+                    .join("")
+                : `<p class="col-span-2 text-xs text-center opacity-70 py-8">No gallery photos added yet.</p>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    htmlRsvp(c) {
+      const waText = encodeURIComponent(c.whatsappTemplate || `You are invited to the wedding of ${c.brideName} & ${c.groomName}!`);
+      return `
+        <div class="flex flex-col gap-3 pb-2">
+          <div class="text-center">
+            <span class="text-[10px] uppercase tracking-[0.25em] font-bold" style="color:var(--inv-accent);">Kindly Respond</span>
+            <h2 class="inv-heading text-xl font-bold inv-foil">RSVP &amp; Blessings</h2>
+          </div>
+
+          <form data-role="rsvp-form" class="inv-card p-3.5 space-y-2.5">
+            <input type="text" name="guestName" required placeholder="Your Full Name" class="w-full px-3 py-2 rounded-xl text-xs border bg-black/20 focus:outline-none" style="border-color:var(--inv-border); color:var(--inv-text);">
+            <div class="grid grid-cols-2 gap-2">
+              <select name="attending" class="px-3 py-2 rounded-xl text-xs border bg-black/20 focus:outline-none" style="border-color:var(--inv-border); color:var(--inv-text);">
+                <option value="Joyfully Attending">Joyfully Attending</option>
+                <option value="Regretfully Unable">Unable to Attend</option>
+              </select>
+              <input type="number" name="guests" min="1" max="15" value="2" placeholder="Guests" class="px-3 py-2 rounded-xl text-xs border bg-black/20 focus:outline-none" style="border-color:var(--inv-border); color:var(--inv-text);">
+            </div>
+            <textarea name="blessing" rows="2" placeholder="Leave a warm blessing for the couple..." class="w-full px-3 py-2 rounded-xl text-xs border bg-black/20 focus:outline-none" style="border-color:var(--inv-border); color:var(--inv-text);"></textarea>
+            <button type="submit" class="inv-btn-primary w-full py-2.5 text-xs uppercase tracking-wider cursor-pointer">Send RSVP &amp; Blessing</button>
+            <div data-role="rsvp-status" class="hidden text-center text-[11px] font-semibold pt-1" style="color:var(--inv-accent-bright);"></div>
+          </form>
+
+          <a href="https://wa.me/?text=${waText}" target="_blank" rel="noopener" class="inv-btn-outline w-full py-2.5 text-xs font-semibold text-center no-underline block">
+            💬 Share Invitation on WhatsApp
+          </a>
+        </div>
+      `;
+    }
+
+    bindEvents() {
+      const shell = this.shell;
+      shell.querySelectorAll("[data-goto]").forEach((btn) => {
+        btn.addEventListener("click", () => this.goTo(Number(btn.dataset.goto)));
+      });
+
+      const prevBtn = shell.querySelector('[data-role="prev-btn"]');
+      const nextBtn = shell.querySelector('[data-role="next-btn"]');
+      if (prevBtn) prevBtn.addEventListener("click", () => this.goTo(this.currentStep - 1));
+      if (nextBtn) nextBtn.addEventListener("click", () => this.goTo(this.currentStep + 1));
+
+      const unsealBtn = shell.querySelector('[data-role="unseal-btn"]');
+      if (unsealBtn) {
+        unsealBtn.addEventListener("click", () => {
+          this.tryPlayAudio();
+          this.goTo(1);
+        });
+      }
+
+      const audioBtn = shell.querySelector('[data-role="audio-btn"]');
+      if (audioBtn) {
+        audioBtn.addEventListener("click", () => this.toggleAudio());
+      }
+
+      shell.querySelectorAll('[data-role="flip-card"]').forEach((card) => {
+        card.addEventListener("click", () => card.classList.toggle("flipped"));
+      });
+
+      shell.querySelectorAll("[data-like-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const span = btn.querySelector("span");
+          if (span) span.textContent = String(Number(span.textContent || 0) + 1);
+        });
+      });
+
+      const rsvpForm = shell.querySelector('[data-role="rsvp-form"]');
+      if (rsvpForm) {
+        rsvpForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const fd = new FormData(rsvpForm);
+          const entry = {
+            id: "rsvp-" + Date.now(),
+            name: fd.get("guestName"),
+            attending: fd.get("attending"),
+            guests: Number(fd.get("guests") || 1),
+            blessing: fd.get("blessing") || "",
+            submittedAt: new Date().toISOString(),
+          };
+          const key = "vowcraft_rsvps_" + (this.project.id || "default");
+          const existing = JSON.parse(localStorage.getItem(key) || "[]");
+          existing.unshift(entry);
+          localStorage.setItem(key, JSON.stringify(existing));
+
+          const status = shell.querySelector('[data-role="rsvp-status"]');
+          if (status) {
+            status.textContent = `✓ Thank you, ${entry.name}! Your RSVP has been recorded.`;
+            status.classList.remove("hidden");
+          }
+          rsvpForm.reset();
+        });
+      }
+    }
+
+    tryPlayAudio() {
+      const src = this.project.content?.audioSrc;
+      if (!src) return;
+      if (!this.audio) {
+        this.audio = new Audio(src);
+        this.audio.loop = true;
+      }
+      this.audio.play().then(() => {
+        this.isPlaying = true;
+        const icon = this.shell.querySelector('[data-role="audio-icon"]');
+        if (icon) icon.textContent = "🔊";
+      }).catch(() => {});
+    }
+
+    toggleAudio() {
+      const src = this.project.content?.audioSrc;
+      if (!src) return;
+      if (!this.audio) {
+        this.tryPlayAudio();
+        return;
+      }
+      const icon = this.shell.querySelector('[data-role="audio-icon"]');
+      if (this.isPlaying) {
+        this.audio.pause();
+        this.isPlaying = false;
+        if (icon) icon.textContent = "🔇";
+      } else {
+        this.audio.play().catch(() => {});
+        this.isPlaying = true;
+        if (icon) icon.textContent = "🔊";
+      }
+    }
+
+    goTo(idx) {
+      if (idx < 0) idx = 0;
+      if (idx >= this.screens.length) idx = this.screens.length - 1;
+      this.currentStep = idx;
+      this.shell.querySelectorAll(".inv-screen").forEach((s, i) => {
+        s.classList.toggle("active", i === idx);
+      });
+      this.updateNavUI();
+      if (typeof this.options.onStepChange === "function") {
+        this.options.onStepChange(idx);
+      }
+    }
+
+    updateNavUI() {
+      const counter = this.shell.querySelector('[data-role="step-counter"]');
+      if (counter) counter.textContent = `${this.currentStep + 1}/${this.screens.length}`;
+
+      this.shell.querySelectorAll("[data-goto]").forEach((bar, i) => {
+        bar.style.background =
+          i === this.currentStep
+            ? "var(--inv-accent)"
+            : "color-mix(in srgb, var(--inv-text) 20%, transparent)";
+      });
+
+      const prev = this.shell.querySelector('[data-role="prev-btn"]');
+      const next = this.shell.querySelector('[data-role="next-btn"]');
+      if (prev) prev.style.visibility = this.currentStep === 0 ? "hidden" : "visible";
+      if (next) next.style.visibility = this.currentStep === this.screens.length - 1 ? "hidden" : "visible";
+    }
+
+    initCountdown() {
+      const box = this.shell.querySelector('[data-role="countdown-box"]');
+      if (!box) return;
+      const target = new Date(this.project.content?.weddingIso || "2027-12-16T10:30:00+05:30").getTime();
+
+      const tick = () => {
+        const now = Date.now();
+        const diff = Math.max(0, target - now);
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        const set = (k, val) => {
+          const el = box.querySelector(`[data-cd="${k}"]`);
+          if (el) el.textContent = String(val).padStart(2, "0");
+        };
+        set("days", d);
+        set("hours", h);
+        set("mins", m);
+        set("secs", s);
+      };
+      tick();
+      this.timers.push(setInterval(tick, 1000));
+    }
+
+    initCinemaAndScratch() {
+      // Animated Cinema Canvas
+      const cinema = this.shell.querySelector('[data-role="cinema-canvas"]');
+      if (cinema) {
+        const ctx = cinema.getContext("2d");
+        const t = this.project.theme || {};
+        const c = this.project.content || {};
+        let frame = 0;
+        const drawCinema = () => {
+          const w = (cinema.width = cinema.offsetWidth || 360);
+          const h = (cinema.height = cinema.offsetHeight || 144);
+          const grad = ctx.createLinearGradient(0, 0, w, h);
+          grad.addColorStop(0, t.bgOuter || "#090002");
+          grad.addColorStop(0.5, t.bgSurface || t.bgSecondary || "#28040B");
+          grad.addColorStop(1, t.bgPrimary || "#160206");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+
+          // Subtle animated rings
+          ctx.strokeStyle = t.accent || "#D4AF37";
+          ctx.globalAlpha = 0.22;
+          const r = 42 + Math.sin(frame * 0.03) * 8;
+          ctx.beginPath();
+          ctx.arc(w / 2, h / 2, r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(w / 2, h / 2, r + 18, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+
+          ctx.fillStyle = t.accentBright || "#F4D87E";
+          ctx.font = `600 11px "${t.fontBody || "Plus Jakarta Sans"}", sans-serif`;
+          ctx.textAlign = "center";
+          ctx.fillText("THE UNION OF", w / 2, h / 2 - 14);
+
+          ctx.fillStyle = t.textPrimary || "#FAF3E3";
+          ctx.font = `700 20px "${t.fontHeading || "Cinzel"}", serif`;
+          ctx.fillText(`${c.brideName || "Bride"} & ${c.groomName || "Groom"}`, w / 2, h / 2 + 12);
+
+          ctx.fillStyle = t.accent || "#D4AF37";
+          ctx.font = `500 10px "${t.fontBody || "Plus Jakarta Sans"}", sans-serif`;
+          ctx.fillText(c.city || "", w / 2, h / 2 + 32);
+
+          frame++;
+          this.rafIds.push(requestAnimationFrame(drawCinema));
+        };
+        drawCinema();
+      }
+
+      // Scratch-off Foil Canvas
+      const scratch = this.shell.querySelector('[data-role="scratch-canvas"]');
+      const revealBtn = this.shell.querySelector('[data-role="reveal-scratch-btn"]');
+      if (scratch) {
+        const ctx = scratch.getContext("2d");
+        const t = this.project.theme || {};
+        const initFoil = () => {
+          const w = (scratch.width = scratch.offsetWidth || 340);
+          const h = (scratch.height = scratch.offsetHeight || 190);
+          const g = ctx.createLinearGradient(0, 0, w, h);
+          g.addColorStop(0, t.accent || "#D4AF37");
+          g.addColorStop(0.5, t.accentBright || "#F4D87E");
+          g.addColorStop(1, t.accent || "#9A741C");
+          ctx.globalCompositeOperation = "source-over";
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = t.buttonText || "#160206";
+          ctx.font = `700 13px "${t.fontHeading || "Cinzel"}", serif`;
+          ctx.textAlign = "center";
+          ctx.fillText("✦ RUB TO REVEAL DATE ✦", w / 2, h / 2);
+        };
+        setTimeout(initFoil, 60);
+
+        let drawing = false;
+        const rub = (clientX, clientY) => {
+          const rect = scratch.getBoundingClientRect();
+          const x = clientX - rect.left;
+          const y = clientY - rect.top;
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.beginPath();
+          ctx.arc(x, y, 22, 0, Math.PI * 2);
+          ctx.fill();
+        };
+
+        scratch.addEventListener("pointerdown", (e) => {
+          drawing = true;
+          rub(e.clientX, e.clientY);
+        });
+        scratch.addEventListener("pointermove", (e) => {
+          if (drawing) rub(e.clientX, e.clientY);
+        });
+        window.addEventListener("pointerup", () => {
+          drawing = false;
+        });
+
+        if (revealBtn) {
+          revealBtn.addEventListener("click", () => {
+            scratch.style.transition = "opacity 0.4s ease";
+            scratch.style.opacity = "0";
+            setTimeout(() => (scratch.style.pointerEvents = "none"), 400);
+          });
+        }
+      }
+    }
+
+    initParticles(canvas, effect) {
+      if (!canvas || effect === "none") return;
+      const ctx = canvas.getContext("2d");
+      const t = this.project.theme || {};
+      const particles = Array.from({ length: 24 }, () => ({
+        x: Math.random() * 430,
+        y: Math.random() * 820,
+        r: 1.5 + Math.random() * 3.2,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: effect === "petals" ? 0.5 + Math.random() * 0.9 : -(0.4 + Math.random() * 0.8),
+        alpha: 0.25 + Math.random() * 0.65,
+      }));
+
+      const tick = () => {
+        const w = (canvas.width = canvas.offsetWidth || 430);
+        const h = (canvas.height = canvas.offsetHeight || 820);
+        ctx.clearRect(0, 0, w, h);
+
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) p.y = h + 10;
+          if (p.y > h + 10) p.y = -10;
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = effect === "petals" ? t.accentBright || "#F7B79D" : t.accent || "#D4AF37";
+          ctx.beginPath();
+          if (effect === "petals") {
+            ctx.ellipse(p.x, p.y, p.r * 1.6, p.r * 0.9, p.x * 0.02, 0, Math.PI * 2);
+          } else {
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          }
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        this.rafIds.push(requestAnimationFrame(tick));
+      };
+      tick();
+    }
+  }
+
+  global.VowCraftRenderer = {
+    mount(container, project, options) {
+      return new InvitationInstance(container, project, options);
+    },
+  };
+})(window);
+</script>
+  <script>VowCraftRenderer.mount(document.getElementById("guest-mount"), JSON.parse(document.getElementById("vowcraft-client-data").textContent), {});</script>
+</body>
+</html>
