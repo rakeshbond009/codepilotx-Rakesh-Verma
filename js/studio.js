@@ -5,6 +5,8 @@
 (function () {
   const STORAGE_KEY_CLIENTS = "vowcraft_clients_v1";
   const STORAGE_KEY_SETTINGS = "vowcraft_studio_settings_v1";
+  const STORAGE_KEY_PIN = "vowcraft_studio_pin_v1";
+  const SESSION_UNLOCK_KEY = "vowcraft_studio_unlocked";
 
   const state = {
     mode: "studio", // "studio" | "showcase" | "guest"
@@ -237,10 +239,50 @@
     if (isShowcaseOnly) {
       state.mode = "showcase";
       document.getElementById("top-nav-studio-controls")?.classList.add("hidden");
+      document.getElementById("btn-showcase-back")?.classList.add("hidden");
+      bindGlobalEvents();
+      renderApp();
+      return;
     }
 
     bindGlobalEvents();
-    renderApp();
+    if (sessionStorage.getItem(SESSION_UNLOCK_KEY) !== "1") {
+      showLoginGate();
+    } else {
+      renderApp();
+    }
+  }
+
+  function getStudioPin() {
+    return localStorage.getItem(STORAGE_KEY_PIN) || "1234";
+  }
+
+  function showLoginGate() {
+    document.getElementById("studio-login-gate")?.classList.remove("hidden");
+    document.getElementById("app-header")?.classList.add("hidden");
+    document.getElementById("view-studio")?.classList.add("hidden");
+    document.getElementById("view-showcase")?.classList.add("hidden");
+    const form = document.getElementById("studio-login-form");
+    const input = document.getElementById("studio-pin-input");
+    const err = document.getElementById("studio-pin-error");
+    if (input) input.value = "";
+    if (err) err.classList.add("hidden");
+    if (form && !form.dataset.bound) {
+      form.dataset.bound = "1";
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (input.value.trim() === getStudioPin()) {
+          sessionStorage.setItem(SESSION_UNLOCK_KEY, "1");
+          document.getElementById("studio-login-gate")?.classList.add("hidden");
+          document.getElementById("app-header")?.classList.remove("hidden");
+          renderApp();
+        } else {
+          err?.classList.remove("hidden");
+          input.value = "";
+          input.focus();
+        }
+      });
+    }
   }
 
   function enterGuestMode(client) {
@@ -292,6 +334,19 @@
       state.mode = "studio";
       renderApp();
       showToast("New client project created!");
+    });
+
+    document.getElementById("btn-lock-studio")?.addEventListener("click", () => {
+      sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+      showLoginGate();
+    });
+
+    document.getElementById("btn-change-pin")?.addEventListener("click", () => {
+      const nextPin = prompt("Enter a new Studio PIN (4-8 digits):", getStudioPin());
+      if (nextPin && nextPin.trim().length >= 4) {
+        localStorage.setItem(STORAGE_KEY_PIN, nextPin.trim());
+        showToast("Studio PIN updated!");
+      }
     });
 
     document.getElementById("btn-close-preview-modal")?.addEventListener("click", closeTemplatePreviewModal);
