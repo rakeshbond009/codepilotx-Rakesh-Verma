@@ -299,19 +299,19 @@
       const motif = String(t.motif || "").toLowerCase();
       const layout = String(t.layoutStyle || "").toLowerCase();
       const particle = String(t.particleEffect || "").toLowerCase();
-      if (t.lightMode || motif.includes("botanical") || motif.includes("floral") || particle.includes("petal") || particle.includes("cherry")) {
+      if (t.isLight || motif.includes("botanical") || motif.includes("floral") || particle.includes("petal") || particle.includes("cherry") || layout === "floral-story" || layout === "envelope-poster") {
         return { style: "silk-organza", emblem: "🌸", label: "Silk Organza Drape", cta: "Open Silk Curtain" };
       }
-      if (motif.includes("temple") || motif.includes("mandala") || motif.includes("jaipur") || motif.includes("heritage") || layout.includes("scroll")) {
+      if (motif.includes("temple") || motif.includes("mandala") || motif.includes("jaipur") || motif.includes("heritage") || layout === "patrika-scroll" || layout === "gatefold-reveal" || layout === "timeline-vertical") {
         return { style: "banarasi-brocade", emblem: "🪔", label: "Royal Zari Curtain", cta: "Part Royal Curtain" };
       }
-      if (particle.includes("star") || particle.includes("firefly") || particle.includes("snow") || motif.includes("celestial")) {
+      if (particle.includes("star") || particle.includes("firefly") || particle.includes("snow") || motif.includes("celestial") || layout === "neon-nightlife" || layout === "countdown-hero" || layout === "filmstrip-cinema") {
         return { style: "starry-velvet", emblem: "✨", label: "Starlit Velvet Curtain", cta: "Open Velvet Curtain" };
       }
-      if (motif.includes("minimal") || motif.includes("editorial") || layout.includes("editorial") || layout.includes("bento") || layout.includes("split")) {
-        return { style: "linen-editorial", emblem: "❖", label: "Tailored Linen Drape", cta: "Open Invitation Curtain" };
+      if (motif.includes("minimal") || motif.includes("editorial") || layout === "editorial-scroll" || layout === "minimal-grid" || layout === "split-magazine" || layout === "newspaper-gazette" || layout === "accordion-cards") {
+        return { style: "linen-editorial", emblem: "❖", label: "Tailored Linen Drape", cta: "Open Linen Curtain" };
       }
-      if (motif.includes("deco") || motif.includes("geometric") || layout.includes("passport") || layout.includes("boarding")) {
+      if (motif.includes("deco") || motif.includes("geometric") || layout === "boarding-pass" || layout === "passport-book" || layout === "polaroid-scrapbook" || layout === "carousel-deck" || layout === "vip-tabbed") {
         return { style: "artdeco-velvet", emblem: "🏛️", label: "Grand Velvet Curtain", cta: "Open Grand Curtain" };
       }
       return { style: "velvet-palace", emblem: "👑", label: "Palace Velvet Curtain", cta: "Tap to Open Curtain" };
@@ -319,7 +319,7 @@
 
     mountCurtainOverlay(shell, c, t) {
       const variant = this.getCurtainVariant(t);
-      const isLight = Boolean(t.lightMode);
+      const isLight = Boolean(t.isLight);
       const mainColor = t.bgSurface || t.bgSecondary || t.bgPrimary || "#2A0610";
       const darkColor = t.bgOuter || t.bgPrimary || "#140206";
       const trimColor = t.accent || "#D4AF37";

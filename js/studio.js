@@ -1282,26 +1282,34 @@
     const nav = document.getElementById("editor-preview-quick-nav");
     if (!nav) return;
     const screens = state.previewRenderer?.screens;
-    if (!Array.isArray(screens) || !screens.length || state.previewRenderer.project?.theme?.layoutStyle === "original-default") {
-      nav.innerHTML = "";
-      return;
-    }
-    const cur = state.previewRenderer.currentStep || 0;
-    nav.innerHTML = screens
-      .map(
-        (sc, idx) => `
+    const isOrigDefault = state.previewRenderer?.project?.theme?.layoutStyle === "original-default";
+    const curtainBtn = `<button type="button" id="btn-preview-curtain" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold cursor-pointer transition bg-amber-400/20 border border-amber-400/50 text-amber-300 hover:bg-amber-400/35">🎭 Preview Curtain</button>`;
+    if (!Array.isArray(screens) || !screens.length || isOrigDefault) {
+      nav.innerHTML = curtainBtn;
+    } else {
+      const cur = state.previewRenderer.currentStep || 0;
+      nav.innerHTML =
+        curtainBtn +
+        screens
+          .map(
+            (sc, idx) => `
       <button type="button" data-pnav="${idx}" class="px-2 py-0.5 rounded-full text-[10px] font-semibold cursor-pointer transition ${
-          idx === cur ? "bg-amber-400 text-stone-950 font-bold" : "bg-stone-800 text-stone-300 hover:bg-stone-700"
-        }">${idx + 1}. ${esc(sc.label)}</button>`
-      )
-      .join("");
-    nav.querySelectorAll("[data-pnav]").forEach((b) =>
-      b.addEventListener("click", () => {
-        const idx = Number(b.dataset.pnav);
-        state.previewRenderer?.goTo(idx);
-        renderPreviewQuickNav();
-      })
-    );
+              idx === cur ? "bg-amber-400 text-stone-950 font-bold" : "bg-stone-800 text-stone-300 hover:bg-stone-700"
+            }">${idx + 1}. ${esc(sc.label)}</button>`
+          )
+          .join("");
+      nav.querySelectorAll("[data-pnav]").forEach((b) =>
+        b.addEventListener("click", () => {
+          const idx = Number(b.dataset.pnav);
+          state.previewRenderer?.goTo(idx);
+          renderPreviewQuickNav();
+        })
+      );
+    }
+    document.getElementById("btn-preview-curtain")?.addEventListener("click", () => {
+      const cl = getActiveClient();
+      if (cl) mountLivePreview(cl, true);
+    });
   }
 
   function mountLivePreview(client, forceAutoplay = false) {
