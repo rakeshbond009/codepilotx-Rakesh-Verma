@@ -1122,17 +1122,19 @@
               </select>
             </div>
             <div>
-              <label class="block text-[11px] text-stone-400 mb-1">Particle Effect (10 Effects)</label>
+              <label class="block text-[11px] text-stone-400 mb-1">Particle Effect (11 Effects)</label>
               <select data-bind="th.particleEffect" class="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-xs text-white">
                 ${[
                   ["embers", "Floating Gold Embers"],
-                  ["petals", "Drifting Rose Petals"],
-                  ["marigold", "Falling Marigold Flowers"],
-                  ["sparkles", "Champagne Sparkles"],
-                  ["stars", "Twinkling Starlight"],
-                  ["snow", "Soft Winter Snowflakes"],
+                  ["petals", "Swaying Rose Petals"],
+                  ["flowers", "5-Petal Blossoms (Flowers)"],
+                  ["marigold", "Marigold Flowers"],
+                  ["leafs", "Falling Botanical Leaves"],
+                  ["sparkles", "4-Point Diamond Sparkles"],
+                  ["stars", "5-Point Twinkling Stars"],
+                  ["snow", "6-Branch Snowflakes"],
                   ["hearts", "Floating Romantic Hearts"],
-                  ["confetti", "Festive Celebration Confetti"],
+                  ["confetti", "Festive Ribbon Confetti"],
                   ["fireflies", "Glowing Garden Fireflies"],
                   ["none", "Clean (None)"],
                 ]
@@ -1288,7 +1290,6 @@
         },
         "th.particleEffect": (v) => {
           th.particleEffect = v;
-          if (th.layoutStyle === "original-default") th.layoutStyle = "royal-booklet";
         },
         "th.layoutStyle": (v) => (th.layoutStyle = v),
         "th.interactionMode": (v) => {

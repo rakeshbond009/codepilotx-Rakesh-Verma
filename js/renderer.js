@@ -79,6 +79,17 @@
       html = html.replace("</head>", customCss + "\n</head>");
       iframe.srcdoc = html;
 
+      // Overlay custom particle effect if changed from default "embers"
+      if (th.particleEffect && th.particleEffect !== "embers") {
+        this.container.style.position = "relative";
+        const pCanvas = document.createElement("canvas");
+        pCanvas.className = "absolute inset-0 w-full h-full pointer-events-none z-20 mx-auto";
+        pCanvas.style.maxWidth = "430px";
+        pCanvas.style.maxHeight = "860px";
+        this.container.appendChild(pCanvas);
+        this.initParticles(pCanvas, th.particleEffect);
+      }
+
       // Stop iframe music if parent browser tab is minimized or closed, and unlock on parent tap too
       const tryStartIframeAudio = () => {
         try {
@@ -1392,17 +1403,71 @@
       if (!canvas || effect === "none") return;
       const ctx = canvas.getContext("2d");
       const t = this.project.theme || {};
-      const falling = ["petals", "marigold", "snow", "confetti"].includes(effect);
-      const particles = Array.from({ length: 28 }, () => ({
+      const falling = ["petals", "marigold", "leafs", "flowers", "snow", "confetti"].includes(effect);
+      const particles = Array.from({ length: 24 }, () => ({
         x: Math.random() * 430,
         y: Math.random() * 820,
-        r: effect === "snow" ? 2 + Math.random() * 3.5 : 1.8 + Math.random() * 3.4,
-        vx: (Math.random() - 0.5) * (effect === "fireflies" ? 1.2 : 0.7),
-        vy: falling ? 0.55 + Math.random() * 1.1 : -(0.35 + Math.random() * 0.85),
-        alpha: 0.3 + Math.random() * 0.65,
+        r: 3 + Math.random() * 4.5,
+        vx: (Math.random() - 0.5) * (effect === "fireflies" ? 1.1 : 0.65),
+        vy: falling ? 0.55 + Math.random() * 0.95 : -(0.35 + Math.random() * 0.8),
+        alpha: 0.4 + Math.random() * 0.55,
         hue: Math.floor(Math.random() * 360),
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.04,
         phase: Math.random() * Math.PI * 2,
       }));
+
+      const drawBlossom = (x, y, size, petalsCount, color, centerColor, rot) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.fillStyle = color;
+        for (let i = 0; i < petalsCount; i++) {
+          ctx.rotate((Math.PI * 2) / petalsCount);
+          ctx.beginPath();
+          ctx.ellipse(size * 0.65, 0, size * 0.55, size * 0.32, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = centerColor;
+        ctx.beginPath();
+        ctx.arc(0, 0, size * 0.28, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      };
+
+      const drawLeaf = (x, y, size, color, rot) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, -size);
+        ctx.quadraticCurveTo(size * 0.75, 0, 0, size);
+        ctx.quadraticCurveTo(-size * 0.75, 0, 0, -size);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.35)";
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(0, -size * 0.8);
+        ctx.lineTo(0, size * 0.8);
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      const drawDiamondSparkle = (x, y, size, color, rot) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, -size);
+        ctx.quadraticCurveTo(0, 0, size, 0);
+        ctx.quadraticCurveTo(0, 0, 0, size);
+        ctx.quadraticCurveTo(0, 0, -size, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -size);
+        ctx.fill();
+        ctx.restore();
+      };
 
       const tick = () => {
         const w = (canvas.width = canvas.offsetWidth || 430);
@@ -1410,49 +1475,70 @@
         ctx.clearRect(0, 0, w, h);
 
         particles.forEach((p) => {
-          p.x += p.vx + (effect === "snow" || effect === "petals" ? Math.sin(p.phase += 0.03) * 0.35 : 0);
+          p.phase += 0.035;
+          p.rot += p.rotSpeed;
+          p.x += p.vx + (falling ? Math.sin(p.phase) * 0.45 : 0);
           p.y += p.vy;
-          if (p.y < -12) p.y = h + 12;
-          if (p.y > h + 12) p.y = -12;
-          if (p.x < -12) p.x = w + 12;
-          if (p.x > w + 12) p.x = -12;
+          if (p.y < -18) p.y = h + 18;
+          if (p.y > h + 18) p.y = -18;
+          if (p.x < -18) p.x = w + 18;
+          if (p.x > w + 18) p.x = -18;
 
-          ctx.globalAlpha = effect === "stars" || effect === "fireflies" ? 0.25 + Math.abs(Math.sin(p.phase += 0.04)) * 0.75 : p.alpha;
+          ctx.globalAlpha = effect === "stars" || effect === "fireflies" ? 0.25 + Math.abs(Math.sin(p.phase)) * 0.75 : p.alpha;
           if (effect === "petals") {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
             ctx.fillStyle = t.accentBright || "#F7B79D";
             ctx.beginPath();
-            ctx.ellipse(p.x, p.y, p.r * 1.7, p.r * 0.9, p.x * 0.02, 0, Math.PI * 2);
+            ctx.moveTo(0, -p.r);
+            ctx.bezierCurveTo(p.r, -p.r * 0.4, p.r * 0.8, p.r, 0, p.r);
+            ctx.bezierCurveTo(-p.r * 0.8, p.r, -p.r, -p.r * 0.4, 0, -p.r);
             ctx.fill();
+            ctx.restore();
           } else if (effect === "marigold") {
-            ctx.fillStyle = p.r > 3.5 ? "#FF9800" : "#FFC107";
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r * 1.3, 0, Math.PI * 2);
-            ctx.fill();
+            drawBlossom(p.x, p.y, p.r * 1.1, 6, "#FF9800", "#FFE082", p.rot);
+          } else if (effect === "flowers") {
+            drawBlossom(p.x, p.y, p.r * 1.15, 5, t.accentBright || "#FFB7C5", "#FFF59D", p.rot);
+          } else if (effect === "leafs") {
+            drawLeaf(p.x, p.y, p.r * 1.35, p.r > 5 ? "#66BB6A" : "#9CCC65", p.rot);
+          } else if (effect === "sparkles") {
+            drawDiamondSparkle(p.x, p.y, p.r * 1.25, t.accentBright || "#F4D87E", p.rot * 0.5);
+          } else if (effect === "stars") {
+            ctx.fillStyle = t.accentBright || "#FFF8DC";
+            ctx.font = `${Math.round(p.r * 2.4)}px sans-serif`;
+            ctx.fillText("★", p.x, p.y);
           } else if (effect === "snow") {
             ctx.fillStyle = "#FFFFFF";
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.font = `${Math.round(p.r * 2.5)}px sans-serif`;
+            ctx.fillText("❄", p.x, p.y);
           } else if (effect === "confetti") {
-            ctx.fillStyle = `hsl(${p.hue}, 85%, 65%)`;
-            ctx.fillRect(p.x, p.y, p.r * 1.8, p.r * 0.9);
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot * 2);
+            ctx.fillStyle = `hsl(${p.hue}, 85%, 62%)`;
+            ctx.fillRect(-p.r, -p.r * 0.45, p.r * 2, p.r * 0.9);
+            ctx.restore();
           } else if (effect === "hearts") {
             ctx.fillStyle = t.accentBright || "#FF6B8B";
-            ctx.font = `${Math.round(p.r * 3.5)}px sans-serif`;
+            ctx.font = `${Math.round(p.r * 2.5)}px sans-serif`;
             ctx.fillText("♥", p.x, p.y);
           } else if (effect === "fireflies") {
             ctx.fillStyle = "#D9FF70";
-            ctx.shadowBlur = 8;
+            ctx.shadowBlur = 10;
             ctx.shadowColor = "#D9FF70";
             ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r * 0.9, 0, Math.PI * 2);
+            ctx.arc(p.x, p.y, p.r * 0.45, 0, Math.PI * 2);
             ctx.fill();
             ctx.shadowBlur = 0;
           } else {
             ctx.fillStyle = t.accent || "#D4AF37";
+            ctx.shadowBlur = 6;
+            ctx.shadowColor = t.accentBright || "#F4D87E";
             ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.arc(p.x, p.y, p.r * 0.45, 0, Math.PI * 2);
             ctx.fill();
+            ctx.shadowBlur = 0;
           }
         });
         ctx.globalAlpha = 1;
