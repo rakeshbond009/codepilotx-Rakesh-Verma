@@ -871,49 +871,103 @@
     }
 
     grid.innerHTML = filtered
-      .map(
-        (t) => `
+      .map((t) => {
+        const th = t.theme || {};
+        const c = t.content || {};
+        const layoutLabel = (th.layoutStyle || "royal-booklet").replace(/-/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
+        const isArch = ["royal-arch", "temple-gold", "split-arch"].includes(th.motif || th.layoutStyle);
+        const isHero = th.layoutStyle === "split-magazine" || th.layoutStyle === "filmstrip-cinema";
+        const isPass = th.layoutStyle === "boarding-pass" || th.layoutStyle === "passport-book";
+        const isBento = th.layoutStyle === "minimal-grid" || th.layoutStyle === "polaroid-scrapbook";
+
+        let visualBody = `
+          <div class="p-3 rounded-xl border text-center space-y-1.5" style="border-color:${th.accent}66; background:color-mix(in srgb, ${th.bgSecondary} 75%, transparent);">
+            <div class="w-12 h-14 mx-auto ${isArch ? "rounded-t-full rounded-b-lg" : "rounded-xl"} p-0.5 overflow-hidden" style="background:${th.accent};">
+              <img src="${esc(c.couplePhoto || c.bridePhoto)}" class="w-full h-full object-cover ${isArch ? "rounded-t-full rounded-b-md" : "rounded-lg"}" loading="lazy">
+            </div>
+            <h3 class="text-lg font-bold leading-tight truncate" style="font-family:'${th.fontHeading}', serif; color:${th.accentBright};">${esc(c.brideName)} &amp; ${esc(c.groomName)}</h3>
+            <p class="text-[10px] opacity-80 truncate">${esc(c.displayDate)} • ${esc(c.city)}</p>
+          </div>`;
+
+        if (isHero) {
+          visualBody = `
+            <div class="relative h-32 rounded-xl overflow-hidden border" style="border-color:${th.accent}66;">
+              <img src="${esc(c.couplePhoto || c.bridePhoto)}" class="w-full h-full object-cover" loading="lazy">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-2.5 text-left">
+                <span class="text-[8px] uppercase tracking-widest font-bold" style="color:${th.accentBright};">${esc(layoutLabel)}</span>
+                <h3 class="text-base font-bold text-white leading-tight truncate" style="font-family:'${th.fontHeading}', serif;">${esc(c.brideName)} &amp; ${esc(c.groomName)}</h3>
+                <p class="text-[9px] text-white/80 truncate">${esc(c.displayDate)} • ${esc(c.city)}</p>
+              </div>
+            </div>`;
+        } else if (isPass) {
+          visualBody = `
+            <div class="rounded-xl border-2 overflow-hidden text-left" style="border-color:${th.accent}; background:${th.bgSecondary};">
+              <div class="px-2.5 py-1 text-[8px] font-bold uppercase tracking-widest flex justify-between" style="background:${th.accent}; color:${th.buttonText};">
+                <span>${th.layoutStyle === "boarding-pass" ? "✈ BOARDING PASS" : "🛂 PASSPORT"}</span>
+                <span>${esc(c.monogram)}</span>
+              </div>
+              <div class="p-2.5 space-y-1">
+                <h3 class="text-base font-bold truncate" style="font-family:'${th.fontHeading}', serif; color:${th.accentBright};">${esc(c.brideName)} &amp; ${esc(c.groomName)}</h3>
+                <p class="text-[9px] opacity-80 truncate">DEST: ${esc(c.city)} • ${esc(c.displayDate)}</p>
+              </div>
+            </div>`;
+        } else if (isBento) {
+          visualBody = `
+            <div class="grid grid-cols-2 gap-1.5 text-left">
+              <div class="col-span-2 p-2 rounded-lg border text-center" style="border-color:${th.accent}55; background:${th.bgSecondary};">
+                <h3 class="text-base font-bold truncate" style="font-family:'${th.fontHeading}', serif; color:${th.accentBright};">${esc(c.brideName)} &amp; ${esc(c.groomName)}</h3>
+              </div>
+              <div class="h-14 rounded-lg overflow-hidden border" style="border-color:${th.accent}44;">
+                <img src="${esc(c.bridePhoto)}" class="w-full h-full object-cover" loading="lazy">
+              </div>
+              <div class="h-14 rounded-lg overflow-hidden border" style="border-color:${th.accent}44;">
+                <img src="${esc(c.groomPhoto)}" class="w-full h-full object-cover" loading="lazy">
+              </div>
+            </div>`;
+        }
+
+        return `
       <div class="bg-stone-900/90 border border-stone-800 hover:border-amber-400/50 rounded-2xl overflow-hidden flex flex-col justify-between transition shadow-lg">
-        <!-- Mini Visual Swatch Header -->
-        <div class="p-5 relative overflow-hidden border-b border-stone-800"
-             style="background:radial-gradient(circle at 50% 20%, ${t.theme.bgSecondary}, ${t.theme.bgPrimary}); color:${t.theme.textPrimary};">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider"
-                  style="background:${t.theme.accent}; color:${t.theme.buttonText};">${esc(t.badge || t.tier)}</span>
-            <span class="text-xs font-bold" style="color:${t.theme.accentBright};">${state.settings.currency}${Number(t.suggestedPrice).toLocaleString()}</span>
+        <!-- Visual Template Card Preview -->
+        <div class="p-4 relative overflow-hidden border-b border-stone-800"
+             style="background:radial-gradient(circle at 50% 20%, ${th.bgSecondary}, ${th.bgPrimary}); color:${th.textPrimary};">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span class="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider truncate"
+                  style="background:${th.accent}; color:${th.buttonText};">${esc(t.badge || t.tier)}</span>
+            <span class="text-xs font-bold whitespace-nowrap" style="color:${th.accentBright};">${state.settings.currency}${Number(t.suggestedPrice).toLocaleString()}</span>
           </div>
-          <div class="text-center py-3 border rounded-xl" style="border-color:${t.theme.accent}55;">
-            <p class="text-[9px] uppercase tracking-[0.25em] opacity-75">${esc(t.category)}</p>
-            <h3 class="text-xl font-bold mt-1" style="font-family:'${t.theme.fontHeading}', serif; color:${t.theme.accentBright};">${esc(t.name)}</h3>
-            <p class="text-[11px] opacity-80 mt-1">${esc(t.content.brideName)} &amp; ${esc(t.content.groomName)}</p>
-          </div>
-          <div class="flex items-center gap-1.5 mt-3">
-            <span class="w-4 h-4 rounded-full border border-white/30" style="background:${t.theme.bgPrimary};" title="Primary BG"></span>
-            <span class="w-4 h-4 rounded-full border border-white/30" style="background:${t.theme.accent};" title="Accent"></span>
-            <span class="w-4 h-4 rounded-full border border-white/30" style="background:${t.theme.textPrimary};" title="Text"></span>
-            <span class="ml-auto text-[10px] opacity-75">${esc(t.theme.fontHeading)} • ${esc(t.theme.particleEffect)}</span>
+          ${visualBody}
+          <div class="flex items-center gap-1.5 mt-2.5 text-[10px]">
+            <span class="w-3.5 h-3.5 rounded-full border border-white/30" style="background:${th.bgPrimary};"></span>
+            <span class="w-3.5 h-3.5 rounded-full border border-white/30" style="background:${th.accent};"></span>
+            <span class="w-3.5 h-3.5 rounded-full border border-white/30" style="background:${th.textPrimary};"></span>
+            <span class="ml-auto opacity-85 truncate font-medium">${esc(layoutLabel)} • ${t.dimension === "normal" ? "Normal" : "3D"}</span>
           </div>
         </div>
 
         <div class="p-4 flex-1 flex flex-col justify-between gap-3">
           <div>
-            <p class="text-xs text-stone-300 leading-relaxed">${esc(t.description)}</p>
-            <div class="flex flex-wrap gap-1 mt-2.5">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h4 class="font-bold text-sm text-white truncate">${esc(t.name)}</h4>
+              <span class="text-[10px] text-amber-400/90 whitespace-nowrap">${esc(th.fontHeading)}</span>
+            </div>
+            <p class="text-xs text-stone-300 leading-relaxed line-clamp-2">${esc(t.description)}</p>
+            <div class="flex flex-wrap gap-1 mt-2">
               ${t.tags.map((tg) => `<span class="px-2 py-0.5 rounded-md bg-stone-800 text-[10px] text-stone-300">${esc(tg)}</span>`).join("")}
             </div>
           </div>
 
-          <div class="flex gap-2 pt-2">
+          <div class="flex gap-2 pt-1">
             <button type="button" data-tpl-preview="${t.id}" class="flex-1 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-100 text-xs font-semibold cursor-pointer">
-              👁️ Live Preview
+              👁️ Full Preview
             </button>
             <button type="button" data-tpl-select="${t.id}" class="flex-1 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold cursor-pointer">
               ✨ Select Style
             </button>
           </div>
         </div>
-      </div>`
-      )
+      </div>`;
+      })
       .join("");
 
     grid.querySelectorAll("[data-tpl-preview]").forEach((btn) =>
