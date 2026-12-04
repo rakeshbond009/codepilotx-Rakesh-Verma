@@ -136,13 +136,14 @@
       { bride: "Ira", groom: "Rohan", mono: "I & R", city: "Mumbai" },
     ];
     const pick = dummyPairs[Math.floor(Math.random() * dummyPairs.length)];
-    const targetGalCount = Math.max(1, Math.min(5, (cl.content?.gallery || []).length || 3));
-    const dummyGallery = (baseDummy.content?.gallery || []).slice(0, targetGalCount).map((g, idx) => ({
+    const targetGalCount = Math.max(4, Math.min(5, (cl.content?.gallery || []).length || 4));
+    const dummyGalleryPool = (window.VOWCRAFT_TEMPLATES[0]?.content?.gallery || baseDummy.content?.gallery || []);
+    const dummyGallery = dummyGalleryPool.slice(0, targetGalCount).map((g, idx) => ({
       ...g,
       id: "gal-d-" + (idx + 1),
       location: pick.city,
     }));
-    const targetEvCount = Math.max(1, Math.min(4, (cl.content?.events || []).length || 3));
+    const targetEvCount = Math.max(3, Math.min(4, (cl.content?.events || []).length || 3));
     const dummyEvents = (baseDummy.content?.events || []).slice(0, targetEvCount).map((ev, idx) => ({
       ...ev,
       id: "ev-d-" + (idx + 1),
@@ -168,6 +169,9 @@
         groomName: pick.groom,
         monogram: pick.mono,
         city: pick.city,
+        bridePhoto: "https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=700&q=80",
+        groomPhoto: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80",
+        couplePhoto: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80",
         brideParents: "Daughter of Mr. Arvind & Mrs. Meera Kapoor",
         groomParents: "Son of Mr. Sanjay & Mrs. Sunita Verma",
         primaryVenue: `The Grand Palace, ${pick.city}`,

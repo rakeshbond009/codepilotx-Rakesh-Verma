@@ -197,7 +197,7 @@ window.VOWCRAFT_TEMPLATES = [
       "brideParents": "Daughter of Thomas & Claire Lindqvist",
       "brideBio": "Ceramicist & minimalist designer.",
       "brideBlessing": "May your home always be peaceful and bright.",
-      "bridePhoto": "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=80",
+      "bridePhoto": "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=700&q=80",
       "groomName": "Arjun",
       "groomParents": "Son of Ravi & Maya Sen",
       "groomBio": "Architectural photographer.",
