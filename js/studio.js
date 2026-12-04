@@ -136,6 +136,19 @@
       { bride: "Ira", groom: "Rohan", mono: "I & R", city: "Mumbai" },
     ];
     const pick = dummyPairs[Math.floor(Math.random() * dummyPairs.length)];
+    const targetGalCount = Math.max(1, Math.min(5, (cl.content?.gallery || []).length || 3));
+    const dummyGallery = (baseDummy.content?.gallery || []).slice(0, targetGalCount).map((g, idx) => ({
+      ...g,
+      id: "gal-d-" + (idx + 1),
+      location: pick.city,
+    }));
+    const targetEvCount = Math.max(1, Math.min(4, (cl.content?.events || []).length || 3));
+    const dummyEvents = (baseDummy.content?.events || []).slice(0, targetEvCount).map((ev, idx) => ({
+      ...ev,
+      id: "ev-d-" + (idx + 1),
+      address: `${pick.city}, India`,
+    }));
+
     return {
       id: tplId,
       name: `${layoutName} • ${cl.theme?.fontHeading || "Custom"}`,
@@ -159,6 +172,8 @@
         groomParents: "Son of Mr. Sanjay & Mrs. Sunita Verma",
         primaryVenue: `The Grand Palace, ${pick.city}`,
         primaryAddress: `${pick.city}, India`,
+        events: dummyEvents,
+        gallery: dummyGallery,
         audioSrc: "mondamusic-indian-wedding-499177.mp3",
         audioLabel: "Royal Shehnai & Strings",
       },
