@@ -837,8 +837,11 @@
         if (isShowcaseOnly) {
           openClientRequestModal(t);
         } else {
-          // Offer choice: Create Client Project directly OR open Client Request
+          // Create Client Project directly and reset editor state cleanly
           const client = createClientFromTemplate(t);
+          state.draftClient = null;
+          state.hasUnsavedChanges = false;
+          state.activeEditorTab = "tab-theme";
           state.activeClientId = client.id;
           state.mode = "studio";
           state.studioView = "editor";
@@ -854,16 +857,23 @@
     window.VowCraftRenderer.mountPrint(tmp, project, sizeKey);
     const cardHtml = tmp.innerHTML;
     const spec = window.VowCraftRenderer.PRINT_SIZES[sizeKey] || window.VowCraftRenderer.PRINT_SIZES["5x7"];
+    const baseHref = window.location.origin + window.location.pathname.replace(/[^/]*$/, "");
     const win = window.open("", "_blank");
     if (!win) return;
     win.document.write(`<!DOCTYPE html>
-<html><head><title>${esc(project.content?.brideName)} & ${esc(project.content?.groomName)} — Print Card</title>
+<html><head><base href="${baseHref}"><title>${esc(project.content?.brideName)} & ${esc(project.content?.groomName)} — Print Cards</title>
+<script src="https://cdn.tailwindcss.com"><\/script>
 <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:wght@500;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@500;700&family=DM+Serif+Display&family=Great+Vibes&family=Italiana&family=Marcellus&family=Noto+Serif+Devanagari:wght@500;700&family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Prata&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css?v=202612041801">
 <style>
   @page { size: ${spec.cssSize}; margin: 0; }
-  html, body { margin:0; padding:0; display:flex; align-items:center; justify-content:center; min-height:100vh; background:#111; }
-  @media print { body { background:none; } }
-</style></head><body>${cardHtml}<script>setTimeout(()=>window.print(), 600);<\/script></body></html>`);
+  html, body { margin:0; padding:12px; background:#111; overflow:auto; }
+  .print-sheet { margin: 0 auto 20px auto; }
+  @media print {
+    html, body { padding:0; background:none; }
+    .print-sheet { margin: 0; box-shadow: none !important; }
+  }
+</style></head><body>${cardHtml}<script>setTimeout(()=>window.print(), 800);<\/script></body></html>`);
     win.document.close();
   }
 
@@ -926,6 +936,9 @@
             client.theme.outputFormat = previewFormat;
             client.theme.printSize = printSize;
             saveClients(client);
+            state.draftClient = null;
+            state.hasUnsavedChanges = false;
+            state.activeEditorTab = "tab-theme";
             state.activeClientId = client.id;
             state.mode = "studio";
             state.studioView = "editor";
@@ -1207,7 +1220,7 @@
               </select>
             </div>
             <div>
-              <label class="block text-[11px] text-stone-400 mb-1">Architectural Motif (10 Styles)</label>
+              <label class="block text-[11px] text-stone-400 mb-1">Architectural Motif (16 Styles)</label>
               <select data-bind="th.motif" class="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-xs text-white">
                 ${[
                   ["royal-arch", "Royal Mughal Arch"],
@@ -1220,6 +1233,12 @@
                   ["double-bevel", "Double Bevel Luxury"],
                   ["scalloped", "Scalloped Heritage"],
                   ["neon-glow", "Neon Glow Border"],
+                  ["gold-corner", "Asymmetric Gold Corners"],
+                  ["shadow-float", "Elevated Soft Shadow (No Border)"],
+                  ["gradient-border", "Gradient Foil Rim"],
+                  ["stitch-craft", "Handcrafted Dashed Stitch"],
+                  ["pill-capsule", "Ultra-Rounded Pill Capsule"],
+                  ["minimal-underline", "Clean Bottom Accent Rule"],
                 ]
                   .map(([v, l]) => `<option value="${v}" ${th.motif === v ? "selected" : ""}>${l}</option>`)
                   .join("")}

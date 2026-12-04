@@ -1597,69 +1597,46 @@
     const spec = PRINT_SIZES[sizeKey] || PRINT_SIZES["5x7"];
     const t = project.theme || {};
     const c = project.content || {};
-    const events = (c.events || []).slice(0, 4);
+    const s = project.sections || {};
 
     container.innerHTML = "";
-    const card = document.createElement("div");
-    card.id = "vowcraft-printable-card";
-    card.className = "relative overflow-hidden flex flex-col justify-between text-center shadow-2xl mx-auto";
-    card.style.width = spec.w + "px";
-    card.style.height = spec.h + "px";
-    card.style.maxWidth = "100%";
-    card.style.maxHeight = "100%";
-    card.style.aspectRatio = `${spec.w} / ${spec.h}`;
-    card.style.background = `radial-gradient(circle at 50% 20%, ${t.bgSecondary || "#28040B"}, ${t.bgPrimary || "#160206"} 75%, ${t.bgOuter || "#090002"} 100%)`;
-    card.style.color = t.textPrimary || "#FAF3E3";
-    card.style.fontFamily = `'${t.fontBody || "Plus Jakarta Sans"}', sans-serif`;
-    card.style.border = `2px solid ${t.accent || "#D4AF37"}`;
-    card.style.padding = "28px 24px";
+    const wrapper = document.createElement("div");
+    wrapper.className = "flex flex-wrap items-start justify-center gap-6 p-4 w-full";
 
-    card.innerHTML = `
-      <div style="position:absolute; inset:10px; border:1px solid ${t.accent || "#D4AF37"}66; pointer-events:none;"></div>
-      <div style="position:absolute; inset:16px; border:1px dashed ${t.accent || "#D4AF37"}40; pointer-events:none;"></div>
+    // Build a temporary InvitationInstance to reuse the exact digital screens!
+    const tmpDiv = document.createElement("div");
+    const dummy = new InvitationInstance(tmpDiv, { ...project, theme: { ...t, outputFormat: "digital" } }, { autoplay: false });
 
-      <div class="relative z-10 space-y-1">
-        ${c.sanskritInvocation ? `<p style="font-family:'Noto Serif Devanagari',serif; color:${t.accentBright || "#F4D87E"}; font-size:13px;">${esc(c.sanskritInvocation)}</p>` : ""}
-        <p style="color:${t.accent || "#D4AF37"}; font-size:10px; letter-spacing:0.28em; text-transform:uppercase; font-weight:700;">${esc(c.envelopeHeading || "Shubh Vivaah")}</p>
-        <p style="font-size:11px; opacity:0.8; max-width:88%; margin:4px auto 0;">${esc(c.tagline || "")}</p>
-      </div>
+    const pagesToPrint = [];
+    if (s.envelope !== false) pagesToPrint.push({ title: "Page 1 • Cover", html: dummy.htmlEnvelope(c, t) });
+    if (s.couple !== false) pagesToPrint.push({ title: "Page 2 • Bride & Groom", html: dummy.htmlCouple(c) });
+    if (s.countdownVenue !== false) pagesToPrint.push({ title: "Page 3 • Date & Venue", html: dummy.htmlVenueCountdown(c) });
+    if (s.events !== false) pagesToPrint.push({ title: "Page 4 • Events", html: dummy.htmlEvents(c) });
+    if (s.gallery !== false) pagesToPrint.push({ title: "Page 5 • Gallery", html: dummy.htmlGallery(c) });
+    if (s.rsvp !== false) pagesToPrint.push({ title: "Page 6 • RSVP", html: dummy.htmlRsvp(c) });
+    dummy.destroy();
 
-      <div class="relative z-10 my-auto py-3 space-y-2">
-        <div style="display:inline-block; padding:4px 14px; border:1px solid ${t.accent || "#D4AF37"}66; border-radius:999px; font-size:11px; font-weight:700; color:${t.accentBright || "#F4D87E"};">
-          ${esc(c.monogram || "")}
+    pagesToPrint.forEach((pg) => {
+      const sheet = document.createElement("div");
+      sheet.className = "inv-shell print-sheet relative overflow-hidden flex flex-col justify-between shadow-2xl flex-shrink-0";
+      dummy.applyThemeVars(sheet);
+      sheet.style.width = spec.w + "px";
+      sheet.style.height = spec.h + "px";
+      sheet.style.maxHeight = "none";
+      sheet.style.borderRadius = t.cardRadius || "16px";
+      sheet.style.padding = "18px";
+      sheet.style.pageBreakAfter = "always";
+      sheet.innerHTML = `
+        <div class="flex items-center justify-between text-[9px] uppercase tracking-widest opacity-60 pb-1 border-b" style="border-color:var(--inv-border);">
+          <span>${esc(pg.title)}</span>
+          <span>${esc(spec.label)}</span>
         </div>
-        <h1 style="font-family:'${t.fontHeading || "Cinzel"}', serif; color:${t.accentBright || "#F4D87E"}; font-size:${spec.w < 440 ? "26px" : "34px"}; font-weight:700; line-height:1.15; margin:6px 0;">
-          ${esc(c.brideName)}<br><span style="font-size:18px; opacity:0.75;">&amp;</span><br>${esc(c.groomName)}
-        </h1>
-        <p style="font-size:11px; opacity:0.85;">${esc(c.brideParents || "")}</p>
-        <p style="font-size:11px; opacity:0.85;">${esc(c.groomParents || "")}</p>
-      </div>
+        <div class="flex-1 min-h-0 overflow-hidden flex flex-col justify-center py-2">${pg.html}</div>
+      `;
+      wrapper.appendChild(sheet);
+    });
 
-      <div class="relative z-10 space-y-2.5">
-        <div style="border-top:1px solid ${t.accent || "#D4AF37"}45; border-bottom:1px solid ${t.accent || "#D4AF37"}45; padding:10px 6px;">
-          <p style="font-size:13px; font-weight:700; color:${t.accentBright || "#F4D87E"};">${esc(c.displayDate)}</p>
-          <p style="font-size:11px; opacity:0.85;">${esc(c.muhuratTime)}</p>
-          <p style="font-size:12px; font-weight:600; margin-top:4px;">${esc(c.primaryVenue)}</p>
-          <p style="font-size:10px; opacity:0.75;">${esc(c.primaryAddress || c.city || "")}</p>
-        </div>
-        ${
-          events.length && spec.h >= 600
-            ? `<div style="display:grid; grid-template-columns:repeat(${events.length > 2 ? 2 : 1}, minmax(0,1fr)); gap:6px; text-align:left; font-size:10px;">
-                ${events
-                  .map(
-                    (ev) => `<div style="padding:5px 8px; border:1px solid ${t.accent || "#D4AF37"}33; border-radius:6px;">
-                      <strong style="color:${t.accentBright || "#F4D87E"};">${esc(ev.icon || "")} ${esc(ev.title)}</strong>
-                      <div style="opacity:0.8;">${esc(ev.dateTime)}</div>
-                    </div>`
-                  )
-                  .join("")}
-              </div>`
-            : ""
-        }
-        <p style="font-size:9px; opacity:0.6; letter-spacing:0.15em; text-transform:uppercase;">Print Size: ${esc(spec.label)}</p>
-      </div>
-    `;
-    container.appendChild(card);
+    container.appendChild(wrapper);
   }
 
   global.VowCraftRenderer = {

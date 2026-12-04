@@ -189,6 +189,49 @@ html, body {
   box-shadow: 0 0 22px color-mix(in srgb, var(--inv-accent) 50%, transparent), inset 0 0 16px color-mix(in srgb, var(--inv-accent) 22%, transparent);
 }
 
+.inv-shell[data-motif="gold-corner"] .inv-ornament-frame,
+.inv-shell[data-motif="gold-corner"] .inv-card {
+  border: 2px solid var(--inv-accent);
+  border-radius: 0px 24px 0px 24px;
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--inv-accent) 35%, transparent);
+}
+
+.inv-shell[data-motif="shadow-float"] .inv-ornament-frame,
+.inv-shell[data-motif="shadow-float"] .inv-card {
+  border: none;
+  border-radius: 22px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.32);
+}
+
+.inv-shell[data-motif="gradient-border"] .inv-ornament-frame,
+.inv-shell[data-motif="gradient-border"] .inv-card {
+  border: 2px solid transparent;
+  background-image: linear-gradient(var(--inv-surface), var(--inv-surface)), linear-gradient(135deg, var(--inv-accent-bright), var(--inv-accent), var(--inv-accent-bright));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border-radius: 18px;
+}
+
+.inv-shell[data-motif="stitch-craft"] .inv-ornament-frame,
+.inv-shell[data-motif="stitch-craft"] .inv-card {
+  border: 2px dashed var(--inv-accent);
+  border-radius: 14px;
+  outline: 4px solid var(--inv-surface);
+}
+
+.inv-shell[data-motif="pill-capsule"] .inv-ornament-frame,
+.inv-shell[data-motif="pill-capsule"] .inv-card {
+  border: 1.5px solid var(--inv-border);
+  border-radius: 36px;
+}
+
+.inv-shell[data-motif="minimal-underline"] .inv-ornament-frame,
+.inv-shell[data-motif="minimal-underline"] .inv-card {
+  border: none;
+  border-bottom: 2px solid var(--inv-accent);
+  border-radius: 0px;
+}
+
 /* ==========================================================================
    CARD / LAYOUT MODES (3D vs Normal vs 3D Glass vs Ultra-Flat)
    ========================================================================== */
