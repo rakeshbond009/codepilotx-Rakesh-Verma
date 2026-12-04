@@ -630,6 +630,7 @@
               <p class="text-[11px] opacity-80">${esc(c.primaryVenue)}</p>
             </div>
           </div>
+          ${s.couple !== false ? this.htmlCouple(c) : ""}
           ${s.countdownVenue !== false ? this.htmlVenueCountdown(c) : ""}
           ${s.events !== false ? this.htmlEvents(c) : ""}
           ${s.gallery !== false ? this.htmlGallery(c) : ""}
@@ -675,6 +676,8 @@
               <p class="text-xs font-semibold">${esc(c.primaryVenue)}</p>
             </div>
           </div>
+          ${s.couple !== false ? this.htmlCouple(c) : ""}
+          ${s.gallery !== false ? this.htmlGallery(c) : ""}
           ${s.rsvp !== false ? this.htmlRsvp(c) : ""}
         `;
       } else if (layoutStyle === "carousel-deck") {
@@ -720,6 +723,7 @@
           </div>
           ${s.couple !== false ? this.htmlCouple(c) : ""}
           ${s.events !== false ? this.htmlEvents(c) : ""}
+          ${s.gallery !== false ? this.htmlGallery(c) : ""}
           ${s.rsvp !== false ? this.htmlRsvp(c) : ""}
         `;
       } else if (layoutStyle === "passport-book") {
@@ -735,6 +739,7 @@
           </div>
           ${s.events !== false ? this.htmlEvents(c) : ""}
           ${s.couple !== false ? this.htmlCouple(c) : ""}
+          ${s.gallery !== false ? this.htmlGallery(c) : ""}
           ${s.rsvp !== false ? this.htmlRsvp(c) : ""}
         `;
       } else if (layoutStyle === "filmstrip-cinema") {
