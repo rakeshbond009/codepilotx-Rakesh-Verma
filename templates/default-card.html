@@ -295,6 +295,101 @@
     .sparkle-pop {
       animation: burstScale 0.85s ease-out forwards;
     }
+
+    /* Royal Velvet Palace Welcome Curtain */
+    #royal-curtain {
+      position: absolute;
+      inset: 0;
+      z-index: 80;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.45s ease 0.85s, visibility 0.45s ease 0.85s;
+    }
+    #royal-curtain.is-opening {
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .rc-valance {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 46px;
+      z-index: 5;
+      background:
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.36) 0px, rgba(255,223,158,0.14) 14px, rgba(0,0,0,0.3) 28px),
+        linear-gradient(180deg, #1E0308, #4A0714);
+      border-bottom: 3px solid #D4AF37;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.6);
+      transition: transform 0.75s cubic-bezier(0.77,0,0.175,1) 0.2s, opacity 0.6s ease 0.3s;
+    }
+    .rc-valance::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -9px; height: 9px;
+      background-image: radial-gradient(circle at 12px 0, #D4AF37 6px, transparent 6.5px);
+      background-size: 24px 9px;
+      opacity: 0.9;
+    }
+    #royal-curtain.is-opening .rc-valance { transform: translateY(-120%); opacity: 0; }
+    .rc-panel {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 51.5%;
+      z-index: 3;
+      will-change: transform;
+      transition: transform 1.15s cubic-bezier(0.76, 0, 0.24, 1);
+      background-color: #4A0714;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(0,0,0,0.46) 0px,
+          rgba(0,0,0,0.14) 10px,
+          rgba(255,210,160,0.14) 20px,
+          rgba(255,255,255,0.03) 28px,
+          rgba(0,0,0,0.38) 40px,
+          rgba(0,0,0,0.52) 48px
+        ),
+        linear-gradient(180deg, rgba(0,0,0,0.38) 0%, transparent 18%, transparent 78%, rgba(0,0,0,0.52) 100%);
+    }
+    .rc-panel.left { left: 0; border-right: 3px solid #D4AF37; box-shadow: inset -18px 0 32px rgba(0,0,0,0.5), 6px 0 24px rgba(0,0,0,0.55); }
+    .rc-panel.right { right: 0; border-left: 3px solid #D4AF37; box-shadow: inset 18px 0 32px rgba(0,0,0,0.5), -6px 0 24px rgba(0,0,0,0.55); }
+    .rc-panel.left::after, .rc-panel.right::after {
+      content: ""; position: absolute; top: 0; bottom: 0; width: 8px;
+      border-style: double; border-color: #D4AF37; opacity: 0.78;
+    }
+    .rc-panel.left::after { right: 6px; border-width: 0 3px 0 1px; }
+    .rc-panel.right::after { left: 6px; border-width: 0 1px 0 3px; }
+    #royal-curtain.is-opening .rc-panel.left { transform: translateX(-105%) skewY(2deg) scaleX(0.72); }
+    #royal-curtain.is-opening .rc-panel.right { transform: translateX(105%) skewY(-2deg) scaleX(0.72); }
+    .rc-clasp {
+      position: relative; z-index: 6;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 20px 24px; max-width: 84%; border-radius: 24px;
+      background: rgba(24, 3, 8, 0.86);
+      border: 1.5px solid #D4AF37;
+      box-shadow: 0 18px 46px rgba(0,0,0,0.6), 0 0 28px rgba(212,175,55,0.28);
+      backdrop-filter: blur(8px);
+      transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1), opacity 0.35s ease;
+    }
+    #royal-curtain.is-opening .rc-clasp { transform: scale(1.12); opacity: 0; }
+    .rc-cta {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
+      padding: 9px 18px; border-radius: 999px;
+      background: linear-gradient(135deg, #FFDF9E, #D4AF37);
+      color: #1E0308; font-size: 11px; font-weight: 800;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      animation: rcPulse 2.1s ease-in-out infinite;
+    }
+    @keyframes rcPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 6px 20px rgba(0,0,0,0.4), 0 0 0 0 rgba(212,175,55,0.55); }
+      50% { transform: scale(1.04); box-shadow: 0 8px 26px rgba(0,0,0,0.5), 0 0 0 10px transparent; }
+    }
   </style>
 </head>
 <body>
@@ -307,6 +402,24 @@
 
   <!-- Centered 430px Mobile Phone Shell -->
   <main id="app-shell">
+
+    <!-- Royal Velvet Palace Welcome Curtain (parts on tap & starts music immediately) -->
+    <div id="royal-curtain" role="button" tabindex="0" aria-label="Tap to open velvet curtain and start music">
+      <div class="rc-valance"></div>
+      <div class="rc-panel left"></div>
+      <div class="rc-panel right"></div>
+      <div class="rc-clasp">
+        <div style="font-size:24px;line-height:1;margin-bottom:6px;">👑</div>
+        <p style="font-size:9px;letter-spacing:0.26em;text-transform:uppercase;color:#FFDF9E;margin:0 0 6px;font-weight:700;">Royal Wedding Invitation</p>
+        <h2 id="rc-couple-names" class="font-bodoni" style="font-size:24px;line-height:1.15;margin:0;color:#FAF3E3;">Ishwar &amp; Suzi</h2>
+        <div class="rc-cta">
+          <span>‹</span>
+          <span>Tap to Open Curtain</span>
+          <span>›</span>
+        </div>
+        <p style="font-size:10px;margin:8px 0 0;color:#FAF3E3;opacity:0.85;letter-spacing:0.04em;">🎵 Tap anywhere to open &amp; start music</p>
+      </div>
+    </div>
 
     <!-- Ambient Candlelight Ember Canvas -->
     <canvas id="embers-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
@@ -1644,6 +1757,37 @@
     if (d && d.audioSrc) {
       const aud = document.getElementById('bg-music');
       if (aud) { aud.src = d.audioSrc; aud.load(); }
+    }
+    const rcEl = document.getElementById('royal-curtain');
+    if (rcEl) {
+      if (window.__VOWCRAFT_NO_CURTAIN__) {
+        rcEl.remove();
+      } else {
+        if (d && (d.brideName || d.groomName)) {
+          const rcNames = document.getElementById('rc-couple-names');
+          if (rcNames) rcNames.textContent = (d.brideName || 'Ishwar') + ' & ' + (d.groomName || 'Suzi');
+        }
+        let rcOpened = false;
+        const openRc = function(ev) {
+          if (rcOpened) return;
+          rcOpened = true;
+          if (ev) ev.stopPropagation();
+          window.__vowcraftUserPaused = false;
+          const a = document.getElementById('bg-music');
+          if (a) {
+            a.muted = false;
+            a.play().then(function(){
+              if (typeof syncMusicButton === 'function') syncMusicButton(true);
+            }).catch(function(){});
+          }
+          rcEl.classList.add('is-opening');
+          setTimeout(function(){ rcEl.remove(); }, 1350);
+        };
+        rcEl.addEventListener('click', openRc);
+        rcEl.addEventListener('keydown', function(ev){
+          if (ev.key === 'Enter' || ev.key === ' ') openRc(ev);
+        });
+      }
     }
   } catch(_) {}
     const aud = document.getElementById('bg-music');

@@ -79,6 +79,7 @@
       );
 
       if (this.options.autoplay === false) {
+        html = html.replace("<head>", `<head>\n<script>window.__VOWCRAFT_NO_CURTAIN__=true;</script>`);
         html = html.replace("aud.play().catch(()=>{});", "");
       }
 
@@ -234,6 +235,10 @@
       this.shell = shell;
       this.screens = screens;
 
+      if (this.options.autoplay !== false) {
+        this.mountCurtainOverlay(shell, c, t);
+      }
+
       this.bindEvents();
       this.initParticles(particleCanvas, t.particleEffect || "embers");
       this.initCinemaAndScratch();
@@ -288,6 +293,86 @@
       window.addEventListener("pagehide", this._onPageHide);
       window.addEventListener("beforeunload", this._onPageHide);
       window.addEventListener("focus", this._onFocus);
+    }
+
+    getCurtainVariant(t) {
+      const motif = String(t.motif || "").toLowerCase();
+      const layout = String(t.layoutStyle || "").toLowerCase();
+      const particle = String(t.particleEffect || "").toLowerCase();
+      if (t.lightMode || motif.includes("botanical") || motif.includes("floral") || particle.includes("petal") || particle.includes("cherry")) {
+        return { style: "silk-organza", emblem: "🌸", label: "Silk Organza Drape", cta: "Open Silk Curtain" };
+      }
+      if (motif.includes("temple") || motif.includes("mandala") || motif.includes("jaipur") || motif.includes("heritage") || layout.includes("scroll")) {
+        return { style: "banarasi-brocade", emblem: "🪔", label: "Royal Zari Curtain", cta: "Part Royal Curtain" };
+      }
+      if (particle.includes("star") || particle.includes("firefly") || particle.includes("snow") || motif.includes("celestial")) {
+        return { style: "starry-velvet", emblem: "✨", label: "Starlit Velvet Curtain", cta: "Open Velvet Curtain" };
+      }
+      if (motif.includes("minimal") || motif.includes("editorial") || layout.includes("editorial") || layout.includes("bento") || layout.includes("split")) {
+        return { style: "linen-editorial", emblem: "❖", label: "Tailored Linen Drape", cta: "Open Invitation Curtain" };
+      }
+      if (motif.includes("deco") || motif.includes("geometric") || layout.includes("passport") || layout.includes("boarding")) {
+        return { style: "artdeco-velvet", emblem: "🏛️", label: "Grand Velvet Curtain", cta: "Open Grand Curtain" };
+      }
+      return { style: "velvet-palace", emblem: "👑", label: "Palace Velvet Curtain", cta: "Tap to Open Curtain" };
+    }
+
+    mountCurtainOverlay(shell, c, t) {
+      const variant = this.getCurtainVariant(t);
+      const isLight = Boolean(t.lightMode);
+      const mainColor = t.bgSurface || t.bgSecondary || t.bgPrimary || "#2A0610";
+      const darkColor = t.bgOuter || t.bgPrimary || "#140206";
+      const trimColor = t.accent || "#D4AF37";
+      const trimBright = t.accentBright || t.accent || "#FFDF9E";
+      const textColor = isLight ? (t.textPrimary || "#2D1E18") : (t.textPrimary || "#FAF3E3");
+      const coupleNames = `${esc(c.brideName || "Bride")} & ${esc(c.groomName || "Groom")}`;
+      const inviteLabel = esc(c.envelopeTitle || "Wedding Invitation");
+
+      const curtain = document.createElement("div");
+      curtain.className = "inv-curtain-overlay";
+      curtain.dataset.curtainStyle = variant.style;
+      curtain.setAttribute("role", "button");
+      curtain.setAttribute("tabindex", "0");
+      curtain.setAttribute("aria-label", `Tap to open curtain for ${c.brideName || ""} and ${c.groomName || ""}`);
+      curtain.style.setProperty("--curtain-main", mainColor);
+      curtain.style.setProperty("--curtain-dark", darkColor);
+      curtain.style.setProperty("--curtain-trim", trimColor);
+      curtain.style.setProperty("--curtain-trim-bright", trimBright);
+
+      curtain.innerHTML = `
+        <div class="inv-curtain-valance"></div>
+        <div class="inv-curtain-panel left"></div>
+        <div class="inv-curtain-panel right"></div>
+        <div class="inv-curtain-clasp" style="color:${textColor};">
+          <div style="font-size:24px;line-height:1;margin-bottom:6px;">${variant.emblem}</div>
+          <p style="font-size:9px;letter-spacing:0.26em;text-transform:uppercase;color:${trimBright};margin:0 0 6px;font-weight:700;">${inviteLabel}</p>
+          <h2 class="inv-heading" style="font-size:24px;line-height:1.15;margin:0;color:${textColor};">${coupleNames}</h2>
+          <div class="inv-curtain-cta">
+            <span class="inv-curtain-arrow-l">‹</span>
+            <span>${variant.cta}</span>
+            <span class="inv-curtain-arrow-r">›</span>
+          </div>
+          <p style="font-size:10px;margin:8px 0 0;opacity:0.82;letter-spacing:0.04em;">🎵 Tap anywhere to open &amp; start music</p>
+        </div>
+      `;
+
+      let opened = false;
+      const openCurtain = (e) => {
+        if (opened) return;
+        opened = true;
+        if (e) e.stopPropagation();
+        this._userPaused = false;
+        this.tryPlayAudio();
+        curtain.classList.add("is-opening");
+        setTimeout(() => curtain.remove(), 1350);
+      };
+
+      curtain.addEventListener("click", openCurtain);
+      curtain.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") openCurtain(e);
+      });
+
+      shell.appendChild(curtain);
     }
 
     renderPagedLayout(shell, layoutStyle, screens, c, t) {

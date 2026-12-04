@@ -444,3 +444,280 @@ body {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.14);
 }
+
+/* =========================================================
+   REALISTIC 3D FABRIC WELCOME CURTAIN (6 TEMPLATE VARIANTS)
+   ========================================================= */
+.inv-curtain-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.45s ease 0.85s, visibility 0.45s ease 0.85s;
+}
+
+.inv-curtain-overlay.is-opening {
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Top pelmet / valance rod */
+.inv-curtain-valance {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 46px;
+  z-index: 5;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.34) 0px,
+      rgba(255, 255, 255, 0.12) 14px,
+      rgba(0, 0, 0, 0.28) 28px
+    ),
+    linear-gradient(180deg, var(--curtain-dark), var(--curtain-main));
+  border-bottom: 3px solid var(--curtain-trim);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+  transition: transform 0.75s cubic-bezier(0.77, 0, 0.175, 1) 0.2s, opacity 0.6s ease 0.3s;
+}
+
+.inv-curtain-valance::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 9px;
+  background-image: radial-gradient(circle at 12px 0, var(--curtain-trim) 6px, transparent 6.5px);
+  background-size: 24px 9px;
+  opacity: 0.85;
+}
+
+.inv-curtain-overlay.is-opening .inv-curtain-valance {
+  transform: translateY(-120%);
+  opacity: 0;
+}
+
+/* Left & Right heavy fabric curtain panels */
+.inv-curtain-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51.5%;
+  z-index: 3;
+  will-change: transform;
+  transition: transform 1.15s cubic-bezier(0.76, 0, 0.24, 1);
+  background-color: var(--curtain-main);
+  /* Realistic vertical pleated fabric folds */
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.42) 0px,
+      rgba(0, 0, 0, 0.12) 10px,
+      rgba(255, 255, 255, 0.13) 20px,
+      rgba(255, 255, 255, 0.04) 28px,
+      rgba(0, 0, 0, 0.36) 40px,
+      rgba(0, 0, 0, 0.48) 48px
+    ),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, transparent 18%, transparent 78%, rgba(0, 0, 0, 0.48) 100%);
+}
+
+.inv-curtain-panel.left {
+  left: 0;
+  transform-origin: top left;
+  border-right: 3px solid var(--curtain-trim);
+  box-shadow: inset -18px 0 32px rgba(0, 0, 0, 0.45), 6px 0 22px rgba(0, 0, 0, 0.5);
+}
+
+.inv-curtain-panel.right {
+  right: 0;
+  transform-origin: top right;
+  border-left: 3px solid var(--curtain-trim);
+  box-shadow: inset 18px 0 32px rgba(0, 0, 0, 0.45), -6px 0 22px rgba(0, 0, 0, 0.5);
+}
+
+/* Inner decorative zari/satin hem along center seam */
+.inv-curtain-panel.left::after,
+.inv-curtain-panel.right::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  border-style: double;
+  border-color: var(--curtain-trim);
+  opacity: 0.72;
+}
+.inv-curtain-panel.left::after { right: 6px; border-width: 0 3px 0 1px; }
+.inv-curtain-panel.right::after { left: 6px; border-width: 0 1px 0 3px; }
+
+/* Parting animation when tapped */
+.inv-curtain-overlay.is-opening .inv-curtain-panel.left {
+  transform: translateX(-105%) skewY(2deg) scaleX(0.72);
+}
+.inv-curtain-overlay.is-opening .inv-curtain-panel.right {
+  transform: translateX(105%) skewY(-2deg) scaleX(0.72);
+}
+
+/* Curtain Variant 2: Sheer Silk Organza (Light/Pastel/Floral) */
+.inv-curtain-overlay[data-curtain-style="silk-organza"] .inv-curtain-panel {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.14) 0px,
+      rgba(255, 255, 255, 0.35) 14px,
+      rgba(255, 255, 255, 0.55) 22px,
+      rgba(0, 0, 0, 0.08) 34px,
+      rgba(0, 0, 0, 0.16) 44px
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, transparent 25%, rgba(0, 0, 0, 0.12) 100%);
+}
+.inv-curtain-overlay[data-curtain-style="silk-organza"] .inv-curtain-valance {
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0px, rgba(255, 255, 255, 0.45) 14px, rgba(0, 0, 0, 0.08) 28px),
+    linear-gradient(180deg, var(--curtain-main), var(--curtain-dark));
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+}
+
+/* Curtain Variant 3: Banarasi Brocade & Zari */
+.inv-curtain-overlay[data-curtain-style="banarasi-brocade"] .inv-curtain-panel {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.42) 0px,
+      rgba(255, 223, 158, 0.16) 18px,
+      rgba(0, 0, 0, 0.38) 38px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      rgba(212, 175, 55, 0.12) 0px,
+      rgba(212, 175, 55, 0.12) 2px,
+      transparent 2px,
+      transparent 14px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(212, 175, 55, 0.1) 0px,
+      rgba(212, 175, 55, 0.1) 2px,
+      transparent 2px,
+      transparent 14px
+    );
+}
+
+/* Curtain Variant 4: Starry Velvet & Champagne */
+.inv-curtain-overlay[data-curtain-style="starry-velvet"] .inv-curtain-panel {
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(255, 240, 200, 0.55) 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 42%, rgba(255, 240, 200, 0.45) 1px, transparent 1.5px),
+    radial-gradient(circle at 42% 72%, rgba(255, 240, 200, 0.5) 1.2px, transparent 1.8px),
+    radial-gradient(circle at 82% 80%, rgba(255, 240, 200, 0.4) 1px, transparent 1.5px),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.5) 0px,
+      rgba(255, 255, 255, 0.1) 20px,
+      rgba(0, 0, 0, 0.46) 44px
+    );
+  background-size: 90px 110px, 110px 130px, 85px 105px, 120px 140px, 100% 100%;
+}
+
+/* Curtain Variant 5: Minimalist Pleated Linen */
+.inv-curtain-overlay[data-curtain-style="linen-editorial"] .inv-curtain-panel {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.2) 0px,
+      rgba(255, 255, 255, 0.12) 28px,
+      rgba(0, 0, 0, 0.22) 56px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+.inv-curtain-overlay[data-curtain-style="linen-editorial"] .inv-curtain-valance {
+  height: 28px;
+}
+.inv-curtain-overlay[data-curtain-style="linen-editorial"] .inv-curtain-valance::after {
+  display: none;
+}
+
+/* Curtain Variant 6: Art Deco Velvet */
+.inv-curtain-overlay[data-curtain-style="artdeco-velvet"] .inv-curtain-valance {
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(212, 175, 55, 0.25) 0px,
+      rgba(212, 175, 55, 0.25) 3px,
+      transparent 3px,
+      transparent 12px
+    ),
+    linear-gradient(180deg, var(--curtain-dark), var(--curtain-main));
+}
+
+/* Center interactive pull-clasp & clear prompt */
+.inv-curtain-clasp {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 24px;
+  max-width: 84%;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--curtain-dark) 82%, transparent);
+  border: 1.5px solid var(--curtain-trim);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55), 0 0 28px color-mix(in srgb, var(--curtain-trim) 30%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+}
+
+.inv-curtain-overlay.is-opening .inv-curtain-clasp {
+  transform: scale(1.12);
+  opacity: 0;
+}
+
+.inv-curtain-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--curtain-trim-bright), var(--curtain-trim));
+  color: #1A0808;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  animation: curtainPulse 2.1s ease-in-out infinite;
+}
+
+.inv-curtain-arrow-l { display: inline-block; animation: slideLeftArrow 1.4s ease-in-out infinite; }
+.inv-curtain-arrow-r { display: inline-block; animation: slideRightArrow 1.4s ease-in-out infinite; }
+
+@keyframes curtainPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 0 0 color-mix(in srgb, var(--curtain-trim) 55%, transparent); }
+  50% { transform: scale(1.04); box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), 0 0 0 10px transparent; }
+}
+@keyframes slideLeftArrow {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-4px); }
+}
+@keyframes slideRightArrow {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
