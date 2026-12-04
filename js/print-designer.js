@@ -602,10 +602,14 @@
                 <input type="range" id="pd-bsize" min="9" max="15" value="${pState.bodySize}" class="w-full accent-amber-400">
               </div>
             </div>
-            <div class="flex flex-wrap gap-3 text-xs text-stone-300 pt-1">
+            <div class="flex flex-wrap items-center gap-3 text-xs text-stone-300 pt-1">
               <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="pd-filigree" ${pState.showFiligreeCorners ? "checked" : ""}> SVG Filigree Corners</label>
               <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="pd-qr" ${pState.showQrCode ? "checked" : ""}> Digital QR Code</label>
               <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="pd-show-photo" ${pState.showCouplePhoto ? "checked" : ""}> Couple Photo</label>
+              <label class="px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-[10px] font-bold cursor-pointer">
+                📷 Upload Photo
+                <input type="file" id="pd-upload-photo" accept="image/*" class="hidden">
+              </label>
               <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="pd-crop-marks" ${pState.showCropMarks ? "checked" : ""}> Crop Marks</label>
             </div>
           </div>
@@ -726,6 +730,28 @@
       document.getElementById("pd-filigree")?.addEventListener("change", (e) => { pState.showFiligreeCorners = e.target.checked; renderPreview(); });
       document.getElementById("pd-qr")?.addEventListener("change", (e) => { pState.showQrCode = e.target.checked; renderPreview(); });
       document.getElementById("pd-show-photo")?.addEventListener("change", (e) => { pState.showCouplePhoto = e.target.checked; renderPreview(); });
+      document.getElementById("pd-upload-photo")?.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, 600 / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            pState.couplePhoto = canvas.toDataURL("image/jpeg", 0.78);
+            pState.showCouplePhoto = true;
+            const cb = document.getElementById("pd-show-photo");
+            if (cb) cb.checked = true;
+            renderPreview();
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
       document.getElementById("pd-crop-marks")?.addEventListener("change", (e) => { pState.showCropMarks = e.target.checked; renderPreview(); });
 
       document.getElementById("pd-hsize")?.addEventListener("input", (e) => {
