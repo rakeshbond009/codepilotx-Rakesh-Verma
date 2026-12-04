@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VowCraft Studio — Multi-Client Wedding Invitation Builder &amp; Showcase</title>
+
+  <!-- Google Fonts for all Templates -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Italiana&family=Marcellus&family=Noto+Serif+Devanagari:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prata&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="bg-stone-950 text-stone-100 min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION BAR (Hidden in ?invite=slug Guest Mode) -->
+  <header id="app-header" class="sticky top-0 z-40 bg-stone-950/90 backdrop-blur border-b border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-300 to-amber-600 text-stone-950 flex items-center justify-center font-extrabold text-sm shadow">
+          VC
+        </div>
+        <div>
+          <h1 class="font-bold text-sm sm:text-base text-white tracking-tight">VowCraft Studio</h1>
+          <p class="text-[11px] text-stone-400">Bespoke Wedding Invitation Agency &amp; Showcase</p>
+        </div>
+      </div>
+
+      <div id="top-nav-studio-controls" class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center bg-stone-900 border border-stone-800 rounded-full p-1 gap-1">
+          <button type="button" id="nav-btn-studio" class="px-4 py-1.5 rounded-full bg-amber-400 text-stone-950 font-bold text-xs cursor-pointer">
+            💼 Client Studio
+          </button>
+          <button type="button" id="nav-btn-showcase" class="px-4 py-1.5 rounded-full text-stone-300 text-xs font-semibold cursor-pointer">
+            ✨ Template Showcase
+          </button>
+        </div>
+        <button type="button" id="btn-copy-showcase-link" class="px-3 py-1.5 rounded-full bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs font-semibold text-stone-200 cursor-pointer">
+          🔗 Copy Client Showcase Link
+        </button>
+        <button type="button" id="btn-new-client-blank" class="px-3.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold cursor-pointer">
+          + New Client
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       VIEW 1: CLIENT STUDIO & CUSTOMIZER
+       ======================================================================= -->
+  <main id="view-studio" class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+    <!-- Dashboard -->
+    <section id="studio-dashboard" class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-bold">Agency Workspace</span>
+          <h2 class="text-2xl font-bold text-white">Client Projects &amp; Orders</h2>
+        </div>
+      </div>
+
+      <div id="dash-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      <div id="dash-clients-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Split-Screen Customizer -->
+    <section id="studio-editor" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-stone-800">
+        <div class="flex items-center gap-3">
+          <button type="button" id="btn-editor-back" class="px-3 py-1.5 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs font-semibold text-stone-200 cursor-pointer">
+            ← All Clients
+          </button>
+          <div>
+            <h2 id="editor-client-title" class="text-lg font-bold text-white">Client Invitation</h2>
+            <p id="editor-client-sub" class="text-xs text-stone-400"></p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btn-editor-copy-link" class="px-3.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-xs font-semibold text-white cursor-pointer">
+            🔗 Copy Guest Link
+          </button>
+          <button type="button" id="btn-editor-export" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold cursor-pointer">
+            ⬇️ Export Standalone HTML
+          </button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: 6-Tab Full Control Panel -->
+        <div class="lg:col-span-7 bg-stone-900/90 border border-stone-800 rounded-2xl p-4 space-y-4">
+          <div id="editor-tabs" class="flex gap-1.5 overflow-x-auto pb-2 thin-scroll"></div>
+          <div id="editor-panel-body"></div>
+        </div>
+
+        <!-- Right: Live Interactive Mobile Phone Preview -->
+        <div class="lg:col-span-5 flex flex-col items-center sticky top-20">
+          <p class="text-[11px] uppercase tracking-widest text-stone-400 font-semibold mb-2">Live Interactive Client Preview</p>
+          <div id="editor-live-preview" class="w-full flex justify-center h-[740px]"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       VIEW 2: CLIENT-FACING TEMPLATE SHOWCASE
+       ======================================================================= -->
+  <main id="view-showcase" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <button type="button" id="btn-showcase-back" class="px-3.5 py-1.5 rounded-full bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs font-semibold text-stone-200 cursor-pointer">
+        ← Back to Client Studio
+      </button>
+    </div>
+
+    <div class="text-center max-w-2xl mx-auto space-y-2">
+      <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-[11px] uppercase tracking-[0.2em] text-amber-300 font-bold">
+        Curated Design Collection
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-white">Choose Your Signature Wedding Invitation</h2>
+      <p class="text-xs sm:text-sm text-stone-400">
+        Explore 3D interactive, normal classic, royal, minimalist, and floral styles. Preview any invitation live, then select it to customize.
+      </p>
+    </div>
+
+    <div class="bg-stone-900/70 border border-stone-800 rounded-2xl p-3.5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="showcase-categories" class="flex flex-wrap gap-1.5"></div>
+        <input id="showcase-search" type="search" placeholder="Search styles (e.g. Royal, Sage, Goa)..." class="w-full sm:w-64 px-3.5 py-2 rounded-full bg-stone-950 border border-stone-700 text-xs text-white focus:outline-none focus:border-amber-400">
+      </div>
+      <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-stone-800/80">
+        <div class="flex items-center gap-1.5">
+          <span class="text-[11px] text-stone-400 font-semibold">Mode:</span>
+          <div id="showcase-dimensions" class="flex flex-wrap gap-1"></div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-[11px] text-stone-400 font-semibold">Color:</span>
+          <div id="showcase-colors" class="flex flex-wrap gap-1"></div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-[11px] text-stone-400 font-semibold">Price:</span>
+          <div id="showcase-prices" class="flex flex-wrap gap-1"></div>
+        </div>
+        <div class="ml-auto">
+          <select id="showcase-sort" class="px-3 py-1.5 rounded-full bg-stone-950 border border-stone-700 text-[11px] text-stone-200 focus:outline-none focus:border-amber-400">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="showcase-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </main>
+
+  <!-- =======================================================================
+       VIEW 3: PURE GUEST INVITATION MODE (?invite=<slug>)
+       ======================================================================= -->
+  <main id="view-guest" class="hidden fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4">
+    <div id="guest-mount" class="w-full h-full flex items-center justify-center"></div>
+  </main>
+
+  <!-- =======================================================================
+       MODAL: LIVE TEMPLATE PREVIEW
+       ======================================================================= -->
+  <div id="modal-template-preview" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg flex flex-col items-center gap-3">
+      <div class="w-full flex items-center justify-between gap-2 bg-stone-900 border border-stone-700 rounded-2xl px-4 py-2.5">
+        <span id="modal-preview-title" class="text-xs font-bold text-white truncate">Preview</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="modal-preview-select-btn" class="px-3.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold cursor-pointer">
+            ✨ Select This Style
+          </button>
+          <button type="button" id="btn-close-preview-modal" class="px-3 py-1.5 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-semibold cursor-pointer">
+            ✕ Close
+          </button>
+        </div>
+      </div>
+      <div id="modal-preview-mount" class="w-full flex justify-center h-[78vh] max-h-[780px]"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL: CLIENT STYLE REQUEST (Showcase ?showcase=1)
+       ======================================================================= -->
+  <div id="modal-client-request" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-stone-900 border border-stone-700 rounded-2xl p-5 space-y-4 shadow-2xl">
+      <div>
+        <span class="text-[10px] uppercase tracking-widest text-amber-400 font-bold">Template Selected</span>
+        <h3 class="text-lg font-bold text-white mt-0.5">Request “<span id="req-template-name"></span>”</h3>
+        <p class="text-xs text-stone-400 mt-1">Share your wedding details and we will customize this exact style for you.</p>
+      </div>
+      <form id="client-request-form" class="space-y-3">
+        <input type="text" name="clientName" required placeholder="Your Name" class="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-xs text-white">
+        <input type="tel" name="phone" required placeholder="WhatsApp / Phone Number" class="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-xs text-white">
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" name="brideName" required placeholder="Bride Name" class="px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-xs text-white">
+          <input type="text" name="groomName" required placeholder="Groom Name" class="px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-xs text-white">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] text-stone-400 mb-1">Wedding Date</label>
+            <input type="date" name="weddingDate" required class="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-xs text-white">
+          </div>
+          <div>
+            <label class="block text-[10px] text-stone-400 mb-1">City / Venue</label>
+            <input type="text" name="city" placeholder="City / Venue" class="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-xs text-white">
+          </div>
+        </div>
+        <textarea name="notes" rows="2" placeholder="Any custom color, music, or event requests..." class="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-xs text-white"></textarea>
+        <div class="flex gap-2 pt-1">
+          <button type="button" id="btn-cancel-request" class="flex-1 py-2.5 rounded-xl bg-stone-800 text-stone-200 text-xs font-semibold cursor-pointer">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amber-400 text-stone-950 text-xs font-bold cursor-pointer">Submit Selection</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="app-toast" class="hidden opacity-0 fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-amber-400 text-stone-950 text-xs font-bold shadow-xl transition-opacity duration-300"></div>
+
+  <!-- App Scripts -->
+  <script src="js/templates.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/exporter.js"></script>
+  <script src="js/studio.js"></script>
+</body>
+</html>

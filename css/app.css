@@ -1,0 +1,324 @@
+/* ==========================================================================
+   VOWCRAFT STUDIO — Universal Theme Engine & App Styles
+   ========================================================================== */
+
+:root {
+  --inv-bg: #160206;
+  --inv-surface: #28040B;
+  --inv-outer: #090002;
+  --inv-accent: #D4AF37;
+  --inv-accent-bright: #F4D87E;
+  --inv-text: #FAF3E3;
+  --inv-muted: rgba(250, 243, 227, 0.78);
+  --inv-btn-text: #160206;
+  --inv-font-heading: 'Cinzel', serif;
+  --inv-font-body: 'Plus Jakarta Sans', sans-serif;
+  --inv-radius: 20px;
+  --inv-border: rgba(212, 175, 55, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Thin custom scrollbars */
+.thin-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.35);
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   INVITATION PHONE SHELL & THEME ENGINE
+   ========================================================================== */
+
+.inv-shell {
+  width: 100%;
+  max-width: 430px;
+  height: 100%;
+  max-height: 860px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 50% 18%, var(--inv-surface) 0%, var(--inv-bg) 70%, var(--inv-outer) 100%);
+  color: var(--inv-text);
+  font-family: var(--inv-font-body);
+  border: 1.5px solid var(--inv-border);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+}
+
+@media (min-width: 640px) {
+  .inv-shell {
+    border-radius: 34px;
+    height: min(860px, 92vh);
+  }
+}
+
+.inv-heading {
+  font-family: var(--inv-font-heading);
+}
+
+.inv-foil {
+  background: linear-gradient(135deg, var(--inv-accent) 0%, var(--inv-accent-bright) 45%, var(--inv-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.inv-card {
+  background: color-mix(in srgb, var(--inv-surface) 82%, transparent);
+  border: 1px solid var(--inv-border);
+  border-radius: var(--inv-radius);
+  backdrop-filter: blur(8px);
+}
+
+.inv-btn-primary {
+  background: linear-gradient(135deg, var(--inv-accent) 0%, var(--inv-accent-bright) 55%, var(--inv-accent) 100%);
+  color: var(--inv-btn-text);
+  font-weight: 800;
+  border-radius: 999px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--inv-accent) 30%, transparent);
+}
+.inv-btn-primary:active {
+  transform: scale(0.96);
+}
+
+.inv-btn-outline {
+  background: color-mix(in srgb, var(--inv-accent) 12%, transparent);
+  border: 1px solid var(--inv-border);
+  color: var(--inv-text);
+  border-radius: 999px;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+.inv-btn-outline:hover {
+  background: color-mix(in srgb, var(--inv-accent) 22%, transparent);
+}
+
+/* ==========================================================================
+   MOTIF STYLES (Changes architectural feel per client/template)
+   ========================================================================== */
+
+.inv-shell[data-motif="royal-arch"] .inv-ornament-frame,
+.inv-shell[data-motif="royal-arch"] .inv-card {
+  border: 1.5px solid var(--inv-border);
+  border-radius: 28px 28px 14px 14px;
+  box-shadow: inset 0 0 24px color-mix(in srgb, var(--inv-accent) 12%, transparent);
+}
+.inv-shell[data-motif="royal-arch"] .inv-ornament-frame {
+  border-radius: 140px 140px 18px 18px;
+}
+
+.inv-shell[data-motif="minimal-hairline"] .inv-ornament-frame,
+.inv-shell[data-motif="minimal-hairline"] .inv-card {
+  border: 1px solid var(--inv-border);
+  border-radius: 2px;
+}
+
+.inv-shell[data-motif="botanical"] .inv-ornament-frame,
+.inv-shell[data-motif="botanical"] .inv-card {
+  border: 1.5px dashed color-mix(in srgb, var(--inv-accent) 65%, transparent);
+  border-radius: 26px;
+}
+
+.inv-shell[data-motif="art-deco"] .inv-ornament-frame,
+.inv-shell[data-motif="art-deco"] .inv-card {
+  border: 2px solid var(--inv-accent);
+  border-radius: 0px;
+  box-shadow: 0 0 0 3px var(--inv-bg), 0 0 0 4px var(--inv-border);
+}
+
+.inv-shell[data-motif="temple-gold"] .inv-ornament-frame,
+.inv-shell[data-motif="temple-gold"] .inv-card {
+  border: 2px solid var(--inv-accent);
+  border-radius: 22px 22px 6px 6px;
+  box-shadow: inset 0 0 26px color-mix(in srgb, var(--inv-accent) 18%, transparent);
+}
+
+.inv-shell[data-motif="editorial"] .inv-ornament-frame,
+.inv-shell[data-motif="editorial"] .inv-card {
+  border-top: 2px solid var(--inv-accent);
+  border-bottom: 2px solid var(--inv-accent);
+  border-left: none;
+  border-right: none;
+  border-radius: 0px;
+}
+
+.inv-shell[data-motif="glass"] .inv-ornament-frame,
+.inv-shell[data-motif="glass"] .inv-card {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 26px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
+}
+
+.inv-shell[data-motif="double-bevel"] .inv-ornament-frame,
+.inv-shell[data-motif="double-bevel"] .inv-card {
+  border: 4px double var(--inv-accent);
+  border-radius: 14px;
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--inv-accent) 16%, transparent);
+}
+
+.inv-shell[data-motif="scalloped"] .inv-ornament-frame,
+.inv-shell[data-motif="scalloped"] .inv-card {
+  border: 2.5px dotted var(--inv-accent);
+  border-radius: 32px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--inv-accent) 12%, transparent);
+}
+
+.inv-shell[data-motif="neon-glow"] .inv-ornament-frame,
+.inv-shell[data-motif="neon-glow"] .inv-card {
+  border: 1.5px solid var(--inv-accent-bright);
+  border-radius: 18px;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--inv-accent) 50%, transparent), inset 0 0 16px color-mix(in srgb, var(--inv-accent) 22%, transparent);
+}
+
+/* ==========================================================================
+   CARD / LAYOUT MODES (3D vs Normal vs 3D Glass vs Ultra-Flat)
+   ========================================================================== */
+
+.inv-shell[data-mode="3d"] .inv-card {
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45), 0 4px 0 color-mix(in srgb, var(--inv-accent) 65%, transparent), 0 1px 0 rgba(255, 255, 255, 0.18) inset;
+  transform: perspective(900px) rotateX(1.5deg);
+}
+.inv-shell[data-mode="3d"] .inv-btn-primary {
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--inv-accent) 60%, #000), 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+.inv-shell[data-mode="3d-glass"] .inv-card {
+  background: color-mix(in srgb, var(--inv-surface) 38%, transparent) !important;
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+.inv-shell[data-mode="normal"] .inv-card {
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  background: var(--inv-surface) !important;
+  transform: none !important;
+}
+.inv-shell[data-mode="normal"] .inv-btn-primary {
+  box-shadow: none !important;
+}
+.inv-shell[data-mode="normal"] .wax-seal-pulse {
+  animation: none !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18) !important;
+}
+
+.inv-shell[data-mode="minimal-flat"] .inv-card {
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  background: transparent !important;
+  border: 1px solid var(--inv-border) !important;
+  border-radius: 4px !important;
+  transform: none !important;
+}
+.inv-shell[data-mode="minimal-flat"] .inv-btn-primary {
+  box-shadow: none !important;
+}
+.inv-shell[data-mode="minimal-flat"] .wax-seal-pulse {
+  animation: none !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   SCREENS & TRANSITIONS
+   ========================================================================== */
+
+.inv-screen {
+  position: absolute;
+  inset: 0;
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px) scale(0.985);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-y: auto;
+}
+
+.inv-screen.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+/* Wax Seal / Envelope Pulse */
+@keyframes sealPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--inv-accent) 55%, transparent); }
+  50% { transform: scale(1.04); box-shadow: 0 0 0 14px color-mix(in srgb, var(--inv-accent) 0%, transparent); }
+}
+
+.wax-seal-pulse {
+  animation: sealPulse 2.4s infinite ease-in-out;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+.float-slow {
+  animation: floatSlow 3.4s ease-in-out infinite;
+}
+
+/* 3D Flip Card for Bride & Groom */
+.flip-card {
+  perspective: 1000px;
+  cursor: pointer;
+}
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Scratch Canvas */
+.scratch-container {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+
+/* Light theme adjustments */
+.inv-shell[data-light="true"] .inv-glass-pill {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+.inv-shell[data-light="false"] .inv-glass-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+}
