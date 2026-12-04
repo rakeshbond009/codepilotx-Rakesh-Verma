@@ -7,6 +7,48 @@
   const STORAGE_KEY_SETTINGS = "vowcraft_studio_settings_v1";
   const STORAGE_KEY_PIN = "vowcraft_studio_pin_v1";
   const SESSION_UNLOCK_KEY = "vowcraft_studio_unlocked";
+  const IDB_NAME = "codepilotx_studio_db";
+  const IDB_STORE = "kv";
+
+  function idbOpen() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(new Error("No IndexedDB"));
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains(IDB_STORE)) {
+          req.result.createObjectStore(IDB_STORE);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function idbGet(key) {
+    try {
+      const db = await idbOpen();
+      return await new Promise((resolve) => {
+        const tx = db.transaction(IDB_STORE, "readonly");
+        const req = tx.objectStore(IDB_STORE).get(key);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      });
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function idbSet(key, val) {
+    try {
+      const db = await idbOpen();
+      await new Promise((resolve) => {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(val, key);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    } catch (_) {}
+  }
 
   const state = {
     mode: "studio", // "studio" | "showcase" | "guest"
@@ -80,33 +122,34 @@
     });
   }
 
-  function loadData() {
+  async function loadData() {
     try {
       const savedSettings = localStorage.getItem(STORAGE_KEY_SETTINGS);
       if (savedSettings) state.settings = { ...state.settings, ...JSON.parse(savedSettings) };
     } catch {}
 
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY_CLIENTS);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          // Ensure Ishwar & Suzi (Sakshi) always uses the exact Default template
-          parsed.forEach((cl) => {
-            if (cl.id === "client-ishwar-suzi" || cl.slug === "ishwar-and-suzi") {
-              cl.templateId = "default";
-              cl.theme = cl.theme || {};
-              cl.theme.layoutStyle = "original-default";
-              if (cl.content && (!cl.content.audioSrc || cl.content.audioSrc.includes("_4.mp3"))) {
-                cl.content.audioSrc = "mondamusic-indian-wedding-499177.mp3";
-              }
-            }
-          });
-          state.clients = parsed;
-          return;
+    let parsed = await idbGet(STORAGE_KEY_CLIENTS);
+    if (!Array.isArray(parsed) || parsed.length === 0) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_CLIENTS);
+        if (raw) parsed = JSON.parse(raw);
+      } catch {}
+    }
+
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      parsed.forEach((cl) => {
+        if (cl.id === "client-ishwar-suzi" || cl.slug === "ishwar-and-suzi") {
+          cl.templateId = "default";
+          cl.theme = cl.theme || {};
+          cl.theme.layoutStyle = "original-default";
+          if (cl.content && (!cl.content.audioSrc || cl.content.audioSrc.includes("_4.mp3"))) {
+            cl.content.audioSrc = "mondamusic-indian-wedding-499177.mp3";
+          }
         }
-      }
-    } catch {}
+      });
+      state.clients = parsed;
+      return;
+    }
 
     // Seed with the original Royal Maharani client (Ishwar & Suzi) + 1 sample client
     const t1 = deepClone(window.VOWCRAFT_TEMPLATES[0]);
@@ -155,11 +198,10 @@
   }
 
   function saveClients() {
+    idbSet(STORAGE_KEY_CLIENTS, state.clients);
     try {
       localStorage.setItem(STORAGE_KEY_CLIENTS, JSON.stringify(state.clients));
-    } catch (err) {
-      showToast("Browser storage limit reached—export client HTML/JSON to save large media!");
-    }
+    } catch (_) {}
   }
 
   function saveSettings() {
@@ -225,7 +267,7 @@
   // ROUTING & INITIALIZATION
   // =========================================================================
   async function init() {
-    loadData();
+    await loadData();
     const params = new URLSearchParams(window.location.search);
     const inviteSlug = params.get("invite");
     const isShowcaseOnly = params.get("showcase") === "1";
@@ -1319,18 +1361,15 @@
             ${field("Primary Venue Address", "primaryAddress", c.primaryAddress)}
             ${field("Scratch Card Subtitle", "scratchSubtitle", c.scratchSubtitle)}
             ${field("Scratch Card Mantra / Quote", "scratchMantra", c.scratchMantra)}
-            <div class="bg-stone-950 border border-stone-800 rounded-xl p-2.5 space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <p class="text-[11px] text-stone-400">Background Music (Auto-plays on open)</p>
-                  <p class="text-[11px] font-semibold text-stone-200 truncate">${esc(c.audioLabel || c.audioSrc || "Default Music")}</p>
-                </div>
-                <label class="px-3 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-[11px] font-bold cursor-pointer whitespace-nowrap">
-                  🎵 Upload MP3
-                  <input type="file" id="upload-audio-file" accept="audio/*" class="hidden">
-                </label>
+            <div class="bg-stone-950 border border-stone-800 rounded-xl p-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-[11px] text-stone-400">Background Music (Auto-plays on open)</p>
+                <p class="text-[11px] font-semibold text-stone-200 truncate">${esc(c.audioLabel || c.audioSrc || "Default Music")}</p>
               </div>
-              <audio id="ed-audio-preview" controls src="${esc(c.audioSrc)}" class="w-full h-8"></audio>
+              <label class="px-3 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-[11px] font-bold cursor-pointer whitespace-nowrap">
+                🎵 Upload MP3
+                <input type="file" id="upload-audio-file" accept="audio/*" class="hidden">
+              </label>
             </div>
             ${field("Custom Intro Video URL (optional MP4)", "videoUrl", c.videoUrl)}
           </div>
@@ -1368,9 +1407,7 @@
             cl.content.audioLabel = file.name;
           }, true);
           renderEditorPanel(getActiveClient());
-          const aud = document.getElementById("ed-audio-preview");
-          if (aud) aud.play().catch(() => {});
-          showToast("Music updated & playing live!");
+          showToast("Music updated & saved!");
         } catch (_) {
           showToast("Could not load audio file.");
         }
