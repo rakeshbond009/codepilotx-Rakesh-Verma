@@ -1448,9 +1448,22 @@
         const file = e.target.files?.[0];
         if (!file) return;
         const dataUrl = await compressImageFile(file);
-        updateClientAndPreview((cl) => (cl.content.couplePhoto = dataUrl));
+        updateClientAndPreview((cl) => {
+          cl.content.couplePhoto = dataUrl;
+          cl.content.gallery = cl.content.gallery || [];
+          const existingIdx = cl.content.gallery.findIndex((g) => g.id === "gal-couple-together");
+          const entry = {
+            id: "gal-couple-together",
+            url: dataUrl,
+            caption: `${cl.content.brideName || "Bride"} & ${cl.content.groomName || "Groom"}`,
+            location: cl.content.city || "Together Forever",
+            likes: 99,
+          };
+          if (existingIdx !== -1) cl.content.gallery[existingIdx] = entry;
+          else cl.content.gallery.unshift(entry);
+        });
         renderEditorPanel(getActiveClient());
-        showToast("Couple photo (together) uploaded!");
+        showToast("Couple photo uploaded & added to Gallery!");
       });
 
       document.getElementById("upload-bride-photo")?.addEventListener("change", async (e) => {
