@@ -1147,12 +1147,51 @@
     tabBar.querySelectorAll("[data-ed-tab]").forEach((btn) =>
       btn.addEventListener("click", () => {
         state.activeEditorTab = btn.dataset.edTab;
+        const tabToScreen = {
+          "tab-client": "envelope",
+          "tab-theme": "envelope",
+          "tab-couple": "couple",
+          "tab-date": "venue",
+          "tab-events": "events",
+          "tab-rsvp": "rsvp",
+        };
+        const targetId = tabToScreen[state.activeEditorTab];
+        if (targetId && state.previewRenderer && Array.isArray(state.previewRenderer.screens)) {
+          const idx = state.previewRenderer.screens.findIndex((s) => s.id === targetId);
+          if (idx !== -1) state.previewRenderer.currentStep = idx;
+        }
         renderEditor();
       })
     );
 
     renderEditorPanel(client);
     mountLivePreview(client);
+  }
+
+  function renderPreviewQuickNav() {
+    const nav = document.getElementById("editor-preview-quick-nav");
+    if (!nav) return;
+    const screens = state.previewRenderer?.screens;
+    if (!Array.isArray(screens) || !screens.length || state.previewRenderer.project?.theme?.layoutStyle === "original-default") {
+      nav.innerHTML = "";
+      return;
+    }
+    const cur = state.previewRenderer.currentStep || 0;
+    nav.innerHTML = screens
+      .map(
+        (sc, idx) => `
+      <button type="button" data-pnav="${idx}" class="px-2 py-0.5 rounded-full text-[10px] font-semibold cursor-pointer transition ${
+          idx === cur ? "bg-amber-400 text-stone-950 font-bold" : "bg-stone-800 text-stone-300 hover:bg-stone-700"
+        }">${idx + 1}. ${esc(sc.label)}</button>`
+      )
+      .join("");
+    nav.querySelectorAll("[data-pnav]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const idx = Number(b.dataset.pnav);
+        state.previewRenderer?.goTo(idx);
+        renderPreviewQuickNav();
+      })
+    );
   }
 
   function mountLivePreview(client, forceAutoplay = false) {
@@ -1162,7 +1201,9 @@
     state.previewRenderer = window.VowCraftRenderer.mount(mount, client, {
       initialStep: currentStep,
       autoplay: forceAutoplay,
+      onStepChange: () => renderPreviewQuickNav(),
     });
+    renderPreviewQuickNav();
   }
 
   function updateClientAndPreview(mutator, forceAutoplay = false) {
