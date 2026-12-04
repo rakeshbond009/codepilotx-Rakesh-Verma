@@ -616,57 +616,59 @@
         const bal = Math.max(0, Number(info.price || 0) - Number(info.advancePaid || 0));
         const badgeCls = statusBadge[info.status] || statusBadge.Drafting;
         return `
-        <div class="bg-stone-900/90 border border-stone-800 hover:border-amber-500/40 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
-          <div>
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0">
+        <div class="bg-stone-900/90 border border-stone-800 hover:border-amber-500/40 rounded-2xl p-4 flex flex-col justify-between gap-3 transition min-w-0 w-full overflow-hidden">
+          <div class="min-w-0">
+            <div class="flex items-start justify-between gap-2 min-w-0">
+              <div class="flex items-center gap-2.5 min-w-0 flex-1">
                 <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-xs border flex-shrink-0"
                      style="background:${esc(c.theme?.bgPrimary)}; color:${esc(c.theme?.accent)}; border-color:${esc(c.theme?.accent)};">
                   ${esc(c.content?.monogram || "W")}
                 </div>
-                <div class="min-w-0">
+                <div class="min-w-0 flex-1">
                   <h3 class="font-bold text-white text-sm truncate">${esc(c.content?.brideName)} &amp; ${esc(c.content?.groomName)}</h3>
                   <p class="text-xs text-stone-400 truncate">Client: ${esc(info.clientName)} ${info.phone ? "• " + esc(info.phone) : ""}</p>
                 </div>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${badgeCls} whitespace-nowrap">${esc(info.status)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${badgeCls} whitespace-nowrap flex-shrink-0">${esc(info.status)}</span>
             </div>
 
             <div class="mt-3 pt-3 border-t border-stone-800/80 grid grid-cols-3 gap-2 text-xs">
-              <div>
+              <div class="min-w-0">
                 <p class="text-[10px] text-stone-500">Package</p>
                 <p class="font-semibold text-stone-200 truncate">${esc(info.packageTier)}</p>
               </div>
-              <div>
+              <div class="min-w-0">
                 <p class="text-[10px] text-stone-500">Price</p>
-                <p class="font-semibold text-stone-200">${esc(info.currency || "₹")}${Number(info.price || 0).toLocaleString()}</p>
+                <p class="font-semibold text-stone-200 truncate">${esc(info.currency || "₹")}${Number(info.price || 0).toLocaleString()}</p>
               </div>
-              <div>
+              <div class="min-w-0">
                 <p class="text-[10px] text-stone-500">Balance</p>
-                <p class="font-semibold ${bal > 0 ? "text-amber-400" : "text-emerald-400"}">${bal > 0 ? (info.currency || "₹") + bal.toLocaleString() : "Paid ✓"}</p>
+                <p class="font-semibold truncate ${bal > 0 ? "text-amber-400" : "text-emerald-400"}">${bal > 0 ? (info.currency || "₹") + bal.toLocaleString() : "Paid ✓"}</p>
               </div>
             </div>
           </div>
 
-          <div class="flex flex-wrap gap-1.5 pt-2">
-            <button type="button" data-edit-client="${c.id}" class="flex-1 px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs cursor-pointer">
+          <div class="flex flex-col sm:flex-row sm:flex-wrap gap-1.5 pt-2">
+            <button type="button" data-edit-client="${c.id}" class="w-full sm:w-auto sm:flex-1 px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs cursor-pointer">
               ✏️ Customize Style &amp; Content
             </button>
-            <button type="button" data-preview-client="${c.id}" title="Preview" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-semibold cursor-pointer">
-              👁️
-            </button>
-            <button type="button" data-link-client="${c.id}" title="Copy Guest Invite Link" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-semibold cursor-pointer">
-              🔗
-            </button>
-            <button type="button" data-export-client="${c.id}" title="Export Standalone HTML" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-semibold cursor-pointer">
-              ⬇️
-            </button>
-            <button type="button" data-dup-client="${c.id}" title="Duplicate" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-semibold cursor-pointer">
-              📄
-            </button>
-            <button type="button" data-del-client="${c.id}" title="Delete" class="px-3 py-2 rounded-xl bg-red-950/60 hover:bg-red-900/70 text-red-300 text-xs font-semibold cursor-pointer">
-              🗑️
-            </button>
+            <div class="grid grid-cols-5 sm:flex gap-1.5">
+              <button type="button" data-preview-client="${c.id}" title="Preview" class="px-2.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-semibold cursor-pointer flex items-center justify-center">
+                👁️
+              </button>
+              <button type="button" data-link-client="${c.id}" title="Copy Guest Invite Link" class="px-2.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-semibold cursor-pointer flex items-center justify-center">
+                🔗
+              </button>
+              <button type="button" data-export-client="${c.id}" title="Export Standalone HTML" class="px-2.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-semibold cursor-pointer flex items-center justify-center">
+                ⬇️
+              </button>
+              <button type="button" data-dup-client="${c.id}" title="Duplicate" class="px-2.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-semibold cursor-pointer flex items-center justify-center">
+                📄
+              </button>
+              <button type="button" data-del-client="${c.id}" title="Delete" class="px-2.5 py-2 rounded-xl bg-red-950/60 hover:bg-red-900/70 text-red-300 text-xs font-semibold cursor-pointer flex items-center justify-center">
+                🗑️
+              </button>
+            </div>
           </div>
         </div>`;
       })
