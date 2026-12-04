@@ -1136,6 +1136,9 @@
           const existing = JSON.parse(localStorage.getItem(key) || "[]");
           existing.unshift(entry);
           localStorage.setItem(key, JSON.stringify(existing));
+          if (global.CodepilotxCloud) {
+            global.CodepilotxCloud.saveRsvp(this.project.id || "default", entry);
+          }
 
           const status = shell.querySelector('[data-role="rsvp-status"]');
           if (status) {

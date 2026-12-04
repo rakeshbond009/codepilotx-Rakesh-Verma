@@ -128,7 +128,16 @@
       if (savedSettings) state.settings = { ...state.settings, ...JSON.parse(savedSettings) };
     } catch {}
 
-    let parsed = await idbGet(STORAGE_KEY_CLIENTS);
+    let parsed = null;
+    if (window.CodepilotxCloud && window.CodepilotxCloud.isReady()) {
+      const cloudList = await window.CodepilotxCloud.loadAllClients();
+      if (Array.isArray(cloudList) && cloudList.length > 0) {
+        parsed = cloudList;
+      }
+    }
+    if (!Array.isArray(parsed) || parsed.length === 0) {
+      parsed = await idbGet(STORAGE_KEY_CLIENTS);
+    }
     if (!Array.isArray(parsed) || parsed.length === 0) {
       try {
         const raw = localStorage.getItem(STORAGE_KEY_CLIENTS);
@@ -197,11 +206,25 @@
     saveClients();
   }
 
-  function saveClients() {
+  let cloudSaveTimer = null;
+  function saveClients(targetClient) {
     idbSet(STORAGE_KEY_CLIENTS, state.clients);
     try {
       localStorage.setItem(STORAGE_KEY_CLIENTS, JSON.stringify(state.clients));
     } catch (_) {}
+
+    if (window.CodepilotxCloud && window.CodepilotxCloud.isReady()) {
+      const toSync = targetClient || getActiveClient();
+      if (toSync) {
+        clearTimeout(cloudSaveTimer);
+        const badge = document.getElementById("cloud-sync-badge");
+        if (badge) badge.textContent = "☁️ Syncing...";
+        cloudSaveTimer = setTimeout(async () => {
+          const ok = await window.CodepilotxCloud.saveClient(toSync);
+          if (badge) badge.textContent = ok ? "☁️ Cloud Synced" : "☁️ Local Only";
+        }, 450);
+      }
+    }
   }
 
   function saveSettings() {
@@ -250,7 +273,7 @@
       },
     };
     state.clients.unshift(newClient);
-    saveClients();
+    saveClients(newClient);
     return newClient;
   }
 
@@ -274,9 +297,14 @@
 
     if (inviteSlug) {
       let client = null;
-      const savedClients = await idbGet(STORAGE_KEY_CLIENTS);
-      if (Array.isArray(savedClients)) {
-        client = savedClients.find((c) => c.slug === inviteSlug);
+      if (window.CodepilotxCloud && window.CodepilotxCloud.isReady()) {
+        client = await window.CodepilotxCloud.loadClient(inviteSlug);
+      }
+      if (!client) {
+        const savedClients = await idbGet(STORAGE_KEY_CLIENTS);
+        if (Array.isArray(savedClients)) {
+          client = savedClients.find((c) => c.slug === inviteSlug);
+        }
       }
       if (!client) {
         try {
@@ -596,8 +624,12 @@
     grid.querySelectorAll("[data-del-client]").forEach((btn) =>
       btn.addEventListener("click", () => {
         if (!confirm("Delete this client project?")) return;
+        const target = state.clients.find((x) => x.id === btn.dataset.delClient);
         state.clients = state.clients.filter((x) => x.id !== btn.dataset.delClient);
         saveClients();
+        if (target && window.CodepilotxCloud) {
+          window.CodepilotxCloud.deleteClient(target.slug);
+        }
         renderDashboard();
         showToast("Client project deleted.");
       })
@@ -967,7 +999,7 @@
     const client = getActiveClient();
     if (!client) return;
     mutator(client);
-    saveClients();
+    saveClients(client);
     mountLivePreview(client, forceAutoplay);
     document.getElementById("editor-client-title").textContent =
       `${client.content?.brideName || "Bride"} & ${client.content?.groomName || "Groom"}`;
