@@ -48,6 +48,7 @@
       const iframe = document.createElement("iframe");
       iframe.className = "w-full h-full border-0 rounded-3xl shadow-2xl";
       iframe.style.maxWidth = "430px";
+      iframe.style.height = "min(82vh, 840px)";
       iframe.style.maxHeight = "860px";
       iframe.setAttribute("allow", "autoplay");
       this.container.appendChild(iframe);
@@ -1608,12 +1609,69 @@
     const dummy = new InvitationInstance(tmpDiv, { ...project, theme: { ...t, outputFormat: "digital", interactionMode: "normal" } }, { autoplay: false });
 
     const pagesToPrint = [];
-    if (s.envelope !== false) pagesToPrint.push({ title: "Page 1 • Cover", center: true, html: dummy.htmlEnvelope(c, t) });
+    if (s.envelope !== false) {
+      pagesToPrint.push({
+        title: "Page 1 • Cover",
+        center: true,
+        html: `
+          <div class="inv-ornament-frame p-6 text-center space-y-4" style="background:color-mix(in srgb, var(--inv-surface) 80%, transparent);">
+            ${c.sanskritInvocation ? `<p class="text-sm font-semibold" style="color:var(--inv-accent-bright); font-family:'Noto Serif Devanagari',serif;">${esc(c.sanskritInvocation)}</p>` : ""}
+            <p class="text-[10px] uppercase tracking-[0.3em] font-bold" style="color:var(--inv-accent);">${esc(c.envelopeHeading || "Shubh Vivaah")}</p>
+            <div class="w-16 h-16 mx-auto rounded-full border-2 flex items-center justify-center inv-heading text-lg font-bold" style="border-color:var(--inv-accent); color:var(--inv-accent-bright);">${esc(c.monogram || "")}</div>
+            <h1 class="inv-heading text-3xl font-bold inv-foil leading-tight">${esc(c.brideName)}<br><span class="text-base opacity-75">&amp;</span><br>${esc(c.groomName)}</h1>
+            <p class="text-xs italic opacity-85">${esc(c.tagline || "")}</p>
+            <p class="text-xs font-bold" style="color:var(--inv-accent-bright);">${esc(c.displayDate)} • ${esc(c.city)}</p>
+          </div>
+        `,
+      });
+    }
     if (s.couple !== false) pagesToPrint.push({ title: "Page 2 • Bride & Groom", center: false, html: dummy.htmlCouple(c) });
-    if (s.countdownVenue !== false) pagesToPrint.push({ title: "Page 3 • Date & Venue", center: true, html: dummy.htmlVenueCountdown(c) });
+    if (s.countdownVenue !== false) {
+      pagesToPrint.push({
+        title: "Page 3 • Muhurat & Venue",
+        center: true,
+        html: `
+          <div class="inv-ornament-frame p-6 text-center space-y-3" style="background:color-mix(in srgb, var(--inv-surface) 80%, transparent);">
+            <p class="text-[10px] uppercase tracking-[0.28em] font-bold" style="color:var(--inv-accent);">Auspicious Ceremony</p>
+            <h2 class="inv-heading text-2xl font-bold inv-foil">Shubh Muhurat &amp; Venue</h2>
+            <div class="border-y py-3 space-y-1.5" style="border-color:var(--inv-border);">
+              <p class="text-sm font-bold" style="color:var(--inv-accent-bright);">${esc(c.displayDate)}</p>
+              <p class="text-xs opacity-90">${esc(c.muhuratTime)}</p>
+            </div>
+            <div class="space-y-1 pt-1">
+              <p class="text-[10px] uppercase tracking-widest opacity-70">Wedding Venue</p>
+              <h3 class="inv-heading text-lg font-bold">${esc(c.primaryVenue)}</h3>
+              <p class="text-xs opacity-80 leading-relaxed">${esc(c.primaryAddress || c.city || "")}</p>
+            </div>
+            ${c.scratchMantra ? `<p class="text-xs italic pt-2 opacity-85" style="color:var(--inv-accent-bright);">${esc(c.scratchMantra)}</p>` : ""}
+          </div>
+        `,
+      });
+    }
     if (s.events !== false) pagesToPrint.push({ title: "Page 4 • Events", center: false, html: dummy.htmlEvents(c) });
     if (s.gallery !== false) pagesToPrint.push({ title: "Page 5 • Gallery", center: false, html: dummy.htmlGallery(c) });
-    if (s.rsvp !== false) pagesToPrint.push({ title: "Page 6 • RSVP", center: true, html: dummy.htmlRsvp(c) });
+    if (s.rsvp !== false) {
+      pagesToPrint.push({
+        title: "Page 6 • Compliments & R.S.V.P.",
+        center: true,
+        html: `
+          <div class="inv-ornament-frame p-6 text-center space-y-4" style="background:color-mix(in srgb, var(--inv-surface) 80%, transparent);">
+            <p class="text-[10px] uppercase tracking-[0.28em] font-bold" style="color:var(--inv-accent);">With Best Compliments From</p>
+            <h2 class="inv-heading text-xl font-bold inv-foil">The Families</h2>
+            <div class="space-y-2 text-xs leading-relaxed opacity-90">
+              <p>${esc(c.brideParents || "")}</p>
+              <p class="opacity-60">&amp;</p>
+              <p>${esc(c.groomParents || "")}</p>
+            </div>
+            <div class="border-t pt-3 space-y-1" style="border-color:var(--inv-border);">
+              <p class="text-[10px] uppercase tracking-[0.25em] font-bold" style="color:var(--inv-accent);">R.S.V.P. &amp; Warm Regards</p>
+              <p class="text-xs font-semibold">${esc(project.clientInfo?.clientName || "Host Families")}${project.clientInfo?.phone ? " • " + esc(project.clientInfo.phone) : ""}</p>
+              <p class="text-[11px] italic opacity-75 pt-1">“Your presence and blessings are the greatest gift.”</p>
+            </div>
+          </div>
+        `,
+      });
+    }
     dummy.destroy();
 
     pagesToPrint.forEach((pg) => {

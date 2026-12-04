@@ -919,8 +919,10 @@
       }
 
       if (previewFormat === "print") {
+        mount.className = "w-full min-h-full flex items-start justify-center";
         window.VowCraftRenderer.mountPrint(mount, item, printSize);
       } else {
+        mount.className = "w-full h-[82vh] flex items-center justify-center";
         state.modalRenderer = window.VowCraftRenderer.mount(mount, item, {});
       }
 
