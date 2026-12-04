@@ -23,7 +23,18 @@
       this.rafIds = [];
       this.audio = null;
       this.isPlaying = false;
+      this._userPaused = false;
+      this._unlockAudio = null;
+      this._onFocus = null;
       this.render();
+    }
+
+    _removeUnlockListeners() {
+      if (this._unlockAudio) {
+        document.removeEventListener("touchend", this._unlockAudio);
+        document.removeEventListener("click", this._unlockAudio);
+        this._unlockAudio = null;
+      }
     }
 
     destroy() {
@@ -31,7 +42,9 @@
       this.rafIds.forEach((id) => cancelAnimationFrame(id));
       this.timers = [];
       this.rafIds = [];
+      this._removeUnlockListeners();
       if (this._onVisChange) document.removeEventListener("visibilitychange", this._onVisChange);
+      if (this._onFocus) window.removeEventListener("focus", this._onFocus);
       if (this._onPageHide) {
         window.removeEventListener("pagehide", this._onPageHide);
         window.removeEventListener("beforeunload", this._onPageHide);
@@ -96,12 +109,19 @@
       const tryStartIframeAudio = () => {
         try {
           const aud = iframe.contentDocument?.getElementById("bg-music");
-          if (aud && aud.paused) aud.play().catch(() => {});
+          if (aud && aud.paused) {
+            aud.play().then(() => {
+              this._removeUnlockListeners();
+            }).catch(() => {});
+          } else if (aud && !aud.paused) {
+            this._removeUnlockListeners();
+          }
         } catch (_) {}
       };
       if (this.options.autoplay !== false) {
-        document.addEventListener("pointerdown", tryStartIframeAudio, { once: true });
-        document.addEventListener("touchstart", tryStartIframeAudio, { once: true });
+        this._unlockAudio = tryStartIframeAudio;
+        document.addEventListener("touchend", this._unlockAudio, { passive: true });
+        document.addEventListener("click", this._unlockAudio, { passive: true });
       }
       let iframeWasPlaying = false;
       const pauseIframeAudio = () => {
@@ -131,11 +151,12 @@
         else resumeIframeAudio();
       };
       this._onPageHide = () => pauseIframeAudio();
+      this._onFocus = () => resumeIframeAudio();
       document.addEventListener("visibilitychange", this._onVisChange);
       window.addEventListener("pagehide", this._onPageHide);
       window.addEventListener("beforeunload", this._onPageHide);
       window.addEventListener("blur", this._onPageHide);
-      window.addEventListener("focus", resumeIframeAudio);
+      window.addEventListener("focus", this._onFocus);
     }
 
     getActiveScreens() {
@@ -223,15 +244,19 @@
         this.updateNavUI();
       }
 
-      // Autoplay music by default when invitation opens (with first-tap fallback if browser blocks)
+      // Autoplay music by default when invitation opens (with persistent mobile tap unlock until playing)
       if (c.audioSrc && this.options.autoplay !== false) {
+        if (!this.audio) {
+          this.audio = new Audio(c.audioSrc);
+          this.audio.loop = true;
+          this.audio.preload = "auto";
+        }
         this.tryPlayAudio();
-        const unlockAudio = () => {
-          if (!this.isPlaying) this.tryPlayAudio();
+        this._unlockAudio = () => {
+          if (!this.isPlaying && !this._userPaused) this.tryPlayAudio();
         };
-        document.addEventListener("pointerdown", unlockAudio, { once: true });
-        document.addEventListener("touchstart", unlockAudio, { once: true });
-        document.addEventListener("click", unlockAudio, { once: true });
+        document.addEventListener("touchend", this._unlockAudio, { passive: true });
+        document.addEventListener("click", this._unlockAudio, { passive: true });
       }
 
       // Stop music when browser is minimized, switched, or closed — and resume when reopened
@@ -246,7 +271,7 @@
         }
       };
       const resumeMainAudio = () => {
-        if (wasPlayingBeforeHide && !document.hidden && this.audio) {
+        if (wasPlayingBeforeHide && !document.hidden && !this._userPaused && this.audio) {
           this.audio.play().then(() => {
             this.isPlaying = true;
             const icon = this.shell?.querySelector('[data-role="audio-icon"]');
@@ -260,11 +285,12 @@
         else resumeMainAudio();
       };
       this._onPageHide = () => pauseMainAudio();
+      this._onFocus = () => resumeMainAudio();
       document.addEventListener("visibilitychange", this._onVisChange);
       window.addEventListener("pagehide", this._onPageHide);
       window.addEventListener("beforeunload", this._onPageHide);
       window.addEventListener("blur", this._onPageHide);
-      window.addEventListener("focus", resumeMainAudio);
+      window.addEventListener("focus", this._onFocus);
     }
 
     renderPagedLayout(shell, layoutStyle, screens, c, t) {
@@ -1266,34 +1292,41 @@
 
     tryPlayAudio() {
       const src = this.project.content?.audioSrc;
-      if (!src) return;
+      if (!src || this._userPaused) return;
       if (!this.audio) {
         this.audio = new Audio(src);
         this.audio.loop = true;
+        this.audio.preload = "auto";
       }
+      this.audio.muted = false;
       this.audio.play().then(() => {
         this.isPlaying = true;
-        const icon = this.shell.querySelector('[data-role="audio-icon"]');
+        this._removeUnlockListeners();
+        const icon = this.shell?.querySelector('[data-role="audio-icon"]');
         if (icon) icon.textContent = "🔊";
-      }).catch(() => {});
+      }).catch(() => {
+        this.isPlaying = false;
+      });
     }
 
     toggleAudio() {
       const src = this.project.content?.audioSrc;
       if (!src) return;
       if (!this.audio) {
+        this._userPaused = false;
         this.tryPlayAudio();
         return;
       }
-      const icon = this.shell.querySelector('[data-role="audio-icon"]');
+      const icon = this.shell?.querySelector('[data-role="audio-icon"]');
       if (this.isPlaying) {
+        this._userPaused = true;
+        this._removeUnlockListeners();
         this.audio.pause();
         this.isPlaying = false;
         if (icon) icon.textContent = "🔇";
       } else {
-        this.audio.play().catch(() => {});
-        this.isPlaying = true;
-        if (icon) icon.textContent = "🔊";
+        this._userPaused = false;
+        this.tryPlayAudio();
       }
     }
 

@@ -926,8 +926,10 @@
       musicToggle.addEventListener('click', (e) => {
         e.stopPropagation();
         if (bgMusic.paused) {
+          window.__vowcraftUserPaused = false;
           playWeddingAudioSync();
         } else {
+          window.__vowcraftUserPaused = true;
           bgMusic.pause();
           syncMusicButton(false);
         }
@@ -1646,13 +1648,28 @@
   } catch(_) {}
     const aud = document.getElementById('bg-music');
     if (aud) {
-      aud.play().catch(()=>{});
-      const unlock = function(){
-        if (aud.paused) aud.play().catch(()=>{});
+      const removeUnlock = function(){
+        document.removeEventListener('touchend', unlock);
+        document.removeEventListener('click', unlock);
       };
-      document.addEventListener('pointerdown', unlock, { once: true });
-      document.addEventListener('touchstart', unlock, { once: true });
-      document.addEventListener('click', unlock, { once: true });
+      const unlock = function(){
+        if (window.__vowcraftUserPaused) { removeUnlock(); return; }
+        if (aud.paused) {
+          aud.muted = false;
+          aud.play().then(function(){
+            if (typeof syncMusicButton === 'function') syncMusicButton(true);
+            removeUnlock();
+          }).catch(function(){});
+        } else {
+          removeUnlock();
+        }
+      };
+      aud.play().then(function(){
+        if (typeof syncMusicButton === 'function') syncMusicButton(true);
+        removeUnlock();
+      }).catch(function(){});
+      document.addEventListener('touchend', unlock, { passive: true });
+      document.addEventListener('click', unlock, { passive: true });
       let wasPlaying = false;
       const pauseAud = function(){
         if (!aud.paused) { wasPlaying = true; aud.pause(); }
